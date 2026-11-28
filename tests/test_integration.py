@@ -472,6 +472,11 @@ def test_sweep_derives_schedule_from_artifact_and_records_it(
             "5",
             "--device",
             "cpu",
+            # The preflight guards a real GPU run against a nearly-full session disk. Unit
+            # tests must not inherit the developer machine's free-space situation, so the
+            # floor is dropped here; test_sweep_time_guard asserts the field is still reported.
+            "--min-free-bytes",
+            "0",
         ]
     )
 
@@ -536,6 +541,8 @@ def _sweep_args(tmp_path: Path, *extra: str) -> list[str]:
         "5",
         "--device",
         "cpu",
+        "--min-free-bytes",
+        "0",
         *extra,
     ]
 
@@ -747,6 +754,7 @@ def test_sweep_shortens_warmup_when_a_small_budget_derives_fewer_updates(
             "--batch-size", "2",
             "--artifact-seed", "5",
             "--device", "cpu",
+            "--min-free-bytes", "0",
         ]
     )
     row = report["runs"][0]

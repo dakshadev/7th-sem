@@ -1,0 +1,143 @@
+{
+  "schema_version": 2,
+  "device": "cpu",
+  "torch": "2.14.0",
+  "cuda_available": false,
+  "gpu": null,
+  "seed": 42,
+  "probe": "frozen linear probe, StandardScaler + LogisticRegression fit on train split only",
+  "split_strategy": "head",
+  "input_corruption": "clean",
+  "students": {},
+  "not_run": [
+    "hyperparameter search on the probe (deliberately fixed at C=1.0, max_iter=1000)",
+    "larger probe splits"
+  ],
+  "lexical_baseline": {
+    "model": "TF-IDF + logistic regression",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "num_features": 28984,
+    "accuracy": 0.848,
+    "macro_f1": 0.8417634434108474,
+    "majority_baseline": 0.274,
+    "train_meta": {
+      "dataset": "fancyzhx/ag_news",
+      "split": "train",
+      "requested": 4000,
+      "used": 4000,
+      "pool_size": 120000,
+      "strategy": "head",
+      "sampling_seed": 42,
+      "class_counts": {
+        "2": 988,
+        "3": 1217,
+        "1": 797,
+        "0": 998
+      }
+    },
+    "test_meta": {
+      "dataset": "fancyzhx/ag_news",
+      "split": "test",
+      "requested": 1000,
+      "used": 1000,
+      "pool_size": 7600,
+      "strategy": "head",
+      "sampling_seed": 42,
+      "class_counts": {
+        "2": 205,
+        "3": 253,
+        "1": 274,
+        "0": 268
+      }
+    },
+    "fit_on": "probe-train only; test split used once"
+  },
+  "random_baseline": {
+    "student": "random-initialised SmallEncoder (same architecture)",
+    "student_sha256": null,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "accuracies": [
+      0.632,
+      0.606,
+      0.615,
+      0.599,
+      0.587,
+      0.616,
+      0.581,
+      0.585,
+      0.579,
+      0.591
+    ],
+    "macro_f1s": [
+      0.6280428897446606,
+      0.599182710751983,
+      0.6098591248295963,
+      0.5942855340390183,
+      0.5811397667443452,
+      0.6116811025965042,
+      0.575651055980428,
+      0.5809504343369816,
+      0.573166011030639,
+      0.5858258827914439
+    ],
+    "accuracy": 0.5991,
+    "accuracy_sd": 0.016765738874263802,
+    "accuracy_min": 0.579,
+    "accuracy_max": 0.632,
+    "macro_f1": 0.5939784512845601,
+    "macro_f1_sd": 0.017097428891625972,
+    "sd_definition": "population standard deviation over the seed list",
+    "majority_baseline": 0.274,
+    "train_meta": {
+      "dataset": "fancyzhx/ag_news",
+      "split": "train",
+      "requested": 4000,
+      "used": 4000,
+      "pool_size": 120000,
+      "strategy": "head",
+      "sampling_seed": 42,
+      "class_counts": {
+        "2": 988,
+        "3": 1217,
+        "1": 797,
+        "0": 998
+      }
+    },
+    "test_meta": {
+      "dataset": "fancyzhx/ag_news",
+      "split": "test",
+      "requested": 1000,
+      "used": 1000,
+      "pool_size": 7600,
+      "strategy": "head",
+      "sampling_seed": 42,
+      "class_counts": {
+        "2": 205,
+        "3": 253,
+        "1": 274,
+        "0": 268
+      }
+    },
+    "feature_shape": [
+      4000,
+      256
+    ],
+    "input_corruption": "clean",
+    "pooling": "masked mean over valid, non-special tokens; final layer; frozen eval mode"
+  }
+}

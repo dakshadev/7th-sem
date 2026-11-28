@@ -241,5 +241,16 @@ the same mistake: move it back rather than updating the 31 references.
 - Known limitations: no training run was executed; the positive control has not been downloaded or probed; `CAMPAIGN_PLAN.md` is untracked by request; `run_sweep` still makes one pass over the artifact, so a budget above 6.48M tokens stops at stream end.
 - Next action: Stage 0 on Kaggle — BERT ceiling, TF-IDF floor and the 10-seed random band — before any training spend.
 
+## Stage 0 — reference measurements — 28 November 2026
+
+- Date / author / branch / commit: 28 Nov 2026 / campaign Stage 0 / `audit/project-review` / commit containing this entry.
+- Command and environment: CPython 3.14, torch 2.14.0, scikit-learn 1.9.1, CPU only (the recording machine has no CUDA); `python scripts/run_probe.py --random-baseline --baseline-seeds 10 --train-limit 4000 --test-limit 1000 --batch-size 32 --seed 42 --device cpu`.
+- Measured: TF-IDF (1-2 gram) + logistic regression **0.848** accuracy / 0.847 macro-F1 on 23,597 features. Random-init band over 10 seeds, stratified splits: **0.5929 ± 0.0184**, range [0.564, 0.624]. Head-of-split sampling (the recorded protocol): **0.5991 ± 0.0168**, range [0.579, 0.632].
+- Finding: the recorded reference of 0.632 is the **maximum of ten random draws**, not a typical one. Against the measured band, four of six 0.69M students are **inside** it (z -0.24 to -1.20) and the six 5M students are **2.69 to 4.48 sd below** it. So "no trained student beats random init" is too strong at 0.69M; "more budget hurts" survives and is the stronger result.
+- Gate G0: **not passed.** TF-IDF 0.848 is just under the 0.85 floor, and the BERT ceiling could not be measured — its weights are not in the local cache and this machine has no Kaggle credentials.
+- Artifacts: `results/stage0/references_local.json`, `results/stage0/references_head_sampling.json`, written up in `docs/STAGE0_RESULTS.md`.
+- Known limitations: CPU only; the 10 seeds vary encoder initialisation, not the probe fit; TF-IDF was not tuned, so 0.848 is a lower bound.
+- Next action: run `notebooks/kaggle_stage0.ipynb` on a Kaggle runtime to add the BERT ceiling and the masked-input references, which is what G0 is waiting on.
+
 **Test count, authoritative for the current tree:** 104 passed, 2 skipped (103 `def test_`
 functions; parametrisation adds one, and the count above is what `python3 -m pytest -q` prints).

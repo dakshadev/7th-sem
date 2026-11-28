@@ -619,10 +619,10 @@ def build_parser() -> argparse.ArgumentParser:
 def main() -> int:
     args = build_parser().parse_args()
 
-    if not args.student and not args.pretrained_baseline:
-        raise SystemExit("run_probe: pass --student and/or --pretrained-baseline")
-    if args.random_baseline and not args.student:
-        raise SystemExit("run_probe: --random-baseline needs at least one --student")
+    if not args.student and not args.pretrained_baseline and not args.random_baseline:
+        raise SystemExit(
+            "run_probe: pass --student, --pretrained-baseline and/or --random-baseline"
+        )
     if args.random_baseline and args.baseline_seeds < 1:
         raise SystemExit("--baseline-seeds must be positive")
     if args.device == "cuda" and not torch.cuda.is_available():
@@ -694,11 +694,20 @@ def main() -> int:
         )
 
     if args.random_baseline:
-        first = next(iter(report["students"].values()))
-        model_config = first.get("model_config")
-        if model_config is None:
+        # The reference does not depend on any student: it is a fresh random initialisation of
+        # the project architecture, so Stage 0 can measure it before a single run exists.
+        model_config = None
+        if report["students"]:
+            model_config = next(iter(report["students"].values())).get("model_config")
+        if model_config is None and args.student:
             payload = torch.load(args.student[0], map_location="cpu", weights_only=True)
-            model_config = payload["model_config"]
+            model_config = payload.get("model_config")
+        if model_config is None:
+            from dataclasses import asdict
+
+            from src.config import ModelConfig
+
+            model_config = asdict(ModelConfig())
         seeds = list(range(args.seed, args.seed + args.baseline_seeds))
         print(f"probing {len(seeds)} random-init baselines ...", flush=True)
         report["random_baseline"] = random_baseline(
