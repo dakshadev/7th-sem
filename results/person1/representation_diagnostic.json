@@ -1,0 +1,38 @@
+{
+ "b5000000-s17-k": {
+  "sentences": 500,
+  "vector_norm_mean": 3.4571473598480225,
+  "vector_norm_sd": 0.5270141959190369,
+  "within_word_cosine": 0.36176221966082783,
+  "between_word_cosine": 0.029998339763422914,
+  "separation": 0.3317638798974049,
+  "pooled_variance_across_sentences": 0.02029353752732277
+ },
+ "b5000000-s17-a2": {
+  "sentences": 500,
+  "vector_norm_mean": 8.422191619873047,
+  "vector_norm_sd": 2.1468777656555176,
+  "within_word_cosine": 0.23042265152900596,
+  "between_word_cosine": 0.0655004420072245,
+  "separation": 0.16492220952178144,
+  "pooled_variance_across_sentences": 0.24868454039096832
+ },
+ "b5000000-s17-c2": {
+  "sentences": 500,
+  "vector_norm_mean": 91.71603393554688,
+  "vector_norm_sd": 8.329241752624512,
+  "within_word_cosine": 0.7058860424875235,
+  "between_word_cosine": 0.726056740635364,
+  "separation": -0.02017069814784045,
+  "pooled_variance_across_sentences": 10.12236213684082
+ },
+ "b700000-s17-a2": {
+  "sentences": 500,
+  "vector_norm_mean": 4.666911602020264,
+  "vector_norm_sd": 0.8515616655349731,
+  "within_word_cosine": 0.3122098471559207,
+  "between_word_cosine": 0.012664727013559031,
+  "separation": 0.2995451201423617,
+  "pooled_variance_across_sentences": 0.05780865252017975
+ }
+}

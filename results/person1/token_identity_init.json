@@ -1,0 +1,7 @@
+{
+ "run": "random-init",
+ "token_identity_accuracy": 1.0,
+ "chance": 0.005,
+ "positions": 15636,
+ "tokens": 200
+}

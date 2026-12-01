@@ -1,0 +1,2148 @@
+{
+  "schema_version": 2,
+  "device": "cuda",
+  "torch": "2.11.0+cu130",
+  "cuda_available": true,
+  "gpu": "Tesla T4",
+  "seed": 42,
+  "probe": "frozen linear probe, StandardScaler + LogisticRegression fit on train split only",
+  "split_strategy": "stratified",
+  "input_corruption": "mask",
+  "students": {
+    "b5000000-s17-a2": {
+      "student": "/kaggle/working/runs/b5000000-s17-a2/student.pt",
+      "student_sha256": "ffa87d2d75f5892f852b2e960c4649995254a76bb7754b1058a7b5f7334bf754",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.5555,
+      "macro_f1": 0.5555519435315672,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.59,
+          "macro_f1": 0.5901494858503332,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.5885,
+          "macro_f1": 0.588658760074771,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.5735,
+          "macro_f1": 0.5735842601309812,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.5555,
+          "macro_f1": 0.5555519435315672,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s17-b2": {
+      "student": "/kaggle/working/runs/b5000000-s17-b2/student.pt",
+      "student_sha256": "7673fcee61dc8677191242731e0568ff673085376374945a9a957307998a2ab1",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.5325,
+      "macro_f1": 0.5313504791838704,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.5945,
+          "macro_f1": 0.5943400106927024,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.5745,
+          "macro_f1": 0.5736697816523869,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.5605,
+          "macro_f1": 0.558966995255449,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.5325,
+          "macro_f1": 0.5313504791838704,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s17-c2": {
+      "student": "/kaggle/working/runs/b5000000-s17-c2/student.pt",
+      "student_sha256": "aa70513d4e47bda95061f1c1ed69a5bbcb2cd70c8a01c0ac8905e6c988625cca",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.5185,
+      "macro_f1": 0.5182792243114137,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.5965,
+          "macro_f1": 0.5968498443835094,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.564,
+          "macro_f1": 0.5641097514410702,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.538,
+          "macro_f1": 0.537772308549454,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.5185,
+          "macro_f1": 0.5182792243114137,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s17-k": {
+      "student": "/kaggle/working/runs/b5000000-s17-k/student.pt",
+      "student_sha256": "89b06bada961b9cba47990ab7050f74a02ef3d54f3ab0bcc2d0bc972a762469d",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.5565,
+      "macro_f1": 0.5566440931094573,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.603,
+          "macro_f1": 0.6031577535946235,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.5865,
+          "macro_f1": 0.5868218660612063,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.582,
+          "macro_f1": 0.5825074730869201,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.5565,
+          "macro_f1": 0.5566440931094573,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s17-l": {
+      "student": "/kaggle/working/runs/b5000000-s17-l/student.pt",
+      "student_sha256": "e9d7ea58bf1e957896d723a8173aa44b0ea3db67cea08667ceae35e0fb225e1a",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.5625,
+      "macro_f1": 0.5621137420428516,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.603,
+          "macro_f1": 0.603403763336429,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.591,
+          "macro_f1": 0.5912462970790245,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.583,
+          "macro_f1": 0.5830265022385202,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.5625,
+          "macro_f1": 0.5621137420428516,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s17-m": {
+      "student": "/kaggle/working/runs/b5000000-s17-m/student.pt",
+      "student_sha256": "82013b5c8d72d510b0c1f28ce1c45782f8ea2c875835683b801a2420741e49ec",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.5345,
+      "macro_f1": 0.5334934685641353,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.5905,
+          "macro_f1": 0.5901958841666112,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.5665,
+          "macro_f1": 0.5659596386210131,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.5465,
+          "macro_f1": 0.5457959004299161,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.5345,
+          "macro_f1": 0.5334934685641353,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s43-a2": {
+      "student": "/kaggle/working/runs/b5000000-s43-a2/student.pt",
+      "student_sha256": "8cb9e4b2415e921501d12d10ee263fca77dff7c546d38fad82f369ef76b24796",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.55,
+      "macro_f1": 0.5494797489558849,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.611,
+          "macro_f1": 0.6106863411857331,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.5895,
+          "macro_f1": 0.589519996922093,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.5685,
+          "macro_f1": 0.5683450401751403,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.55,
+          "macro_f1": 0.5494797489558849,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s43-b2": {
+      "student": "/kaggle/working/runs/b5000000-s43-b2/student.pt",
+      "student_sha256": "a16766d2a5adc03edcafc24f6ee0c3facd949c12a0511e1bacbd82b5de0f198a",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.533,
+      "macro_f1": 0.5310514092317768,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.5975,
+          "macro_f1": 0.5972230643912825,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.5655,
+          "macro_f1": 0.5646673915546062,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.554,
+          "macro_f1": 0.5523062550685454,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.533,
+          "macro_f1": 0.5310514092317768,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s43-c2": {
+      "student": "/kaggle/working/runs/b5000000-s43-c2/student.pt",
+      "student_sha256": "b00dc3455f9a479927230c4a8d1095c90f572c61a00705844674f284495e8d84",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.518,
+      "macro_f1": 0.5171291274510857,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.5975,
+          "macro_f1": 0.5971152199759096,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.571,
+          "macro_f1": 0.5707239972545883,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.542,
+          "macro_f1": 0.541425522508447,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.518,
+          "macro_f1": 0.5171291274510857,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s43-k": {
+      "student": "/kaggle/working/runs/b5000000-s43-k/student.pt",
+      "student_sha256": "3c38fadf4212b87d6e6d3dfdedb7247f4ef3a779c76524e69476691d223bc82d",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.567,
+      "macro_f1": 0.5664405438618205,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.6115,
+          "macro_f1": 0.6111805402163671,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.6025,
+          "macro_f1": 0.6024129412340913,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.59,
+          "macro_f1": 0.5899316986085333,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.567,
+          "macro_f1": 0.5664405438618205,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s43-l": {
+      "student": "/kaggle/working/runs/b5000000-s43-l/student.pt",
+      "student_sha256": "0646f3a19aae014407107ce42a38f52deeb37fc4c78e493754a90927dd280a97",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.584,
+      "macro_f1": 0.5840383081857912,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.608,
+          "macro_f1": 0.607785624516973,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.6055,
+          "macro_f1": 0.6053408173109114,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.598,
+          "macro_f1": 0.5981233535069815,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.584,
+          "macro_f1": 0.5840383081857912,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b5000000-s43-m": {
+      "student": "/kaggle/working/runs/b5000000-s43-m/student.pt",
+      "student_sha256": "fba2d730f3dd600696cf69d5431bd51adb81308b987e60b08d2218f1eb50866b",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.5095,
+      "macro_f1": 0.5082724706547944,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.5965,
+          "macro_f1": 0.5960645822554012,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.573,
+          "macro_f1": 0.5723373587885396,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.5345,
+          "macro_f1": 0.5333526707493761,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.5095,
+          "macro_f1": 0.5082724706547944,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s17-a2": {
+      "student": "/kaggle/working/runs/b700000-s17-a2/student.pt",
+      "student_sha256": "6cd95bf43e1510e931af8f1741519beecb6e43f666da0f123b9f9c3aed23b42a",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.591,
+      "macro_f1": 0.5910641851113779,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.6055,
+          "macro_f1": 0.6058309504242883,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.6055,
+          "macro_f1": 0.605666068328913,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.596,
+          "macro_f1": 0.5960674883709365,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.591,
+          "macro_f1": 0.5910641851113779,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s17-b2": {
+      "student": "/kaggle/working/runs/b700000-s17-b2/student.pt",
+      "student_sha256": "7d677c16fa4bd243d13c729cdf6469b8f5debbfa8ec09b7d3dd41eb3a9236531",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.586,
+      "macro_f1": 0.5859766570295046,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.6065,
+          "macro_f1": 0.6066755249726099,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.597,
+          "macro_f1": 0.5972138881903262,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.5835,
+          "macro_f1": 0.5839266881939732,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.586,
+          "macro_f1": 0.5859766570295046,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s17-c2": {
+      "student": "/kaggle/working/runs/b700000-s17-c2/student.pt",
+      "student_sha256": "ef948af28f1415b0db01105fdd68e43e9f5953fac6f8bf136f8e2d2e40bdc36a",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.582,
+      "macro_f1": 0.5820566513853809,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.604,
+          "macro_f1": 0.6040976926350993,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.5795,
+          "macro_f1": 0.5796703300414119,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.5805,
+          "macro_f1": 0.5805371255097322,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.582,
+          "macro_f1": 0.5820566513853809,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s17-k": {
+      "student": "/kaggle/working/runs/b700000-s17-k/student.pt",
+      "student_sha256": "123266c9417ab99435cf5693cfa654e95e5cc7b04a7155d4c16c42784a922816",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.574,
+      "macro_f1": 0.5736676148885391,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.604,
+          "macro_f1": 0.6042358834565175,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.592,
+          "macro_f1": 0.5922399343769473,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.587,
+          "macro_f1": 0.587168334899945,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.574,
+          "macro_f1": 0.5736676148885391,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s17-l": {
+      "student": "/kaggle/working/runs/b700000-s17-l/student.pt",
+      "student_sha256": "6632b71452edb552492ef4f6303e5bbc8059d40c2a6c86d448dc6c8bc6ffda55",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.579,
+      "macro_f1": 0.5789624107586058,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.6085,
+          "macro_f1": 0.6087512644471385,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.5925,
+          "macro_f1": 0.5927659205242051,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.595,
+          "macro_f1": 0.5951520271877009,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.579,
+          "macro_f1": 0.5789624107586058,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s17-m": {
+      "student": "/kaggle/working/runs/b700000-s17-m/student.pt",
+      "student_sha256": "39923c5aca20068601dd294bd15c598a6bbdfb224638ec070158e57faf5dfe47",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.584,
+      "macro_f1": 0.5839778917834555,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.6005,
+          "macro_f1": 0.6003592511040716,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.592,
+          "macro_f1": 0.5922650642909479,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.5835,
+          "macro_f1": 0.583782685605898,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.584,
+          "macro_f1": 0.5839778917834555,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s43-a2": {
+      "student": "/kaggle/working/runs/b700000-s43-a2/student.pt",
+      "student_sha256": "294c5ffab62cfa2bf34e8340cb4ee901da4a3bbdc13cdb91251c1f090537d31f",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.5875,
+      "macro_f1": 0.5872379604222167,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.6145,
+          "macro_f1": 0.6142082291063888,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.6015,
+          "macro_f1": 0.6014686963240391,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.594,
+          "macro_f1": 0.5940395343381712,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.5875,
+          "macro_f1": 0.5872379604222167,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s43-b2": {
+      "student": "/kaggle/working/runs/b700000-s43-b2/student.pt",
+      "student_sha256": "7c3caf3052fe8262d5e7f7163bf03b4d546b9a0d4eb0034e1a03c75c2e52d241",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.591,
+      "macro_f1": 0.5911036903085053,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.6065,
+          "macro_f1": 0.6061965453769894,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.6065,
+          "macro_f1": 0.6065419098787515,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.597,
+          "macro_f1": 0.5969569959721276,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.591,
+          "macro_f1": 0.5911036903085053,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s43-c2": {
+      "student": "/kaggle/working/runs/b700000-s43-c2/student.pt",
+      "student_sha256": "eee6593d8cfbaf2febcb6ed604096027f1b815dd1d6b449da26d6558df531f9c",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.598,
+      "macro_f1": 0.5975602848526195,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.6185,
+          "macro_f1": 0.6184530399871399,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.5965,
+          "macro_f1": 0.5960455275874279,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.601,
+          "macro_f1": 0.6006710774029809,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.598,
+          "macro_f1": 0.5975602848526195,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s43-k": {
+      "student": "/kaggle/working/runs/b700000-s43-k/student.pt",
+      "student_sha256": "af3fc225b0280b418aade62905bf32fae09a769022da3d864e63b8f314028182",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.582,
+      "macro_f1": 0.5814751711812863,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.616,
+          "macro_f1": 0.6156993476068606,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.6085,
+          "macro_f1": 0.6082675610715866,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.595,
+          "macro_f1": 0.5949816662669499,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.582,
+          "macro_f1": 0.5814751711812863,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s43-l": {
+      "student": "/kaggle/working/runs/b700000-s43-l/student.pt",
+      "student_sha256": "cb6ccd3e7dc249bef612505c0076257b4bb927dcf4b2ae90df79bd1d98b8053c",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.584,
+      "macro_f1": 0.5836051472756324,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.615,
+          "macro_f1": 0.614627945311877,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.6115,
+          "macro_f1": 0.6112573924934623,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.597,
+          "macro_f1": 0.5970452089876429,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.584,
+          "macro_f1": 0.5836051472756324,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    },
+    "b700000-s43-m": {
+      "student": "/kaggle/working/runs/b700000-s43-m/student.pt",
+      "student_sha256": "7d9de2b021d0399694fa325dfceb84fd3b61c810dfa1c355366b1013077e89b6",
+      "train_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "train",
+        "requested": 6000,
+        "used": 6000,
+        "pool_size": 120000,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "1": 1500,
+          "3": 1500,
+          "2": 1500,
+          "0": 1500
+        }
+      },
+      "test_meta": {
+        "dataset": "fancyzhx/ag_news",
+        "split": "test",
+        "requested": 2000,
+        "used": 2000,
+        "pool_size": 7600,
+        "strategy": "stratified",
+        "sampling_seed": 42,
+        "class_counts": {
+          "0": 500,
+          "3": 500,
+          "2": 500,
+          "1": 500
+        }
+      },
+      "feature_shape": [
+        6000,
+        256
+      ],
+      "pooling": "masked mean over valid, non-special tokens of the original ids; frozen eval mode",
+      "input_corruption": "mask",
+      "layers": 4,
+      "labels": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+      ],
+      "accuracy": 0.5805,
+      "macro_f1": 0.5799713072135433,
+      "majority_baseline": 0.25,
+      "train_samples": 6000,
+      "test_samples": 2000,
+      "num_classes": 4,
+      "layer_pooling": {
+        "layer_1_mean": {
+          "accuracy": 0.6105,
+          "macro_f1": 0.6103140174845973,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_2_mean": {
+          "accuracy": 0.6045,
+          "macro_f1": 0.6043622393156648,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_3_mean": {
+          "accuracy": 0.5785,
+          "macro_f1": 0.5782696640826144,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        },
+        "layer_4_mean": {
+          "accuracy": 0.5805,
+          "macro_f1": 0.5799713072135433,
+          "majority_baseline": 0.25,
+          "train_samples": 6000,
+          "test_samples": 2000,
+          "num_classes": 4
+        }
+      }
+    }
+  },
+  "not_run": [
+    "hyperparameter search on the probe (deliberately fixed at C=1.0, max_iter=1000)",
+    "larger probe splits"
+  ],
+  "lexical_baseline": {
+    "model": "TF-IDF + logistic regression",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "num_features": 34173,
+    "accuracy": 0.875,
+    "macro_f1": 0.8744541154865633,
+    "majority_baseline": 0.25,
+    "train_meta": {
+      "dataset": "fancyzhx/ag_news",
+      "split": "train",
+      "requested": 6000,
+      "used": 6000,
+      "pool_size": 120000,
+      "strategy": "stratified",
+      "sampling_seed": 42,
+      "class_counts": {
+        "1": 1500,
+        "3": 1500,
+        "2": 1500,
+        "0": 1500
+      }
+    },
+    "test_meta": {
+      "dataset": "fancyzhx/ag_news",
+      "split": "test",
+      "requested": 2000,
+      "used": 2000,
+      "pool_size": 7600,
+      "strategy": "stratified",
+      "sampling_seed": 42,
+      "class_counts": {
+        "0": 500,
+        "3": 500,
+        "2": 500,
+        "1": 500
+      }
+    },
+    "fit_on": "probe-train only; test split used once"
+  }
+}

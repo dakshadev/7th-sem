@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-01T20:54:34.299264+00:00",
+  "checkpoint": {
+    "path": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\kernel-why\\results\\runs\\b5000000-s17-a2\\checkpoint.pt",
+    "sha256": "dc31c9da980af6f891a8da07d7a078e33f7bd79ec6fab5133df7a1c17f9b5272"
+  },
+  "artifact": {
+    "path": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\kernel-why\\results\\batches\\batches.pt",
+    "sha256": "d03f0e6ca63ea1d6668f78e1dd9525476187e50abcb6693ef99380dfdbc8941f"
+  },
+  "config": {
+    "label": "A2",
+    "target": "final",
+    "teacher_mode": "ema",
+    "ema_decay": 0.996,
+    "ema_decay_end": 0.9999,
+    "checkpoint_schema": 1
+  },
+  "counts": {
+    "batches_available": 15000,
+    "batches_used": 20,
+    "targets": 1757,
+    "width": 256
+  },
+  "geometry": {
+    "is_degenerate": false,
+    "status": "healthy",
+    "num_samples": 1757,
+    "dimension": 256,
+    "effective_rank_singular": 157.86791073030258,
+    "effective_rank_covariance": 64.01419858479967,
+    "rank_ratio": 0.6166715262902445,
+    "mean_dimension_variance": 1.5103406950654408,
+    "min_dimension_variance": 0.8941204352968798,
+    "max_dimension_variance": 2.894731463968788,
+    "dead_dimension_count": 0,
+    "dead_dimension_fraction": 0.0,
+    "mean_pairwise_cosine": -0.00045078701940654806,
+    "std_pairwise_cosine": 0.16226147426560517,
+    "min_pairwise_cosine": -0.6112080346786166,
+    "max_pairwise_cosine": 0.9870478329923404,
+    "median_pairwise_cosine": -0.01011413162134802,
+    "p10_pairwise_cosine": -0.193088558696771,
+    "p90_pairwise_cosine": 0.19601132079357353
+  },
+  "target_statistics": {
+    "mean_norm": 19.47949304150766,
+    "std_norm": 3.7364161948689487,
+    "min_norm": 12.386649287960129,
+    "max_norm": 45.29225091264515,
+    "mean_per_dimension_std": 1.2199971920318573
+  },
+  "limitations": [
+    "Targets are measured on a bounded prefix of one batch artifact, at masked positions only.",
+    "One checkpoint is one training state; this is not a trajectory.",
+    "A healthy target rank does not by itself establish useful transfer; pair it with the frozen probe."
+  ]
+}
