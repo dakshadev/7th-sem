@@ -93,13 +93,51 @@ That means the honest conclusion is narrower than "latent prediction fails":
 3. Whether the learned representation is genuinely worse, or merely non-lexical, needs a probe that
    is not dominated by word identity. AG News cannot answer that question.
 
+## The counter-instrument: a task a bag of words cannot solve
+
+Point 3 was testable, so it was tested. AG News leaks a word histogram, so it cannot separate "worse"
+from "different". The replacement is a two-way word-order task whose two classes have identical
+vocabularies by construction: each item is a real sentence, or the same sentence with one adjacent
+function-word swap. Measured vocabulary overlap between classes is 1.0, and a unigram TF-IDF model
+lands on **0.5000**, which the probe asserts before reporting anything else. BERT reaches 0.7163
+(z = +17.3 over 1600 test items), so the task is solvable, but only by a model that encodes order.
+
+| Model | Word-order accuracy | z vs 0.5 | Order separation (1 - cosine) |
+|---|---|---|---|
+| **frozen BERT** | **0.7163** | **+17.3** | 0.00736 |
+| K, 5M | 0.4938 | −0.5 | 0.00069 (0.09x BERT) |
+| A2, 5M | 0.5038 | +0.3 | 0.00152 (0.21x BERT) |
+| C2, 5M | 0.5019 | +0.15 | 0.00093 (0.13x BERT) |
+| B2, 5M | 0.5000 | 0.0 | not measured |
+| A2, 700k | 0.4969 | −0.25 | not measured |
+| C2, 700k | 0.4944 | −0.45 | not measured |
+
+**All six students are within noise of chance, and the largest deviation is 0.5%.** The separation
+column rules out the charitable reading that the information is present but a linear readout cannot
+reach it: the raw distance between a sentence and its swapped twin is 5 to 11 times smaller than
+BERT's, and 98.75% of A2 pairs and 100% of K pairs sit above 0.99 cosine. The representation does not
+distinguish them at all.
+
+So the negative result now holds on a benchmark that is not rigged:
+
+- the trained models lose the lexical signal they had at initialisation (0.616 → 0.55 on AG News);
+- they acquire no word-order ability in exchange (0.50 against BERT's 0.72);
+- A2 and C2 are still indistinguishable from each other (0.5038 against 0.5019).
+
+They trade a real capability for nothing. This is not a probe that cannot see what they learned; it is
+a model that reshapes its representation without acquiring usable structure. The one escape that
+remains is that a linear readout is a weak instrument and a nonlinear one might find structure, but
+the order-separation measurement makes that unlikely for these checkpoints.
+
 ## Limitations
 
-Two seeds per cell. One probe dataset. 24 runs in one session on one T4. Probe train/test sizes
-(6000/2000) differ from the Stage-0 references (4000/1000), so absolute numbers are not comparable
-to `references_local.json`; the comparisons within this table are. The 5M runs reused one artifact
-per variant, and the 700k runs stopped at 1212 of 1215 derived updates because they hit the token
-budget, not starvation.
+Two seeds per cell. One lexical probe and one synthetic word-order probe. 24 runs in one session on
+one T4. Probe train/test sizes (6000/2000) differ from the Stage-0 references (4000/1000), so
+absolute AG News numbers are not comparable to `references_local.json`; the comparisons within this
+table are. The 5M runs reused one artifact per variant, and the 700k runs stopped at 1212 of 1215
+derived updates because they hit the token budget, not starvation. The word-order task's swaps are
+restricted to function-word moves, so it measures one kind of order sensitivity, not all of it, and
+its negatives are generated rather than sampled from human judgements.
 
 ## Reproduction
 
@@ -109,4 +147,9 @@ python scripts/run_sweep.py --output runs --out out/sweep.json \
   --variants mlm_c2_v2,latent_a2_v2,latent_b2_v2,latent_k_constant,latent_l_noise,mlm_m_small_head
 python scripts/run_probe.py --students runs/*/student.pt --input-corruption clean|mask ...
 python scripts/why_verdict.py out
+python scratch/build_word_order_task.py --out out/word_order_task.json
+python scratch/word_order_probe.py --task out/word_order_task.json --out out/word_order_probe.json \
+  --bert google-bert/bert-base-uncased --student runs/*/student.pt
+python scratch/order_distance.py --task out/word_order_task.json --out out/order_distance.json \
+  --model google-bert/bert-base-uncased --student runs/*/student.pt
 ```

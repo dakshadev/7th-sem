@@ -1,0 +1,33 @@
+{
+ "pairs": 400,
+ "models": {
+  "google-bert/bert-base-uncased": {
+   "mean_pairwise_cosine": 0.992642343044281,
+   "min_cosine": 0.9446365833282471,
+   "p10_cosine": 0.9846515655517578,
+   "fraction_above_0.99": 0.7675,
+   "mean_vector_norm": 8.924107551574707
+  },
+  "b5000000-s17-a2": {
+   "mean_pairwise_cosine": 0.998477578163147,
+   "min_cosine": 0.9583622813224792,
+   "p10_cosine": 0.9969947338104248,
+   "fraction_above_0.99": 0.975,
+   "mean_vector_norm": 7.691192626953125
+  },
+  "b5000000-s17-c2": {
+   "mean_pairwise_cosine": 0.9990692734718323,
+   "min_cosine": 0.9794316291809082,
+   "p10_cosine": 0.9976521730422974,
+   "fraction_above_0.99": 0.9875,
+   "mean_vector_norm": 90.71227264404297
+  },
+  "b5000000-s17-k": {
+   "mean_pairwise_cosine": 0.9993064999580383,
+   "min_cosine": 0.9967859387397766,
+   "p10_cosine": 0.9986780285835266,
+   "fraction_above_0.99": 1.0,
+   "mean_vector_norm": 2.7651445865631104
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "task": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\kernel-why\\results\\out\\word_order_task.json",
+ "train_items": 6400,
+ "test_items": 1600,
+ "chance": 0.5,
+ "references": {
+  "tfidf_unigram": 0.5,
+  "tfidf_bigram": 0.61625,
+  "bert": 0.71625
+ },
+ "students": {
+  "b5000000-s17-k": {
+   "accuracy": 0.49375,
+   "above_chance": false
+  },
+  "b5000000-s17-a2": {
+   "accuracy": 0.50375,
+   "above_chance": true
+  },
+  "b5000000-s17-c2": {
+   "accuracy": 0.501875,
+   "above_chance": true
+  },
+  "b5000000-s17-b2": {
+   "accuracy": 0.5,
+   "above_chance": false
+  },
+  "b700000-s17-a2": {
+   "accuracy": 0.496875,
+   "above_chance": false
+  },
+  "b700000-s17-c2": {
+   "accuracy": 0.494375,
+   "above_chance": false
+  }
+ }
+}

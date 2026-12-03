@@ -74,6 +74,8 @@ def student_features(student: Path, texts, max_length: int, device):
     from transformers import AutoTokenizer
 
     from src.evaluate import masked_mean_pooling
+    from src.train import load_exported_student
+
     tokenizer = AutoTokenizer.from_pretrained("bert-base-uncased")
     model = load_exported_student(student, device=str(device)).to(device).eval()
     model.requires_grad_(False)
