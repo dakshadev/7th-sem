@@ -31,6 +31,31 @@ result.** The claim "latent prediction underperforms MLM" does not survive this 
 At 700k tokens nothing has happened yet: all six sit at 0.608–0.623, i.e. at init. So the damage
 appears between 700k and 5M, in the regime where the model starts fitting the target.
 
+## The budget is not the excuse
+
+Every negative result about a small model invites one dismissal: at five million tokens, of course it
+failed, BERT saw 3.3 billion. That objection is now measurably wrong. A classical learner was given
+exactly the corpus and budget the students saw — 58,466 WikiText records, 5,000,061 whitespace tokens,
+59,148-word vocabulary — and evaluated with the identical AG News split, scaler and readout.
+
+| Learner | Tokens seen | AG News |
+|---|---|---|
+| TF-IDF unigram (ceiling for this corpus) | 5M | 0.8705 |
+| frozen BERT (not ours, 3.3B pretraining tokens) | — | 0.8488 |
+| **LSA trained on our corpus only** | **5,000,061** | **0.7340** |
+| random-init transformer | 0 | 0.6157 |
+| best trained student | 5,000,623 | 0.5610 |
+
+LSA keeps 84% of the unigram ceiling after being squeezed into 256 dimensions. So these five million
+tokens demonstrably carry transferable structure, and a linear method extracts it. Every transformer
+trained on the same tokens lands 0.173 below that and 0.055 below its own random initialisation.
+
+**The corpus and the budget are exonerated; the training is what fails.** `classical_baseline.json`.
+
+The caveat that keeps this honest: LSA's advantage is lexical, the property AG News rewards. This
+establishes that the corpus carries useful word-level statistics, not that it carries deep semantics.
+The word-order task covers that gap, and there the students are at chance.
+
 ## What it is not
 
 **Not collapse.** The EMA teacher's targets at 5M are healthy: effective rank 157.9 by singular
