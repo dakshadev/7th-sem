@@ -1,0 +1,22 @@
+{
+ "token_budget": 5000000,
+ "dimensions": 256,
+ "corpus": {
+  "records": 58466,
+  "whitespace_tokens": 5000061
+ },
+ "vocabulary": 59148,
+ "explained_variance": 0.2019498688141296,
+ "lsa_from_our_corpus": 0.734,
+ "references": {
+  "random_init_encoder": 0.6157,
+  "random_band_max": 0.625,
+  "tfidf_unigram_agnews": 0.8705,
+  "frozen_bert": 0.8488,
+  "best_trained_student": 0.561
+ },
+ "reading": {
+  "if_lsa_above_random": "the corpus is learnable at this budget, so the students were beaten by a bag of words on their own data; the constraint is the training, not the data volume",
+  "if_lsa_below_random": "5M tokens is below the floor for this kind of learner; no objective could have won here, and the negative result is about budget rather than method"
+ }
+}
