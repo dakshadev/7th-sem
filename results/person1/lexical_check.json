@@ -1,0 +1,9 @@
+{
+ "unigram only | original": 0.8705,
+ "unigram only | shuffled": 0.8705,
+ "unigram + bigram | original": 0.872,
+ "unigram + bigram | shuffled": 0.8675,
+ "bigram only | original": 0.806,
+ "bigram only | shuffled": 0.6035,
+ "majority": 0.25
+}
