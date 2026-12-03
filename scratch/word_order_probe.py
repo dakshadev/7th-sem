@@ -187,13 +187,14 @@ def main() -> int:
         print(json.dumps({"bert": accuracy}), flush=True)
 
     for model_dir in args.model:
+        label = model_dir.parent.name if model_dir.name == "model" else model_dir.name
         train_x = hf_features(model_dir, train_texts, args.max_length, device)
         test_x = hf_features(model_dir, test_texts, args.max_length, device)
         accuracy = probe_arrays(train_x, train_labels, test_x, test_labels, args.seed)
-        report["students"][f"cpt:{model_dir.parent.name}"] = {
+        report["students"][f"cpt:{label}"] = {
             "accuracy": accuracy, "above_chance": accuracy > 0.5,
         }
-        print(json.dumps({f"cpt:{model_dir.parent.name}": accuracy}), flush=True)
+        print(json.dumps({f"cpt:{label}": accuracy}), flush=True)
 
     for student in args.student:
         train_x = student_features(student, train_texts, args.max_length, device)
