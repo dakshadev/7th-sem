@@ -1,0 +1,34 @@
+[
+ {
+  "arm": "our_data",
+  "model": "google-bert/bert-base-uncased",
+  "updates": 8638,
+  "max_updates": 8638,
+  "token_budget": 5000000,
+  "tokens_per_update": 578.8405,
+  "nonpadding_tokens": 5000025,
+  "first_loss": 2.8484480381011963,
+  "last_loss": 1.0650643110275269,
+  "mean_last_200": 1.7949074271321297,
+  "seconds": 2300.9,
+  "seed": 17,
+  "learning_rate": 5e-05,
+  "model_path": "/kaggle/working/cpt/our_data/model"
+ },
+ {
+  "arm": "shuffled",
+  "model": "google-bert/bert-base-uncased",
+  "updates": 8638,
+  "max_updates": 8638,
+  "token_budget": 5000000,
+  "tokens_per_update": 578.8405,
+  "nonpadding_tokens": 5000025,
+  "first_loss": 6.856586933135986,
+  "last_loss": 5.494167327880859,
+  "mean_last_200": 5.717634301185608,
+  "seconds": 2308.4,
+  "seed": 17,
+  "learning_rate": 5e-05,
+  "model_path": "/kaggle/working/cpt/shuffled/model"
+ }
+]

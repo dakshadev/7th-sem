@@ -1,0 +1,2 @@
+# Preserve the downloaded Kaggle JSON bytes for the SHA-256 manifest.
+*.json -text

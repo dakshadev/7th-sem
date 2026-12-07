@@ -252,5 +252,63 @@ the same mistake: move it back rather than updating the 31 references.
 - Known limitations: CPU only; the 10 seeds vary encoder initialisation, not the probe fit; TF-IDF was not tuned, so 0.848 is a lower bound.
 - Next action: run `notebooks/kaggle_stage0.ipynb` on a Kaggle runtime to add the BERT ceiling and the masked-input references, which is what G0 is waiting on.
 
-**Test count, authoritative for the current tree:** 104 passed, 2 skipped (103 `def test_`
-functions; parametrisation adds one, and the count above is what `python3 -m pytest -q` prints).
+**Test count recorded for campaign P0:** 104 passed, 2 skipped (103 `def test_`
+functions; parametrisation adds one).
+
+## BERT reference evidence and review revision — 7 December 2026
+
+- Branch: `results/why-campaign`. No new training was started.
+- Saved the two training-arm records, batch manifest, and the CPU and GPU endpoint probe JSONs
+  in `results/person1/bert_cpt/`. Checked both probe output pairs against their Kaggle log
+  summaries; the SHA-256 manifest also records the notebook URLs and producing commits.
+- `python -m scripts.build_failure_review` and `python -m scripts.build_failure_review --check`
+  regenerated and verified `docs/WHY_LATENT_FAILS.md`. The LSA comparison is now explicitly
+  unmatched. The word-swap audit confirmed equal whitespace word counts per pair and found five
+  unique normalised originals in both probe splits. The old result is labelled as a pilot.
+- `python -m scripts.update_interim_review` created
+  `docs/Interim_Project_Presentation_7th-sem_Results_Update.pptx` without touching the original.
+  Package validation, master/layout parity, screenshot and GitHub-link preservation, and
+  BERT table values passed. Native visual QA of the revised deck was not run because the command
+  was not approved before the approval window expired.
+- Environment: project CPython 3.12 venv on Windows. Ruff passed on the two generators and review
+  tests; `python -m pytest -q tests/test_failure_review.py` passed all four tests.
+- Next: re-score the saved A2 and C2 encoders and matched random references at each layer, with
+  both the current final-layer average and a position-aware readout on deduplicated swap pairs.
+  This is an evaluation change only; use a checkpoint series and fixed held-out text if it does
+  not explain the drop.
+
+## Matched layer and swap-site check — 7 December 2026
+
+- Branch: `results/why-campaign` (base `0e5ec4a`). No changes to the two project branches or
+  shared model/data interfaces.
+- Ran `python -m scripts.probe_word_swap_layers --weights <download>/runs --vocab <vocab.txt>
+  --threads 8 --out results/person1/word_swap_layers.json` with PyTorch `2.9.1+cpu`. Verified all
+  eight source exports against the original probe's SHA-256 checksums, and re-derived accuracies
+  and paired training gains from the saved outcomes. No exact input text or swap-word group
+  crossed the readout train/test split. The results and limitations are in
+  [WORD_SWAP_FOLLOWUP.md](WORD_SWAP_FOLLOWUP.md).
+- Finding: no earlier-layer or swap-site readout cleared the gain gate versus the same-seed
+  untrained controls. This does not rule out other forms of order information or identify the
+  cause of the small-model news-classification drop.
+- The conditional two-recipe training check was submitted as a private
+  [free Kaggle GPU job, version 1](https://www.kaggle.com/code/dakshasubramanya/7th-sem-training-trajectory/versions/1).
+  Its remote source and metadata matched the staged package. This is a submission, not a
+  confirmed training outcome; see the follow-up for recovered measurements.
+- Local fixture test confirmed that observing checkpoints preserves the final weights of a
+  continuous training run. Full suite: 117 passed, 2 skipped with a pinned BERT tokenizer in a
+  scratch cache. Ruff passed on changed Python files.
+
+## Akash handoff and next experiments — 7 December 2026
+
+- Branch: `results/why-campaign`. [AKASH_HANDOFF.md](AKASH_HANDOFF.md) is the current plan. Akash
+  owns the exact AG News rows and scoring; Daksh owns the saved model outputs at each layer.
+- The handoff's CPU baseline command reproduced 87.5% on AG News. Rechecking against the pinned
+  Parquet data produced the same score and number of features as the archived baseline. The
+  shared row-ID manifest and trained-versus-untrained layer comparison are not yet completed.
+- Both evidence reports regenerated consistently (`scripts.build_failure_review --check` and
+  `scripts.build_word_swap_followup --check`). The interim review snapshot passed the package
+  validator and all of its slides opened and rendered in native PowerPoint.
+- CPU verification: `python -m pytest -q` with a pinned BERT tokenizer cache, **118 passed,
+  2 skipped**. Ruff passed on the published Python changes. The repository-wide lint still has
+  the two existing findings in `scripts/continue_pretrain.py` and `scripts/why_verdict.py`.
+- No new training for this handoff. The separate checkpoint series was still queued when checked.

@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-03T05:25:16.850297+00:00",
+  "producer": "scripts/build_batches.py",
+  "code_commit": "c83e9087da06ba03b4e25b098853b4748dbca47b",
+  "artifact": {
+    "path": "/kaggle/working/batches/batches.pt",
+    "sha256": "d03f0e6ca63ea1d6668f78e1dd9525476187e50abcb6693ef99380dfdbc8941f",
+    "bytes": 293138553,
+    "format": "torch.save(list[dict[str, torch.Tensor]])",
+    "keys": [
+      "input_ids",
+      "masked_input_ids",
+      "attention_mask",
+      "prediction_mask"
+    ],
+    "dtypes": {
+      "input_ids": "int64",
+      "masked_input_ids": "int64",
+      "attention_mask": "bool",
+      "prediction_mask": "bool"
+    }
+  },
+  "source": {
+    "kind": "datasets-streaming",
+    "seen_rows": 185750,
+    "scan_limit": 2400000,
+    "revision": "not_pinned_by_streaming_loader",
+    "dataset": "Salesforce/wikitext",
+    "config": "wikitext-103-raw-v1",
+    "split": "train",
+    "requested_max_records": 120000,
+    "records_used": 120000,
+    "skipped_empty_records": 0,
+    "source_texts_sha256": "2b04542c8ccd2db6f2a292176181b76f109e82a93878b848a537a11f2166d569"
+  },
+  "tokenizer": {
+    "id": "bert-base-uncased",
+    "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "vocab_size": 30522,
+    "mask_token_id": 103,
+    "special_token_ids": [
+      100,
+      102,
+      0,
+      101,
+      103
+    ]
+  },
+  "masking": {
+    "policy": "span",
+    "ratio": 0.15,
+    "seed": 17,
+    "mean_span_length": 3,
+    "max_span_length": 5,
+    "sampler": "src.data.process_single_text",
+    "corruption": "mask"
+  },
+  "shuffle": {
+    "enabled": true,
+    "order_seed": 1000020
+  },
+  "counts": {
+    "records": 120000,
+    "skipped_empty_records": 0,
+    "skipped_batches_without_targets": 0,
+    "batches": 15000,
+    "nonpadding_tokens": 8682608,
+    "masked_targets": 1273856
+  },
+  "observed_masked_targets_per_input_token": 0.14671352202011193,
+  "max_length": 128,
+  "batch_size": 8,
+  "environment": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130"
+  },
+  "limitations": [
+    "Bounded pilot subset only: this is not the full proposed 5M-token WikiText-103 training budget and must not be reported as one.",
+    "Exactly one split is read; train and validation are never joined.",
+    "Dataset streaming order is not revision-pinned; source_texts_sha256 identifies the exact selected subset.",
+    "This artifact is machine-local and is not a durable collaborator handle.",
+    "No downstream geometry, probe, or transfer claim is established by this file."
+  ]
+}

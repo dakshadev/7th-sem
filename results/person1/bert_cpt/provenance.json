@@ -1,0 +1,32 @@
+{
+  "campaign": "BERT continued pretraining (external model reference)",
+  "training": {
+    "notebook": "https://www.kaggle.com/code/dakshasubramanya/7th-sem-cpt-bert/versions/1",
+    "code_commit": "c83e9087da06ba03b4e25b098853b4748dbca47b",
+    "record_token_count": "Estimated as updates times mean non-padding tokens per batch, not a running count.",
+    "arm_model_paths": {
+      "our_data": "/kaggle/working/cpt/our_data/model",
+      "shuffled": "/kaggle/working/cpt/shuffled/model"
+    }
+  },
+  "scoring": {
+    "cpu": {
+      "notebook": "https://www.kaggle.com/code/dakshasubramanya/7th-sem-arm-probe-cpu/versions/1",
+      "code_commit": "cda070fb30108c19d3bbd7bd1c8f9b9f783f2d38",
+      "shared_training_checkpoints": true
+    },
+    "gpu": {
+      "notebook": "https://www.kaggle.com/code/dakshasubramanya/7th-sem-arm-probe/versions/1",
+      "code_commit": "cda070fb30108c19d3bbd7bd1c8f9b9f783f2d38",
+      "shared_training_checkpoints": true
+    }
+  },
+  "raw_file_sha256": {
+    "training_arms.json": "de1e0240847a56b7ae52bdda4a0b1156b537e2736f2c74abd76f968a4ad88dcb",
+    "training_batch_manifest.json": "c5c86aa7eb66b7140e811920022a9e27fe3a7fa36505c94905643a13d100ffb1",
+    "word_order_cpu.json": "a1f467f1c04c71d37d7d52cb26d033051072fb0a3edc710af6068d6b6de4a656",
+    "ag_news_cpu.json": "257cb40f02d674abfc230215be8a49f7e6472060f59ee3beaa6e1a0c7b787086",
+    "word_order_gpu.json": "5ca5bdb0f74c89725e136a2acbe46371c212e07048e5b06898fe71476e1ce673",
+    "ag_news_gpu.json": "257cb40f02d674abfc230215be8a49f7e6472060f59ee3beaa6e1a0c7b787086"
+  }
+}

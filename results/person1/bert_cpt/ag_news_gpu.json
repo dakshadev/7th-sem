@@ -1,0 +1,16 @@
+{
+ "pooling": "mean",
+ "train": 6000,
+ "test": 2000,
+ "models": {
+  "/kaggle/input/notebooks/dakshasubramanya/7th-sem-cpt-bert/cpt/our_data/model": {
+   "accuracy": 0.845
+  },
+  "/kaggle/input/notebooks/dakshasubramanya/7th-sem-cpt-bert/cpt/shuffled/model": {
+   "accuracy": 0.853
+  },
+  "google-bert/bert-base-uncased": {
+   "accuracy": 0.856
+  }
+ }
+}

@@ -5,10 +5,15 @@ An undergraduate research project (7th semester, MSRUAS) that asks a narrow, tes
 a small text encoder learn better or worse representations — and what, specifically, about the
 recipe causes that?**
 
-One shared 4-layer Transformer, one data pipeline, one evaluation harness. The only thing that
-changes between conditions is the objective. No pretrained weights anywhere in the project
-encoder; `bert-base-uncased` is used only as a tokenizer (and, in one analysis, as an external
-ambiguity estimator).
+The experiments share a 4-layer Transformer and data/evaluation pipelines. Some recipes differ in
+masking and predictor as well as in objective; individual controls test specific choices. The
+project encoder starts from random weights. We use the `bert-base-uncased` tokenizer and label all
+experiments with released BERT weights as external references, not project students.
+
+**Joining the current work?** Start with the [Akash and Daksh handoff](docs/AKASH_HANDOFF.md) for
+the updated plan, what each person owns, and a CPU check you can run without model weights. The
+[failure review](docs/WHY_LATENT_FAILS.md) and [swap-site follow-up](docs/WORD_SWAP_FOLLOWUP.md)
+explain the latest results. The early pilots below are historical comparisons.
 
 ## Research question
 
@@ -33,14 +38,14 @@ negative ones) rather than only the best cell of the table.
 | **L** | control | Gaussian targets scaled to the student's own representation std, no teacher | attention | MSE | span |
 | **M** | control | MLM with a factorised head (256 → 64 → 30522), ~13.1M trainable vs C's ~18.9M | — | cross-entropy | independent |
 
-**A2, B2 and C2 are the same recipes on the fixed training path** — masks resampled per batch
-and the EMA decay ramped 0.996 → 0.9999. They are separate conditions, not a redefinition of
-A/B/C: `configs/latent_a.json` and friends keep the recorded settings so their files stay
-traceable to `results/`. A2/B2/C2 have not been run.
+**A2, B2 and C2 use the updated training path** with masks resampled per batch. The latent
+variants A2 and B2 also ramp EMA decay from 0.996 to 0.9999; C2 has no teacher. The
+[why-campaign sweep](results/person1/sweep_why_campaign.json) records the completed comparisons.
+The original A/B/C configs keep their recorded settings for reproducibility.
 
 The teacher is a frozen EMA copy of the encoder whose targets are detached; EMA is applied after
-the optimizer step, so the teacher never receives gradients. The new-path configs A2/B2/C2 ramp
-the decay 0.996 → 0.9999; `configs/latent_a.json` and the recorded runs keep a constant 0.996.
+the optimizer step, so the teacher never receives gradients. The earlier `configs/latent_a.json`
+uses a constant 0.996.
 `teacher.mode: "self"` removes the teacher network entirely (condition J), so "no EMA" means no
 second copy of the model rather than a decay of 1.
 
@@ -60,8 +65,7 @@ against VICReg's ~0.08; equal nominal weights would let it contribute about seve
 | Data pipeline, independent + span masking, corpus statistics | Implemented (Person 2) |
 | Geometry metrics (effective rank), frozen linear probe, ambiguity analysis | Implemented, run |
 | Checkpoint save/resume with exact state parity, standalone student export | Implemented, tested |
-| Automated tests | **104 passed, 2 skipped** (CUDA-only, plus an integration-only skip) |
-| Lint | `ruff check src tests scripts` clean |
+| Automated tests and lint | See dated runs and any exceptions in [docs/PROGRESS.md](docs/PROGRESS.md) |
 
 **New to the project?** Read [docs/PROJECT_EXPLAINED.pdf](docs/PROJECT_EXPLAINED.pdf) first — eight
 pages in plain language, covering the idea, the six conditions, how they are judged, what came out,
@@ -150,10 +154,9 @@ Three things follow, and the third is the awkward one:
    5M). At this scale the teacher is not earning its place, which is a result against our own
    original design rather than for it.
 
-The leading explanation is a train/evaluation mismatch: training consumes *masked* input,
-the probe consumes *clean* input, and longer training makes the encoder better at the masked
-task and less useful as a general text encoder at this scale. That is a hypothesis, not a
-finding — the next experiment probes the same checkpoints on masked input to test it.
+We then tested a possible train/evaluation mismatch by giving the same saved encoders masked as
+well as clean input. Masked input did not rescue the large-budget latent runs in that test. See
+the [failure review](docs/WHY_LATENT_FAILS.md) for the comparison and its limits.
 
 An independent audit re-derived every number above from the raw JSON and cross-checked it; the
 verified points and the six legitimate ways to misread these files are in
@@ -227,8 +230,9 @@ docs/                     # protocol, interfaces, reviews, runbook, deck
 ## How to reproduce
 
 ```bash
-git clone https://github.com/dakshadev/7th-sem.git && cd 7th-sem
-python -m pytest -q                       # 104 passed, 2 skipped
+git clone --branch results/why-campaign --single-branch https://github.com/dakshadev/7th-sem.git
+cd 7th-sem
+python -m pytest -q
 python scripts/build_batches.py --help    # dataset → batch artifact + manifest
 python scripts/run_pilot.py --help        # one bounded pilot
 python scripts/run_sweep.py --help        # budget sweep with a derived schedule
@@ -252,9 +256,10 @@ labelled as such rather than reported as finished.
 
 | Branch | Owner | Responsibility |
 |---|---|---|
-| `main` | both, integration only | canonical integrated tree — every result in `results/` came from a commit on it |
+| `main` | both, integration only | shared reviewed source and earlier evidence |
 | `person1` | Daksh | encoder, objectives, training, configs, model tests |
 | `person2` | teammate | data, masking, evaluation, plots, data/evaluation tests |
+| `results/why-campaign` | current research handoff | latest evidence, supporting code, and the next experiments |
 
 One shared encoder and one runner; never two incompatible models. Changes to shared code go to
 `main` and are reported to the other owner, who replicates them on their branch.
@@ -274,13 +279,11 @@ One shared encoder and one runner; never two incompatible models. Changes to sha
 
 ## Roadmap to the final submission
 
-1. ~~**Budget sweep** — 0.7M → 5M tokens on WikiText-103, C/A/B × 2 seeds, probe at each tier.~~
-   **Done.** Answer: transfer does not overtake the reference at either budget; it degrades.
-   Next experiment isolates the masked-versus-clean input mismatch as the cause.
-2. **Ablations at full budget** with probes, two seeds — currently loss-only, single-seed.
-3. **SIGReg (recipe H)** — proposed but not yet implemented.
-4. **Second probe (SST-2)** so that one easy task cannot carry the conclusion.
-5. Report, final deck, viva preparation.
+The updated experimental roadmap is in [docs/AKASH_HANDOFF.md](docs/AKASH_HANDOFF.md). First,
+compare trained and untrained models at each layer on the same news articles. Then test whether
+the saved models give a useful starting point when allowed to adapt to news classification. A
+direct sentence-role task is a separate proposed capacity check. The Kaggle checkpoint series is
+tracked in [docs/WORD_SWAP_FOLLOWUP.md](docs/WORD_SWAP_FOLLOWUP.md).
 
 ## Collaboration rules
 

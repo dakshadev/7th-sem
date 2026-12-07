@@ -1,0 +1,21 @@
+{
+ "task": "/kaggle/working/out/word_order_task.json",
+ "train_items": 6400,
+ "test_items": 1600,
+ "chance": 0.5,
+ "references": {
+  "tfidf_unigram": 0.5,
+  "tfidf_bigram": 0.61625,
+  "bert": 0.71625
+ },
+ "students": {
+  "cpt:our_data": {
+   "accuracy": 0.705,
+   "above_chance": true
+  },
+  "cpt:shuffled": {
+   "accuracy": 0.510625,
+   "above_chance": true
+  }
+ }
+}
