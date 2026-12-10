@@ -18,9 +18,9 @@ We also checked whether either model got better at spotting swapped words. Looki
 ## 1. Find where the news score drops (first task, CPU only)
 
 The [locked AG News row manifest](../results/person1/ag_news_split.json) is available. It contains
-the exact ordered IDs, labels, dataset revision, and file checksums. The first complete CPU
-comparison ran; the verification rerun uses a fully pinned tokenizer and isolates each feature
-export. Do not recreate the split independently for the adaptation pilot.
+the exact ordered IDs, labels, dataset revision, and file checksums. The [CPU comparison and its
+verification rerun](NEWS_LAYER_FOLLOWUP.md) are complete. Do not recreate the split independently
+for the adaptation pilot.
 
 | Owner | What to do | Hand over |
 | --- | --- | --- |

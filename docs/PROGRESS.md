@@ -323,3 +323,15 @@ functions; parametrisation adds one).
   `python -m scripts.build_word_swap_followup`. Both recipes ended with lower held-out prediction
   loss and lower frozen news accuracy than their own starting points. This does not isolate the
   mechanism; sample points can miss short-lived effects, and the trajectory is one seed.
+
+## Locked news layer comparison — 10 December 2026
+
+- Used the pinned [AG News split](../results/person1/ag_news_split.json) and hash-verified saved
+  encoders. Verified every label against the original split files; no exact normalized article
+  crossed the split. The GPU adaptation plan uses the same ordered test articles.
+- Ran `python -m scripts.run_news_layer_grid` twice on CPU. The verification rerun checked all
+  tokenizer files and isolated feature exports in a new run directory. Both runs matched every
+  archived score and test prediction; the report builder also verified all six retained feature
+  checksums. See [NEWS_LAYER_FOLLOWUP.md](NEWS_LAYER_FOLLOWUP.md) for the table and commands.
+- The supervised news adaptation and sentence-role capacity checks were submitted on free Kaggle
+  GPU. Local smoke checks passed; this entry does not claim cloud results for those two jobs.
