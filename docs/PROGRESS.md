@@ -335,3 +335,13 @@ functions; parametrisation adds one).
   checksums. See [NEWS_LAYER_FOLLOWUP.md](NEWS_LAYER_FOLLOWUP.md) for the table and commands.
 - The supervised news adaptation and sentence-role capacity checks were submitted on free Kaggle
   GPU. Local smoke checks passed; this entry does not claim cloud results for those two jobs.
+
+## Completed GPU follow-ups
+
+- Both version-1 free Tesla T4 pilots completed. Verified the locked news article IDs, matched
+  batch orders and starting checkpoints, and recomputed the news and sentence-role scores from
+  saved predictions. For sentence roles, also verified the split and the four checkpoint hashes.
+- [GPU_FOLLOWUPS.md](GPU_FOLLOWUPS.md) separates adaptation from frozen news classification.
+  The latent start helped under the tested low-label recipe; the masked-word start did not.
+  Direct supervision fit training batches but did not beat the frozen-encoder control on new
+  sentence patterns. Neither pilot proves why the original frozen news scores dropped.
