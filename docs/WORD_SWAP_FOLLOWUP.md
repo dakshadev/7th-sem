@@ -42,11 +42,33 @@ all held-out predictions are in [the evidence JSON](../results/person1/word_swap
 
 ## Training trajectory
 
-No completed trajectory is included here. The endpoint result triggered a two-recipe, single-seed
-check on [free Kaggle GPU](https://www.kaggle.com/code/dakshasubramanya/7th-sem-training-trajectory/versions/1). The plan observes the same training run at update zero,
-early, middle and final points, without resetting its schedule or mask stream. It keeps the news and
-swap examples fixed and scores fixed masking on held-out WikiText. This separates an early gain
-that fades from no measurable gain at the sampled points; it does not establish a universal cause.
+A [single-seed Kaggle rerun](https://www.kaggle.com/code/dakshasubramanya/7th-sem-training-trajectory/versions/1) sampled the original schedule without restarting.
+Both objective recipes used byte-verified training artifacts with identical ordered input tokens and
+attention masks. The same AG News and adjacent-swap examples were scored at every snapshot.
+Held-out loss is weighted by masked targets, with one set of fixed validation masks per recipe.
+The loss columns are comparable **within** a recipe, not between latent MSE and masked-word
+cross-entropy.
+
+| Recipe | Updates | Tokens | Val loss | News | Swap mean | Swap sites | Student rank | EMA rank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A2 | 0 | 0 | 1.9848 | 60.9% | 49.5% | 56.8% | 216.3 | 208.3 |
+| A2 | 128 | 74,457 | 0.6973 | 61.8% | 47.9% | 59.2% | 205.0 | 209.0 |
+| A2 | 1,212 | 700,030 | 0.4386 | 60.2% | 47.6% | 52.4% | 163.7 | 164.7 |
+| A2 | 4,339 | 2,503,486 | 0.3410 | 58.7% | 49.5% | 55.6% | 155.1 | 150.0 |
+| A2 | 8,679 | 4,995,100 | 0.3581 | 55.8% | 48.5% | 53.1% | 153.5 | 148.2 |
+| C2 | 0 | 0 | 10.5131 | 60.9% | 49.5% | 56.8% | 216.3 | n/a |
+| C2 | 128 | 74,457 | 7.5105 | 61.0% | 52.3% | 54.8% | 203.7 | n/a |
+| C2 | 1,212 | 700,030 | 7.2162 | 59.8% | 54.5% | 57.5% | 147.0 | n/a |
+| C2 | 4,339 | 2,503,486 | 7.0315 | 54.9% | 51.6% | 58.1% | 102.8 | n/a |
+| C2 | 8,679 | 4,995,100 | 6.9637 | 55.0% | 51.8% | 58.9% | 107.5 | n/a |
+
+- A2: news accuracy went from 60.85% to 55.80%; its held-out prediction loss went from 1.9848 to 0.3581.
+- C2: news accuracy went from 60.85% to 55.05%; its held-out prediction loss went from 10.5131 to 6.9637.
+
+Student rank is measured on clean final-layer token states. EMA target rank is measured on the
+teacher's outputs at masked slots. One seed and a handful of snapshots describe the measured
+trajectory, not the exact moment a change occurred or its cause. Full provenance, fixed-sample
+hashes and snapshot checksums: [trajectory JSON](../results/person1/word_swap_trajectory.json).
 
 ## Reproduce
 

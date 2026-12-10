@@ -148,6 +148,15 @@ that fades from no measurable gain at the sampled points; it does not establish 
                 f"{val['student']['effective_rank']:.1f} | {teacher} |"
             )
     table = "\n".join(lines)
+    endpoint_notes = []
+    for label, arm in t["runs"].items():
+        start, *_, end = arm["snapshots"]
+        endpoint_notes.append(
+            f"- {label}: news accuracy went from {start['news_accuracy']:.2%} to "
+            f"{end['news_accuracy']:.2%}; its held-out prediction loss went from "
+            f"{start['validation']['loss']:.4f} to {end['validation']['loss']:.4f}."
+        )
+    notes = "\n".join(endpoint_notes)
     return f'''## Training trajectory
 
 A [single-seed Kaggle rerun]({KERNEL_URL}) sampled the original schedule without restarting.
@@ -160,6 +169,8 @@ cross-entropy.
 | Recipe | Updates | Tokens | Val loss | News | Swap mean | Swap sites | Student rank | EMA rank |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 {table}
+
+{notes}
 
 Student rank is measured on clean final-layer token states. EMA target rank is measured on the
 teacher's outputs at masked slots. One seed and a handful of snapshots describe the measured

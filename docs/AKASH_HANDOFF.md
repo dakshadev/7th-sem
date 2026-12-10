@@ -13,7 +13,7 @@ If you already have a clone with local changes, use a separate checkout rather t
 
 We trained the same small text encoder from scratch with two different targets. `A2` predicts a numerical representation of hidden text; `C2` predicts the hidden words. On the larger training runs, a simple news classifier got about 61–62% from the **first layer** of either model, but only 55–56% from the **last layer**. Those are the two-seed averages in [`probe_clean.json`](../results/person1/probe_clean.json), under `students` → `layer_pooling`. This tells us where topic information was easier to read in the saved models. It does not tell us whether the layer-by-layer drop was already present before training.
 
-We also checked whether either model got better at spotting swapped words. Looking at earlier layers and directly at the moved words did not show a reliable gain over the untrained models. The cause of the news-score drop is still open. The separate [GPU checkpoint series](https://www.kaggle.com/code/dakshasubramanya/7th-sem-training-trajectory/versions/1) was queued on 7 December 2026; it is not needed for the work below.
+We also checked whether either model got better at spotting swapped words. Looking at earlier layers and directly at the moved words did not show a reliable gain over the untrained models. The [GPU checkpoint series](WORD_SWAP_FOLLOWUP.md#training-trajectory) is complete: prediction loss on held-out WikiText fell, but the news scores ended worse than at the start in both recipes. That tells us when the loss of news accuracy became visible, not why it happened.
 
 ## 1. Find where the news score drops (first task, CPU only)
 

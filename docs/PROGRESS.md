@@ -312,3 +312,14 @@ functions; parametrisation adds one).
   2 skipped**. Ruff passed on the published Python changes. The repository-wide lint still has
   the two existing findings in `scripts/continue_pretrain.py` and `scripts/why_verdict.py`.
 - No new training for this handoff. The separate checkpoint series was still queued when checked.
+
+## Recovered training checkpoint series
+
+- Recovered Kaggle version 1 of `7th-sem-training-trajectory`: two seed-17 recipes on Tesla T4.
+  Verified the completion log, exact runner digest, fixed swap examples, ordered training inputs,
+  and every prediction-derived swap score. Both runs reached the original update and token counts.
+- [WORD_SWAP_FOLLOWUP.md](WORD_SWAP_FOLLOWUP.md#training-trajectory) renders the recovered
+  [trajectory JSON](../results/person1/word_swap_trajectory.json) with
+  `python -m scripts.build_word_swap_followup`. Both recipes ended with lower held-out prediction
+  loss and lower frozen news accuracy than their own starting points. This does not isolate the
+  mechanism; sample points can miss short-lived effects, and the trajectory is one seed.
