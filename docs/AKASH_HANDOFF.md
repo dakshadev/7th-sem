@@ -17,6 +17,11 @@ We also checked whether either model got better at spotting swapped words. Looki
 
 ## 1. Find where the news score drops (first task, CPU only)
 
+The [locked AG News row manifest](../results/person1/ag_news_split.json) is available. It contains
+the exact ordered IDs, labels, dataset revision, and file checksums. The first complete CPU
+comparison ran; the verification rerun uses a fully pinned tokenizer and isolates each feature
+export. Do not recreate the split independently for the adaptation pilot.
+
 | Owner | What to do | Hand over |
 | --- | --- | --- |
 | **Akash: data and scoring** | Start with [`scripts/run_probe.py`](../scripts/run_probe.py). Lock the AG News sample and rerun its word-based baseline. Use one classifier setup for all model outputs. | `ag_news_split.json` with dataset revision, ordered row IDs, labels, split names and sampling seed; the baseline score and command. |
@@ -36,8 +41,8 @@ This checks the scorer, but does not write the ID manifest. It reproduced **87.5
 
 ## After the first table
 
-2. **Check whether training gives a head start.** Let the saved and untrained models adapt on the same small labelled subset. Keep the labelled examples, training budget and held-out test fixed. If the trained versions win, earlier training helped on this task even though the frozen test missed it. Akash owns the split and scoring; Daksh owns the training. This is proposed, not run.
-3. **Try teaching the skill directly.** Give the same small architecture a controlled task about who did what in a sentence. Test on sentence patterns it did not see during training. This is a capacity check on that task, not a result for the original T-JEPA recipe. Akash can build the test examples; Daksh can train the comparison. This is proposed, not run.
+2. **Check whether training gives a head start.** The [adaptation runner](../scripts/run_news_adaptation.py) gives each model the same 400 labelled articles and fixed training budget, and scores the same 2,000 held-out articles. The [free-GPU job](https://www.kaggle.com/code/dakshasubramanya/7th-sem-news-adaptation/versions/1) was submitted and queued when checked; no GPU score is reported yet.
+3. **Try teaching the skill directly.** The [sentence-role runner](../scripts/run_sentence_roles.py) teaches the same small architecture to identify who did the action, then tests on unseen sentence templates and name pairs. Its [free-GPU job](https://www.kaggle.com/code/dakshasubramanya/7th-sem-sentence-roles/versions/1) was submitted and queued when checked. This is a narrow capacity test: a cue such as `by` can help on passive sentences, so it is not a general language understanding test.
 
 Do not start another large sweep while this comparison is unresolved. Keep any new research training on free Kaggle/Colab GPU. Do not commit raw datasets, checkpoints, credentials, or large feature arrays. The [original Kaggle campaign, version 3](https://www.kaggle.com/code/dakshasubramanya/7th-sem-why-campaign/versions/3) holds the saved weights; Daksh handles their recovery. The checksum for each tracked checkpoint is in [`probe_clean.json`](../results/person1/probe_clean.json).
 

@@ -1,5 +1,12 @@
 # Archive these files as exact bytes: the probe and Kaggle job record their SHA-256 digests.
 results/person1/word_swap_layers.json -text
 results/person1/word_swap_trajectory.json -text
+results/person1/ag_news_split.json -text
+results/person1/news_layer_grid.json -text
 scripts/probe_word_swap_layers.py -text
 scripts/run_word_swap_trajectory.py -text
+scripts/run_news_layer_grid.py -text
+scripts/run_news_adaptation.py -text
+scripts/run_sentence_roles.py -text
+results/person1/news_adaptation.json -text
+results/person1/sentence_roles.json -text
