@@ -206,6 +206,135 @@ def linear_cka(left: np.ndarray, right: np.ndarray) -> float:
     return float(cross / denominator) if denominator else float("nan")
 
 
+def mlp_probe(
+    train_features: np.ndarray,
+    train_labels: Sequence[int],
+    test_features: np.ndarray,
+    test_labels: Sequence[int],
+    *,
+    seed: int = 42,
+) -> float:
+    """Nonlinear (one hidden layer) probe on the same frozen features.
+
+    If a nonlinear readout recovers the accuracy a linear probe loses, the information is
+    still present but not linearly accessible; if it does not, the features lost information.
+    """
+    from sklearn.neural_network import MLPClassifier
+    from sklearn.preprocessing import StandardScaler
+
+    scaler = StandardScaler()
+    train_scaled = scaler.fit_transform(train_features)
+    test_scaled = scaler.transform(test_features)
+    classifier = MLPClassifier(
+        hidden_layer_sizes=(256,),
+        activation="relu",
+        alpha=1e-3,
+        batch_size=128,
+        learning_rate_init=1e-3,
+        max_iter=60,
+        random_state=seed,
+        early_stopping=False,
+    )
+    classifier.fit(train_scaled, np.asarray(train_labels))
+    return float(classifier.score(test_scaled, np.asarray(test_labels)))
+
+
+@torch.no_grad()
+def token_identity(
+    model: torch.nn.Module,
+    tokenizer: Any,
+    texts: Sequence[str],
+    vocab_ids: set[int],
+    *,
+    max_length: int,
+    device: torch.device,
+) -> dict[str, float | None]:
+    """Within-word vs between-word cosine of final-layer token vectors.
+
+    The pooled probe reads one vector per sentence. This measures whether the encoder still
+    places occurrences of the same word near each other at token level.
+    """
+    model.eval()
+    per_word: dict[int, list[np.ndarray]] = {}
+    for text in texts:
+        encoded = tokenizer(text, truncation=True, max_length=max_length, return_tensors="pt")
+        ids = encoded["input_ids"].to(device)
+        mask = encoded["attention_mask"].bool().to(device)
+        states = model(ids, mask, return_hidden_states=True).hidden_states[-1][0].cpu().numpy()
+        for position, token_id in enumerate(ids[0].cpu().numpy()):
+            if int(token_id) in vocab_ids:
+                per_word.setdefault(int(token_id), []).append(states[position])
+
+    def cos(left: np.ndarray, right: np.ndarray) -> float:
+        denominator = float(np.linalg.norm(left) * np.linalg.norm(right))
+        return float(left @ right / denominator) if denominator else 0.0
+
+    within: list[float] = []
+    between: list[float] = []
+    representative = {word: vectors[0] for word, vectors in per_word.items() if len(vectors) > 3}
+    for vectors in per_word.values():
+        sample = vectors[:12]
+        for i in range(len(sample)):
+            for j in range(i + 1, len(sample)):
+                within.append(cos(sample[i], sample[j]))
+    words = list(representative)
+    for i, word_a in enumerate(words):
+        for word_b in words[i + 1 : i + 25]:
+            between.append(cos(representative[word_a], representative[word_b]))
+    return {
+        "within_word_cosine": float(np.mean(within)) if within else None,
+        "between_word_cosine": float(np.mean(between)) if between else None,
+        "separation": (
+            float(np.mean(within) - np.mean(between)) if within and between else None
+        ),
+    }
+
+
+@torch.no_grad()
+def swap_similarity(
+    model: torch.nn.Module,
+    tokenizer: Any,
+    pairs: Sequence[dict[str, str]],
+    *,
+    max_length: int,
+    batch_size: int,
+    device: torch.device,
+) -> dict[str, float]:
+    """Mean cosine between pooled representations of original and word-swapped sentences.
+
+    Rising similarity means the encoder is becoming more invariant to the swap — the H2
+    prediction. A cosine near 1.0 means the two strings are indistinguishable to it.
+    """
+    model.eval()
+    special = set(int(item) for item in tokenizer.all_special_ids)
+
+    def pooled(texts: Sequence[str]) -> np.ndarray:
+        chunks: list[Tensor] = []
+        for start in range(0, len(texts), batch_size):
+            encoded = tokenizer(
+                list(texts[start : start + batch_size]),
+                truncation=True,
+                max_length=max_length,
+                padding="max_length",
+                return_tensors="pt",
+            )
+            ids = encoded["input_ids"].to(device)
+            attention = encoded["attention_mask"].to(device).bool()
+            hidden = model(ids, attention, return_hidden_states=True).hidden_states[-1]
+            chunks.append(masked_mean_pooling(hidden, attention, ids, special).cpu())
+        return torch.cat(chunks).numpy()
+
+    left = pooled([pair["text_a"] for pair in pairs])
+    right = pooled([pair["text_b"] for pair in pairs])
+    cosine = (left * right).sum(axis=1) / (
+        np.linalg.norm(left, axis=1) * np.linalg.norm(right, axis=1) + 1e-8
+    )
+    return {
+        "mean_pairwise_cosine": float(cosine.mean()),
+        "fraction_above_0.99": float((cosine > 0.99).mean()),
+    }
+
+
 def weighted_validation_loss(trainer: Trainer, heldout: list[Batch]) -> float | None:
     values = [trainer.validate(batch) for batch in heldout]
     targets = sum(row.targets for row in values)
@@ -243,6 +372,7 @@ def observe(
     cka_texts: Sequence[str],
     heldout: list[Batch],
     initial: dict[str, np.ndarray] | None,
+    diagnostics: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
     start = perf_counter()
     cfg = trainer.config.model
@@ -275,6 +405,33 @@ def observe(
         "validation_loss": weighted_validation_loss(trainer, heldout),
         "observation_seconds": perf_counter() - start,
     }
+    if diagnostics is not None:
+        final = f"L{cfg.layers}"
+        observation["diagnostics"] = {
+            "mlp_accuracy": mlp_probe(
+                train_features[final],
+                train[1],
+                test_features[final],
+                test[1],
+            ),
+            "token_identity": token_identity(
+                model,
+                tokenizer,
+                diagnostics["identity_texts"],
+                diagnostics["vocab_ids"],
+                max_length=64,
+                device=trainer.device,
+            ),
+            "swap_similarity": swap_similarity(
+                model,
+                tokenizer,
+                diagnostics["swap_pairs"],
+                max_length=cfg.max_length,
+                batch_size=64,
+                device=trainer.device,
+            ),
+            "seconds": perf_counter() - start,
+        }
     return observation, cka_features
 
 
@@ -291,6 +448,7 @@ def run_arm(
     out: Path,
     stops: tuple[int, ...],
     max_updates: int,
+    diagnostics: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     cfg = ExperimentConfig.from_dict(json.loads(config_path.read_text(encoding="utf-8")))
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -331,7 +489,7 @@ def run_arm(
                 raise ValueError(f"arm {label}/{seed} ended before update {update}")
             (out / "checkpoint.pt").unlink(missing_ok=True)
         observation, features = observe(
-            trainer, tokenizer, train, test, cka_texts, heldout, initial
+            trainer, tokenizer, train, test, cka_texts, heldout, initial, diagnostics
         )
         if initial is None:
             initial = features
@@ -371,6 +529,11 @@ def main() -> int:
     parser.add_argument("--arms", default="a2,c2,k")
     parser.add_argument("--seeds", default="17,43,59")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument(
+        "--diagnostics",
+        action="store_true",
+        help="also measure a nonlinear probe, token-identity separation and swap similarity",
+    )
     args = parser.parse_args()
 
     seeds = [int(item) for item in args.seeds.split(",")]
@@ -402,6 +565,29 @@ def main() -> int:
     test_texts, test_labels, test_meta = read_news("test", 100 if args.smoke else TEST_LIMIT)
     sample = read_wiki("validation", 32 if args.smoke else VALIDATION_RECORDS)
     corpus = read_wiki("train", records)
+
+    diagnostics = None
+    if args.diagnostics:
+        identity_texts = train_texts[: 200 if args.smoke else 500]
+        counts: dict[int, int] = {}
+        for text in identity_texts:
+            for token_id in tokenizer(text)["input_ids"]:
+                counts[token_id] = counts.get(token_id, 0) + 1
+        vocab_ids = {
+            token_id
+            for token_id, _ in sorted(counts.items(), key=lambda item: -item[1])[
+                : 32 if args.smoke else 150
+            ]
+        }
+        task_path = ROOT / "results" / "person1" / "word_order_task.json"
+        pairs = json.loads(task_path.read_text(encoding="utf-8"))["pairs_data"][
+            : 50 if args.smoke else 400
+        ]
+        diagnostics = {
+            "identity_texts": identity_texts,
+            "vocab_ids": vocab_ids,
+            "swap_pairs": pairs,
+        }
 
     report: dict[str, Any] = {
         "stage": "series",
@@ -440,6 +626,17 @@ def main() -> int:
             "seeds": seeds,
             "stops": list(stops),
             "max_updates": max_updates,
+            "diagnostics": (
+                None
+                if diagnostics is None
+                else {
+                    "mlp": "StandardScaler + MLPClassifier(hidden 256, alpha 1e-3, 60 iters, seed 42)",
+                    "token_identity": "within- vs between-word cosine of final-layer token vectors, "
+                    "top-150 token ids over 500 sentences",
+                    "swap_similarity": "mean pooled cosine over 400 original/word-swapped pairs "
+                    "(results/person1/word_order_task.json)",
+                }
+            ),
         },
         "arms": {},
     }
@@ -481,6 +678,7 @@ def main() -> int:
                 args.out / key,
                 stops,
                 max_updates,
+                diagnostics,
             )
             write_json_atomic(args.out / "series.json", {**report, "status": "partial"})
     report.update(status="complete", elapsed_seconds=perf_counter() - started)
