@@ -356,3 +356,12 @@ functions; parametrisation adds one).
 - Artifacts: `results/stage0/references_kaggle_clean.json`, `results/stage0/references_kaggle_masked.json` (schema v2, split/meta/layer-grid/per-seed details self-describing), `results/stage0/kernel_stage0_t4.log` (full kernel log); written up in `docs/STAGE0_RESULTS.md`.
 - Known limitations: no training run was executed; K/L/M and A2/B2/C2 remain never run; Kaggle stack (torch 2.11.0+cu130, py3.13) differs from local (torch 2.14.0, py3.14), visible as the ±0.0003 band shift; single classifier probe seed.
 - Next action: owner decision on G0's 0.002 miss; then Stage 1 (1a MLM on AG News text, 1b on WikiText-103, 5M tokens) via the now-proven `kaggle kernels push` path — the CLI workflow ran end to end this session.
+
+## Research branch opened — research/representation-degradation — 12 December 2026
+
+- Created `research/representation-degradation` from `origin/results/why-campaign@ecea486` in a separate worktree at `/Users/sukesh/Desktop/7th-sem-research`. `main` and `audit/project-review` are untouched; the audit tree keeps its own uncommitted Stage 0 files.
+- Base rationale: `results/why-campaign` is the only branch holding the follow-up implementation (`scripts/run_news_layer_grid.py`, `run_word_swap_trajectory.py`, `run_news_adaptation.py`, `run_sentence_roles.py`, `build_*` report builders), their tests, and the archived result JSONs; [`docs/AKASH_HANDOFF.md`](AKASH_HANDOFF.md) names it as the starting point. It descends from `audit/project-review@c31317c`, which descends from `main@137d114`; `src/`, `configs/` and `requirements.txt` are identical across the three.
+- Ported the uncommitted Stage 0 completion from the audit working tree: `docs/STAGE0_RESULTS.md` (identical bytes), `results/stage0/references_kaggle_{clean,masked}.json`, `kernel_stage0_t4.log`, the README dated note, this PROGRESS entry, and the campaign docs (`CAMPAIGN_PLAN.md`, `WORK_LOG.md`, `scripts/markdown_to_pdf.py`; the generated `WORK_LOG.pdf` was left out).
+- Verified: `python3 -m pytest -q` → **131 passed, 2 skipped** (torch 2.11.0, CPython 3.14.9). The two skips are the person1-only and CUDA-only integration tests.
+- Remaining (P0): reconcile the 61.57% vs 59.29%/59.91% random baselines, produce the result ledger and a single canonical evaluation spec before any new training.
+- Next action: run the read-only P0 audit on this branch; no sweep until the protocol discrepancy is resolved.
