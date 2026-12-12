@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -379,9 +380,9 @@ def main() -> int:
     max_updates = 4 if args.smoke else MAX_UPDATES
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    if not args.smoke and device.type != "cuda":
+    if not args.smoke and device.type != "cuda" and os.environ.get("ALLOW_CPU") != "1":
         raise SystemExit("Full series requires a CUDA device; use --smoke on CPU")
-    torch.set_num_threads(4)
+    torch.set_num_threads(int(os.environ.get("DEGRADATION_THREADS", "4")))
     print(
         json.dumps(
             {
