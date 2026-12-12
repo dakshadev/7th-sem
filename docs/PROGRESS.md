@@ -365,3 +365,9 @@ functions; parametrisation adds one).
 - Verified: `python3 -m pytest -q` → **131 passed, 2 skipped** (torch 2.11.0, CPython 3.14.9). The two skips are the person1-only and CUDA-only integration tests.
 - Remaining (P0): reconcile the 61.57% vs 59.29%/59.91% random baselines, produce the result ledger and a single canonical evaluation spec before any new training.
 - Next action: run the read-only P0 audit on this branch; no sweep until the protocol discrepancy is resolved.
+
+## P0 closed; P1 series runner added — 12 December 2026
+
+- P0: [`docs/P0_PROTOCOL_AUDIT.md`](P0_PROTOCOL_AUDIT.md). The 61.57% vs 59.29% gap is probe sample size: the 6,000/2,000 band reproduces at **0.615650 ± 0.005679** on this machine, the 4,000/1,000 band at 0.5929 ± 0.0184, and 0.5991 is the head-of-split variant. Code, seeds, tokenizer, pooling, probe and metric are identical; device is ruled out by the archived CPU/T4 agreement. Canonical protocol frozen at 6,000/2,000 with TF-IDF 0.875 and frozen BERT 0.849 (BERT sits *below* the lexical floor at this sample, so G0's 0.85 bar is an owner decision).
+- P1/P3: [`scripts/run_degradation_series.py`](../scripts/run_degradation_series.py) trains A2/C2/K from update 0 to 8,679, snapshots at 0/128/1,212/4,339/8,679, and records per-layer frozen probes (L0–L4 mean, L4 CLS), linear CKA vs init, final-layer geometry and held-out masked loss. CPU smoke (4 updates) passes; unit tests in `tests/test_degradation_series.py` (3 passed).
+- Next action: run the series on Kaggle T4 (3 seeds × 3 arms) and read the layer/checkpoint tables; then P2 at 100/400/1,000 labels.
