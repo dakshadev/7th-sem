@@ -372,9 +372,11 @@ functions; parametrisation adds one).
 - P1/P3: [`scripts/run_degradation_series.py`](../scripts/run_degradation_series.py) trains A2/C2/K from update 0 to 8,679, snapshots at 0/128/1,212/4,339/8,679, and records per-layer frozen probes (L0–L4 mean, L4 CLS), linear CKA vs init, final-layer geometry and held-out masked loss. CPU smoke (4 updates) passes; unit tests in `tests/test_degradation_series.py` (3 passed).
 - Next action: run the series on Kaggle T4 (3 seeds × 3 arms) and read the layer/checkpoint tables; then P2 at 100/400/1,000 labels.
 
-## P1 first series — seed 17, A2 vs K, local CPU — 13 December 2026
+## P1 complete — 3 seeds × 3 objectives on Kaggle T4 — 13 December 2026
 
-- Command: `ALLOW_CPU=1 DEGRADATION_THREADS=3 python3 -m scripts.run_degradation_series --arms a2 --seeds 17 --out …` (two arms in parallel; torch 2.11.0, CPython 3.13.5, 8,679 updates, 4,995,100 tokens, snapshots 0/128/1,212/4,339/8,679). Kaggle T4 kernels `p1-degradation-series` and `p2-adaptation-budgets` remain queued; no GPU session started.
-- Measured ([`docs/P1_RESULTS.md`](P1_RESULTS.md)): L0 flat to +0.7 pt; L4 0.6085 → 0.5835 (A2) and 0.6085 → 0.5885 (K); L3 −1.6, L4 −2.5; L4 CLS −5.1. Linear CKA vs init at L4 falls 0.946 → 0.377 between 700k and 2.5M, then only 0.411 at 5M; effective rank of L4 features falls 199 → 70.6 in A2 while K stays 190.7.
-- Caveat recorded: this replicate ends 2.6 pts above the archived A2 (0.5835 vs 0.5575) on a rebuilt stream, so the magnitude is **not** reproduced; the pattern (deep-layer rotation + rank loss + late readout loss) is. The 3-seed GPU replicate is the test of the distribution.
-- Next action: run the queued GPU kernels when the free-tier queue releases; P3 must then test whether the rotated features are less informative or only differently parameterised (CLS-vs-mean split, token identity, nonlinear probe).
+- Kernel `sudeepaaa007/gpu-run` (script `train.py`, clones `research/representation-degradation`), Tesla T4, torch 2.11.0+cu130, 9 runs in 78 min. Artifact: [`results/person1/series_degradation_3seed.json`](../results/person1/series_degradation_3seed.json); write-up [`docs/P1_RESULTS.md`](P1_RESULTS.md).
+- Measured (mean over seeds 17/43/59, L4 mean pooling): A2 0.6130 → 0.5703 (−4.3 ± 1.5), C2 0.6130 → 0.5493 (−6.4 ± 0.7), K 0.6130 → 0.5930 (−2.0 ± 1.4). L0 rises or stays flat in every arm. Final-layer effective rank 199 → 73 (A2), → 38 (C2), → 191 (K). CKA vs init at L4: 0.46 (A2), 0.79 (C2), 0.99 (K).
+- Reproduction: the grid matches the archived endpoints (A2 s17 0.5580 vs 0.5575; A2 s43 0.5655 vs 0.5645; C2 s17 0.5505 vs 0.5515; C2 s43 0.5565 vs 0.5550).
+- Interpretation: rank collapse of the final layer is the common signature and tracks transfer better than rotation; CLS pooling degrades far more than mean pooling; ~2 points are target-independent (K, representation unchanged). H1/H3 supported in the rank-collapse form, H2 untested, H4 awaiting P2, H5 partly exercised.
+- Prior local CPU run (A2/K, seed 17) ended 2.6 points off the GPU endpoint; cause identified — masks are drawn with the on-device torch RNG, so CPU and CUDA runs at the same seed are different trainings. The GPU grid is authoritative; the CPU run is superseded.
+- Next action: run P2 on Kaggle GPU (100/400/1,000 labels × full/top-layer × 5 starts × 3 seeds), then P3 nonlinear probe + token identity.
