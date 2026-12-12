@@ -118,6 +118,17 @@ larger share of the update budget is not established here.
 Mean of the two seeds, 0.69M → 5M: C 0.577 → 0.532, A 0.589 → 0.549, B 0.586 → 0.537.
 Majority-class baseline: 0.274.
 
+> **Dated note (28 Nov 2026, Stage 0 — `docs/STAGE0_RESULTS.md`):** the 0.632 random-init
+> reference above is a single unpinned draw. The 10-seed band on the recorded head-of-split
+> protocol measures **0.5991 ± 0.0168**, range [0.579, 0.632] — 0.632 was its *maximum*.
+> Against the band, finding 1 is too strong at 0.69M: four of six students sit **inside** the
+> band and none *exceeded* it. Finding 2 survives and strengthens: all six 5M students are
+> 2.7–4.5 sd below the band. Stage 0 also pins this probe's two references: a TF-IDF lexical
+> floor of **0.848** and a frozen `bert-base-uncased` ceiling of **0.856** (Kaggle T4,
+> evaluation instrument only). Ceiling−floor headroom is 0.008 — about 8 test examples,
+> within measurement noise — so on this read-out "beats the lexical floor" is out of reach
+> for every encoder in these tables; the interpretable bar is the random band.
+
 **Two findings, both negative and both consistent across every condition and both seeds:**
 
 1. **No trained student ever beats a randomly initialised encoder.** The best run reaches 0.595

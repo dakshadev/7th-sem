@@ -345,3 +345,14 @@ functions; parametrisation adds one).
   The latent start helped under the tested low-label recipe; the masked-word start did not.
   Direct supervision fit training batches but did not beat the frozen-encoder control on new
   sentence patterns. Neither pilot proves why the original frozen news scores dropped.
+
+## Stage 0 completion — BERT ceiling and masked-input references on Kaggle T4 — 28 November 2026
+
+- Date / author / branch / commit: 28 Nov 2026 / campaign Stage 0, run 2 / `audit/project-review` / kernel cloned exactly `c31317c` (hash present in the kernel log).
+- Exact command and environment: `notebooks/kaggle_stage0.ipynb` pushed with `kaggle kernels push` as private kernel `sudeepaaa007/stage-0-instrument-references` (GPU enabled); Kaggle Tesla T4, torch 2.11.0+cu130, CPython 3.13, deps installed by the notebook's by-name pip line. Two `scripts/run_probe.py` invocations, both with `--pretrained-baseline bert-base-uncased --random-baseline --baseline-seeds 10 --train-limit 4000 --test-limit 1000 --batch-size 32 --seed 42 --device auto`, one clean and one with `--input-corruption mask`. Outputs retrieved with `kaggle kernels output`.
+- Measured (clean): BERT positive control **0.856** accuracy / 0.855 macro-F1 (final-layer mean pooling; best cell `layer_8_mean` 0.857; `layer_12_cls` 0.825). TF-IDF floor **0.848** — reproduces the local value exactly. Random band **0.5926 ± 0.0184**, range [0.563, 0.624] — within 0.0003 of the local CPU band on identical seeds.
+- Measured (masked input): BERT **0.833** / 0.832 (−0.023 vs clean, below the lexical floor); random band **0.5763 ± 0.0122** (−0.016 mean); TF-IDF unchanged by construction.
+- Gate G0: 0a = 0.856 ≥ 0.85 **passes**; 0b = 0.848 < 0.85 **misses by 0.002**, so the pre-registered conjunction **does not pass**. The concern G0 exists for — a blind instrument — is disproved: the positive control is ~14.3 sd above the random band. The exposed finding is compression: ceiling−floor headroom is **0.008**, so AG News under this read-out is nearly lexically saturated. Accepting the narrow 0b miss versus changing the read-out is recorded as an owner decision, not silently re-thresholded.
+- Artifacts: `results/stage0/references_kaggle_clean.json`, `results/stage0/references_kaggle_masked.json` (schema v2, split/meta/layer-grid/per-seed details self-describing), `results/stage0/kernel_stage0_t4.log` (full kernel log); written up in `docs/STAGE0_RESULTS.md`.
+- Known limitations: no training run was executed; K/L/M and A2/B2/C2 remain never run; Kaggle stack (torch 2.11.0+cu130, py3.13) differs from local (torch 2.14.0, py3.14), visible as the ±0.0003 band shift; single classifier probe seed.
+- Next action: owner decision on G0's 0.002 miss; then Stage 1 (1a MLM on AG News text, 1b on WikiText-103, 5M tokens) via the now-proven `kaggle kernels push` path — the CLI workflow ran end to end this session.
