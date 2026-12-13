@@ -48,6 +48,7 @@ from src.train import StatefulBatchSequence, Trainer, run_batches, set_seed
 ROOT = Path(__file__).resolve().parents[1]
 WIKI_REVISION = "b08601e04326c79dfdd32d625aee71d232d685c3"
 NEWS_REVISION = "eb185aade064a813bc0b7f42de02595523103ca4"
+SST2_REVISION = "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c"
 TOKENIZER = "bert-base-uncased"
 SPLIT_SEED = 42
 PROBE_SEED = 42
@@ -97,13 +98,32 @@ def read_news(split: str, limit: int) -> tuple[list[str], list[int], dict[str, A
     }
 
 
-def read_sst2(train_limit: int, test_limit: int) -> tuple[list[str], list[int], list[str], list[int], dict[str, Any]]:
-    """SST-2 sentiment sample from the GLUE training split, disjoint train/test halves."""
+def read_sst2(
+    train_limit: int, test_limit: int, revision: str = SST2_REVISION
+) -> tuple[
+    list[str], list[int], list[str], list[int], dict[str, Any], dict[str, Any]
+]:
+    """SST-2 sample from the GLUE training split, disjoint train/evaluation halves.
+
+    The evaluation half is an internal holdout sampled from the training split; it is not the
+    official GLUE validation/dev split. Metadata is recorded separately per split, each with its
+    own ordered row-ID hash (a row-index hash, not a content hash).
+    """
     from datasets import load_dataset
 
-    ds = load_dataset("nyu-mll/glue", "sst2", split="train")
+    try:
+        ds = load_dataset("nyu-mll/glue", "sst2", split="train", revision=revision)
+    except Exception as error:  # noqa: BLE001 - surface a clear, actionable failure
+        raise RuntimeError(
+            f"cannot load nyu-mll/glue config 'sst2' at pinned revision {revision!r}: {error}"
+        ) from error
+
     labels = [int(item) for item in ds["label"]]
+    if set(labels) - {0, 1}:
+        raise ValueError("SST-2 labels must be binary")
     total = train_limit + test_limit
+    if train_limit % 2 or test_limit % 2:
+        raise ValueError("SST-2 limits must be even so each class contributes equally")
     order = stratified_indices(labels, total, SPLIT_SEED)
     counts = {0: 0, 1: 0}
     train_idx: list[int] = []
@@ -115,24 +135,51 @@ def read_sst2(train_limit: int, test_limit: int) -> tuple[list[str], list[int], 
         else:
             test_idx.append(index)
         counts[label] += 1
-    train_rows = ds.select(train_idx)
-    test_rows = ds.select(test_idx)
-    meta = {
+    if set(train_idx) & set(test_idx):
+        raise ValueError("SST-2 train and evaluation rows overlap")
+    if len(train_idx) != train_limit or len(test_idx) != test_limit:
+        raise ValueError("SST-2 split sizes do not match the requested limits")
+
+    def class_counts(indices: Sequence[int]) -> dict[str, int]:
+        result = {0: 0, 1: 0}
+        for index in indices:
+            result[labels[index]] += 1
+        return {str(key): value for key, value in result.items()}
+
+    common = {
         "dataset": "nyu-mll/glue",
         "config": "sst2",
-        "split": "train (disjoint halves)",
-        "train_rows": len(train_idx),
-        "test_rows": len(test_idx),
+        "revision": revision,
+        "source_split": "train",
         "strategy": "stratified",
         "sampling_seed": SPLIT_SEED,
-        "row_ids_sha256": digest(list(train_idx) + list(test_idx)),
+        "evaluation_design": "internal holdout sampled from the SST-2 training split; "
+        "not the official GLUE validation/dev split",
     }
+    train_meta = {
+        **common,
+        "split": "train",
+        "rows": len(train_idx),
+        "class_counts": class_counts(train_idx),
+        "row_ids_sha256": digest(train_idx),
+    }
+    test_meta = {
+        **common,
+        "split": "evaluation (internal holdout)",
+        "rows": len(test_idx),
+        "class_counts": class_counts(test_idx),
+        "row_ids_sha256": digest(test_idx),
+    }
+
+    train_rows = ds.select(train_idx)
+    test_rows = ds.select(test_idx)
     return (
         list(train_rows["sentence"]),
         list(train_rows["label"]),
         list(test_rows["sentence"]),
         list(test_rows["label"]),
-        meta,
+        train_meta,
+        test_meta,
     )
 
 
@@ -631,7 +678,7 @@ def run_arm(
     return {"config": str(config_path.relative_to(ROOT)), "seed": seed, "snapshots": snapshots}
 
 
-def main() -> int:
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--arms", default="a2,c2,k")
@@ -643,7 +690,11 @@ def main() -> int:
         action="store_true",
         help="also measure a nonlinear probe, token-identity separation and swap similarity",
     )
-    args = parser.parse_args()
+    return parser
+
+
+def main() -> int:
+    args = build_parser().parse_args()
 
     seeds = [int(item) for item in args.seeds.split(",")]
     arms = [item.strip() for item in args.arms.split(",") if item.strip()]
@@ -677,8 +728,8 @@ def main() -> int:
             test_texts,
             test_labels,
             train_meta,
+            test_meta,
         ) = read_sst2(200 if args.smoke else TRAIN_LIMIT, 100 if args.smoke else TEST_LIMIT)
-        test_meta = dict(train_meta)
     else:
         train_texts, train_labels, train_meta = read_news(
             "train", 200 if args.smoke else TRAIN_LIMIT
