@@ -416,3 +416,11 @@ functions; parametrisation adds one).
 - Measured: ΔL4 A2 −1.5 ± 0.9, C2 −1.9 ± 1.8, K −0.9 ± 0.8 (vs AG News −4.3 / −6.4 / −2.0). Same ordering C2 > A2 > K; rank 202 → 94 (A2) / 61 (C2) / 179 (K); identity 0.46 → 0.14 / 0.03 / 0.31; embeddings flat; MLP below linear in trained arms and above it for K.
 - Conclusion: the degradation is not AG News-specific — the same objectives damage the same layer in the same order on a sentiment task — but its magnitude is task-dependent, about a third as large here. Both tasks sit far below their lexical floors (0.793 SST-2, 0.875 AG News).
 - Next action: a frozen-BERT positive control on SST-2 to bound the probe there, and the readout-generalisation check (more probe labels / capacity) to test whether the residual gap is probe overfitting.
+
+## P4 validation hardening — 13 December 2026
+
+- Provenance: `read_sst2` pins `nyu-mll/glue@sst2` to `bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c`, fails loudly on an unresolvable revision, and returns independent per-split metadata (rows, class counts, ordered row-ID hash; evaluation labelled an internal train-split holdout). `build_parser` extracted so `--task` dispatch is testable. Tests: 7 mocked SST-2 tests + 4 analysis tests; suite **145 passed, 2 skipped**. Audit: [`docs/P4_VALIDATION_AUDIT.md`](P4_VALIDATION_AUDIT.md).
+- Positive control: frozen `google-bert/bert-base-uncased@86b5e093…` scores **0.846** (macro-F1 0.846) vs the TF-IDF lexical floor **0.793** on the identical split — [`results/person1/control_sst2_bert_5seed_split.json`](../results/person1/control_sst2_bert_5seed_split.json).
+- Uncertainty: 3-seed paired deltas with exploratory percentile intervals — A2 [−0.0200, −0.0050], C2 [−0.0305, +0.0015] (includes zero; one seed improves), K [−0.0175, −0.0030] — [`results/person1/p4_seed_analysis.json`](../results/person1/p4_seed_analysis.json). P4 report recalibrated; changelog added.
+- Gate: [`docs/P4_GATE.md`](P4_GATE.md) — provenance, split integrity, tests and control **PASS**; additional seeds **BLOCKED** (branch push not authorised, so the Kaggle kernel could not clone). P4 remains explicitly exploratory; P5 execution is not authorised. P5 design drafted: [`docs/P5_PROTOCOL.md`](P5_PROTOCOL.md).
+- Next action: authorise the branch push, then run `sudeepaaa007/p4s-seeds-71-89` and re-issue the gate with five seeds.

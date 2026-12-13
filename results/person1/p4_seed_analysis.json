@@ -1,0 +1,157 @@
+{
+ "stage": "p4-seed-analysis",
+ "artifacts": [
+  "results/person1/series_sst2_3seed.json"
+ ],
+ "split": {
+  "config": "sst2",
+  "dataset": "nyu-mll/glue",
+  "sampling_seed": 42,
+  "test_rows": 2000,
+  "train_rows": 6000
+ },
+ "split_check": "compared equality of every field present in all artifacts; older artifacts predate independent per-split hashes and dataset revision recording",
+ "probe_seed": 42,
+ "design": {
+  "pairing": "conditions paired by encoder seed; probe seed fixed at 42",
+  "independence": "checkpoints from one run are not independent observations",
+  "interval": "2.5-97.5 percentile bootstrap over seed-level paired deltas, 10,000 draws; exploratory at this n"
+ },
+ "arms": {
+  "a2": {
+   "seeds": [
+    17,
+    43,
+    59
+   ],
+   "per_seed": {
+    "17": {
+     "initial": 0.627,
+     "final": 0.622,
+     "delta": -0.0050000000000000044,
+     "initial_rank": 201.40227606156407,
+     "final_rank": 93.9199357360701,
+     "initial_identity": 0.4674905453563637,
+     "final_identity": 0.14975350142202742
+    },
+    "43": {
+     "initial": 0.6515,
+     "final": 0.6315,
+     "delta": -0.020000000000000018,
+     "initial_rank": 203.128883176244,
+     "final_rank": 95.093596185484,
+     "initial_identity": 0.4631673873729729,
+     "final_identity": 0.12953964917528094
+    },
+    "59": {
+     "initial": 0.6335,
+     "final": 0.6135,
+     "delta": -0.019999999999999907,
+     "initial_rank": 200.4512818137597,
+     "final_rank": 94.17506818220279,
+     "initial_identity": 0.4520650251846281,
+     "final_identity": 0.14468605321280367
+    }
+   },
+   "mean_delta": -0.014999999999999977,
+   "sd_delta": 0.008660254037844362,
+   "mean_initial": 0.6373333333333333,
+   "mean_final": 0.6223333333333333,
+   "exploratory_interval": [
+    -0.020000000000000018,
+    -0.0050000000000000044
+   ],
+   "n_seeds": 3
+  },
+  "c2": {
+   "seeds": [
+    17,
+    43,
+    59
+   ],
+   "per_seed": {
+    "17": {
+     "initial": 0.627,
+     "final": 0.6285,
+     "delta": 0.0014999999999999458,
+     "initial_rank": 201.40227606156407,
+     "final_rank": 57.75399945725514,
+     "initial_identity": 0.4674905453563637,
+     "final_identity": 0.022812414064953823
+    },
+    "43": {
+     "initial": 0.6515,
+     "final": 0.624,
+     "delta": -0.02749999999999997,
+     "initial_rank": 203.128883176244,
+     "final_rank": 67.95892847551443,
+     "initial_identity": 0.4631673873729729,
+     "final_identity": 0.04150157935610976
+    },
+    "59": {
+     "initial": 0.6335,
+     "final": 0.603,
+     "delta": -0.03049999999999997,
+     "initial_rank": 200.4512818137597,
+     "final_rank": 56.25848944451242,
+     "initial_identity": 0.4520650251846281,
+     "final_identity": 0.018212089674212728
+    }
+   },
+   "mean_delta": -0.01883333333333333,
+   "sd_delta": 0.017672954855748702,
+   "mean_initial": 0.6373333333333333,
+   "mean_final": 0.6184999999999999,
+   "exploratory_interval": [
+    -0.03049999999999997,
+    0.0014999999999999458
+   ],
+   "n_seeds": 3
+  },
+  "k": {
+   "seeds": [
+    17,
+    43,
+    59
+   ],
+   "per_seed": {
+    "17": {
+     "initial": 0.627,
+     "final": 0.6205,
+     "delta": -0.00649999999999995,
+     "initial_rank": 201.40227606156407,
+     "final_rank": 180.26797340504194,
+     "initial_identity": 0.4674905453563637,
+     "final_identity": 0.3211241333457604
+    },
+    "43": {
+     "initial": 0.6515,
+     "final": 0.634,
+     "delta": -0.01749999999999996,
+     "initial_rank": 203.128883176244,
+     "final_rank": 177.68911438144886,
+     "initial_identity": 0.4631673873729729,
+     "final_identity": 0.31000799862184114
+    },
+    "59": {
+     "initial": 0.6335,
+     "final": 0.6305,
+     "delta": -0.0030000000000000027,
+     "initial_rank": 200.4512818137597,
+     "final_rank": 177.6003768924987,
+     "initial_identity": 0.4520650251846281,
+     "final_identity": 0.3063401281012378
+    }
+   },
+   "mean_delta": -0.008999999999999972,
+   "sd_delta": 0.007566372975210763,
+   "mean_initial": 0.6373333333333333,
+   "mean_final": 0.6283333333333334,
+   "exploratory_interval": [
+    -0.01749999999999996,
+    -0.0030000000000000027
+   ],
+   "n_seeds": 3
+  }
+ }
+}
