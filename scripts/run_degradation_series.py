@@ -97,6 +97,69 @@ def read_news(split: str, limit: int) -> tuple[list[str], list[int], dict[str, A
     }
 
 
+def read_sst2(train_limit: int, test_limit: int) -> tuple[list[str], list[int], list[str], list[int], dict[str, Any]]:
+    """SST-2 sentiment sample from the GLUE training split, disjoint train/test halves."""
+    from datasets import load_dataset
+
+    ds = load_dataset("nyu-mll/glue", "sst2", split="train")
+    labels = [int(item) for item in ds["label"]]
+    total = train_limit + test_limit
+    order = stratified_indices(labels, total, SPLIT_SEED)
+    counts = {0: 0, 1: 0}
+    train_idx: list[int] = []
+    test_idx: list[int] = []
+    for index in order:
+        label = labels[index]
+        if counts[label] < train_limit // 2:
+            train_idx.append(index)
+        else:
+            test_idx.append(index)
+        counts[label] += 1
+    train_rows = ds.select(train_idx)
+    test_rows = ds.select(test_idx)
+    meta = {
+        "dataset": "nyu-mll/glue",
+        "config": "sst2",
+        "split": "train (disjoint halves)",
+        "train_rows": len(train_idx),
+        "test_rows": len(test_idx),
+        "strategy": "stratified",
+        "sampling_seed": SPLIT_SEED,
+        "row_ids_sha256": digest(list(train_idx) + list(test_idx)),
+    }
+    return (
+        list(train_rows["sentence"]),
+        list(train_rows["label"]),
+        list(test_rows["sentence"]),
+        list(test_rows["label"]),
+        meta,
+    )
+
+
+def lexical_floor(
+    train_texts: Sequence[str],
+    train_labels: Sequence[int],
+    test_texts: Sequence[str],
+    test_labels: Sequence[int],
+) -> dict[str, Any]:
+    """TF-IDF (1-2 gram) + logistic regression on the identical split."""
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import accuracy_score
+
+    vectorizer = TfidfVectorizer(
+        ngram_range=(1, 2), min_df=2, max_features=200_000, sublinear_tf=True
+    )
+    train_matrix = vectorizer.fit_transform(list(train_texts))
+    test_matrix = vectorizer.transform(list(test_texts))
+    classifier = LogisticRegression(C=1.0, max_iter=2000, random_state=42)
+    classifier.fit(train_matrix, list(train_labels))
+    return {
+        "accuracy": float(accuracy_score(test_labels, classifier.predict(test_matrix))),
+        "num_features": int(train_matrix.shape[1]),
+    }
+
+
 def read_wiki(split: str, records: int) -> list[str]:
     from datasets import load_dataset
 
@@ -573,6 +636,7 @@ def main() -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--arms", default="a2,c2,k")
     parser.add_argument("--seeds", default="17,43,59")
+    parser.add_argument("--task", choices=("agnews", "sst2"), default="agnews")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument(
         "--diagnostics",
@@ -606,8 +670,22 @@ def main() -> int:
     from src.data import get_bert_tokenizer
 
     tokenizer = get_bert_tokenizer(TOKENIZER)
-    train_texts, train_labels, train_meta = read_news("train", 200 if args.smoke else TRAIN_LIMIT)
-    test_texts, test_labels, test_meta = read_news("test", 100 if args.smoke else TEST_LIMIT)
+    if args.task == "sst2":
+        (
+            train_texts,
+            train_labels,
+            test_texts,
+            test_labels,
+            train_meta,
+        ) = read_sst2(200 if args.smoke else TRAIN_LIMIT, 100 if args.smoke else TEST_LIMIT)
+        test_meta = dict(train_meta)
+    else:
+        train_texts, train_labels, train_meta = read_news(
+            "train", 200 if args.smoke else TRAIN_LIMIT
+        )
+        test_texts, test_labels, test_meta = read_news(
+            "test", 100 if args.smoke else TEST_LIMIT
+        )
     sample = read_wiki("validation", 32 if args.smoke else VALIDATION_RECORDS)
     corpus = read_wiki("train", records)
 
@@ -647,6 +725,7 @@ def main() -> int:
             "sklearn": version("scikit-learn"),
         },
         "protocol": {
+            "task": args.task,
             "probe": "frozen linear probe: StandardScaler + LogisticRegression(C=1.0, max_iter=1000)",
             "probe_seed": PROBE_SEED,
             "pooling": "masked mean over valid, non-special tokens; L0 = embedding stack",
@@ -668,6 +747,11 @@ def main() -> int:
                 "corpus_revision": WIKI_REVISION,
                 "note": "one artifact per masking policy, shared across seeds; stops on updates",
             },
+            "lexical_floor": (
+                lexical_floor(train_texts, train_labels, test_texts, test_labels)
+                if args.task == "sst2" and not args.smoke
+                else None
+            ),
             "seeds": seeds,
             "stops": list(stops),
             "max_updates": max_updates,
