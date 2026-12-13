@@ -424,3 +424,10 @@ functions; parametrisation adds one).
 - Uncertainty: 3-seed paired deltas with exploratory percentile intervals — A2 [−0.0200, −0.0050], C2 [−0.0305, +0.0015] (includes zero; one seed improves), K [−0.0175, −0.0030] — [`results/person1/p4_seed_analysis.json`](../results/person1/p4_seed_analysis.json). P4 report recalibrated; changelog added.
 - Gate: [`docs/P4_GATE.md`](P4_GATE.md) — provenance, split integrity, tests and control **PASS**; additional seeds **BLOCKED** (branch push not authorised, so the Kaggle kernel could not clone). P4 remains explicitly exploratory; P5 execution is not authorised. P5 design drafted: [`docs/P5_PROTOCOL.md`](P5_PROTOCOL.md).
 - Next action: authorise the branch push, then run `sudeepaaa007/p4s-seeds-71-89` and re-issue the gate with five seeds.
+
+## P4 five-seed validation — 13 December 2026
+
+- Kernel `p4-seeds-71-89` (T4, 6 runs, seeds 71/89) with the validated loader; split hashes match the BERT control exactly; merged into [`results/person1/series_sst2_5seed.json`](../results/person1/series_sst2_5seed.json) (original 3-seed artifact preserved). Analysis: [`results/person1/p4_seed_analysis_5seed.json`](../results/person1/p4_seed_analysis_5seed.json).
+- Five-seed paired deltas: A2 −1.28 ± 0.70 [−1.83, −0.73]; C2 −1.54 ± 1.35 [−2.58, −0.50]; K −0.41 ± 0.95 [−1.17, +0.36]. A2 and C2 intervals now exclude zero; K's includes zero (one K seed +0.9); one C2 seed still improves (+0.15). Ordering C2 > A2 > K preserved; magnitudes smaller than the three-seed estimates.
+- Gate re-issued: all eleven criteria **PASS** ([`docs/P4_GATE.md`](P4_GATE.md)). P4 stays explicitly exploratory (five seeds, small effect, wide intervals). P5 design approved ([`docs/P5_PROTOCOL.md`](P5_PROTOCOL.md)); P5 execution awaits an owner decision.
+- Next action: owner decision on P5 execution (budget × capacity × checkpoint grid, ≈2.5–3 GPU-hours).

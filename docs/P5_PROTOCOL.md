@@ -1,7 +1,7 @@
 # P5 protocol — readout sensitivity of the measured degradation
 
-**Status:** draft. Execution is blocked until the P4 gate is re-issued or the owner authorises
-running on the exploratory base. This document fixes the design so the run is not improvised.
+**Status:** design approved by the P4 gate (13 Dec 2026); execution awaits an explicit owner
+decision. This document fixes the design so the run is not improvised.
 
 ## 1. Question
 

@@ -1,0 +1,218 @@
+{
+ "stage": "p4-seed-analysis",
+ "artifacts": [
+  "results/person1/series_sst2_3seed.json",
+  "/Users/sukesh/.hermes/cache/scratch/p4v_out/out/series.json"
+ ],
+ "split": {
+  "config": "sst2",
+  "dataset": "nyu-mll/glue",
+  "sampling_seed": 42,
+  "test_rows": 2000,
+  "train_rows": 6000
+ },
+ "split_check": "compared equality of every field present in all artifacts; older artifacts predate independent per-split hashes and dataset revision recording",
+ "probe_seed": 42,
+ "design": {
+  "pairing": "conditions paired by encoder seed; probe seed fixed at 42",
+  "independence": "checkpoints from one run are not independent observations",
+  "interval": "2.5-97.5 percentile bootstrap over seed-level paired deltas, 10,000 draws; exploratory at this n"
+ },
+ "arms": {
+  "a2": {
+   "seeds": [
+    17,
+    43,
+    59,
+    71,
+    89
+   ],
+   "per_seed": {
+    "17": {
+     "initial": 0.627,
+     "final": 0.622,
+     "delta": -0.0050000000000000044,
+     "initial_rank": 201.40227606156407,
+     "final_rank": 93.9199357360701,
+     "initial_identity": 0.4674905453563637,
+     "final_identity": 0.14975350142202742
+    },
+    "43": {
+     "initial": 0.6515,
+     "final": 0.6315,
+     "delta": -0.020000000000000018,
+     "initial_rank": 203.128883176244,
+     "final_rank": 95.093596185484,
+     "initial_identity": 0.4631673873729729,
+     "final_identity": 0.12953964917528094
+    },
+    "59": {
+     "initial": 0.6335,
+     "final": 0.6135,
+     "delta": -0.019999999999999907,
+     "initial_rank": 200.4512818137597,
+     "final_rank": 94.17506818220279,
+     "initial_identity": 0.4520650251846281,
+     "final_identity": 0.14468605321280367
+    },
+    "71": {
+     "initial": 0.628,
+     "final": 0.6165,
+     "delta": -0.011499999999999955,
+     "initial_rank": 201.5644890773004,
+     "final_rank": 91.91191793124597,
+     "initial_identity": 0.4567528668086833,
+     "final_identity": 0.16003986431329786
+    },
+    "89": {
+     "initial": 0.627,
+     "final": 0.6195,
+     "delta": -0.007499999999999951,
+     "initial_rank": 201.83620096477551,
+     "final_rank": 83.61929361757862,
+     "initial_identity": 0.46864165839634675,
+     "final_identity": 0.14934545501870627
+    }
+   },
+   "mean_delta": -0.012799999999999968,
+   "sd_delta": 0.00696957674468112,
+   "mean_initial": 0.6334,
+   "mean_final": 0.6206,
+   "exploratory_interval": [
+    -0.018299999999999962,
+    -0.007299999999999973
+   ],
+   "n_seeds": 5
+  },
+  "c2": {
+   "seeds": [
+    17,
+    43,
+    59,
+    71,
+    89
+   ],
+   "per_seed": {
+    "17": {
+     "initial": 0.627,
+     "final": 0.6285,
+     "delta": 0.0014999999999999458,
+     "initial_rank": 201.40227606156407,
+     "final_rank": 57.75399945725514,
+     "initial_identity": 0.4674905453563637,
+     "final_identity": 0.022812414064953823
+    },
+    "43": {
+     "initial": 0.6515,
+     "final": 0.624,
+     "delta": -0.02749999999999997,
+     "initial_rank": 203.128883176244,
+     "final_rank": 67.95892847551443,
+     "initial_identity": 0.4631673873729729,
+     "final_identity": 0.04150157935610976
+    },
+    "59": {
+     "initial": 0.6335,
+     "final": 0.603,
+     "delta": -0.03049999999999997,
+     "initial_rank": 200.4512818137597,
+     "final_rank": 56.25848944451242,
+     "initial_identity": 0.4520650251846281,
+     "final_identity": 0.018212089674212728
+    },
+    "71": {
+     "initial": 0.628,
+     "final": 0.6205,
+     "delta": -0.007499999999999951,
+     "initial_rank": 201.5644890773004,
+     "final_rank": 69.71151564553921,
+     "initial_identity": 0.4567528668086833,
+     "final_identity": 0.05930162534516975
+    },
+    "89": {
+     "initial": 0.627,
+     "final": 0.614,
+     "delta": -0.013000000000000012,
+     "initial_rank": 201.83620096477551,
+     "final_rank": 61.07392383048737,
+     "initial_identity": 0.46864165839634675,
+     "final_identity": 0.03727019578609292
+    }
+   },
+   "mean_delta": -0.015399999999999992,
+   "sd_delta": 0.013492590559266198,
+   "mean_initial": 0.6334,
+   "mean_final": 0.618,
+   "exploratory_interval": [
+    -0.02579999999999998,
+    -0.0050000000000000044
+   ],
+   "n_seeds": 5
+  },
+  "k": {
+   "seeds": [
+    17,
+    43,
+    59,
+    71,
+    89
+   ],
+   "per_seed": {
+    "17": {
+     "initial": 0.627,
+     "final": 0.6205,
+     "delta": -0.00649999999999995,
+     "initial_rank": 201.40227606156407,
+     "final_rank": 180.26797340504194,
+     "initial_identity": 0.4674905453563637,
+     "final_identity": 0.3211241333457604
+    },
+    "43": {
+     "initial": 0.6515,
+     "final": 0.634,
+     "delta": -0.01749999999999996,
+     "initial_rank": 203.128883176244,
+     "final_rank": 177.68911438144886,
+     "initial_identity": 0.4631673873729729,
+     "final_identity": 0.31000799862184114
+    },
+    "59": {
+     "initial": 0.6335,
+     "final": 0.6305,
+     "delta": -0.0030000000000000027,
+     "initial_rank": 200.4512818137597,
+     "final_rank": 177.6003768924987,
+     "initial_identity": 0.4520650251846281,
+     "final_identity": 0.3063401281012378
+    },
+    "71": {
+     "initial": 0.628,
+     "final": 0.6255,
+     "delta": -0.0025000000000000577,
+     "initial_rank": 201.5644890773004,
+     "final_rank": 176.56546744515455,
+     "initial_identity": 0.4567528668086833,
+     "final_identity": 0.3131648073990589
+    },
+    "89": {
+     "initial": 0.627,
+     "final": 0.636,
+     "delta": 0.009000000000000008,
+     "initial_rank": 201.83620096477551,
+     "final_rank": 177.6324178739785,
+     "initial_identity": 0.46864165839634675,
+     "final_identity": 0.31574804662652667
+    }
+   },
+   "mean_delta": -0.0040999999999999925,
+   "sd_delta": 0.009496051811147604,
+   "mean_initial": 0.6334,
+   "mean_final": 0.6293000000000001,
+   "exploratory_interval": [
+    -0.011699999999999978,
+    0.0036000000000000034
+   ],
+   "n_seeds": 5
+  }
+ }
+}
