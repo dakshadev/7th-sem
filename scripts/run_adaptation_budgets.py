@@ -244,7 +244,10 @@ def main() -> int:
                 args.out / f"train-{label}-s{seed}",
                 tuple(source_stops.values()),
             )
-            starts: dict[str, dict[str, torch.Tensor] | None] = {"init": None}
+            # The random start is shared by both arms; record it once per seed.
+            starts: dict[str, dict[str, torch.Tensor] | None] = (
+                {"init": None} if label == arms[0] else {}
+            )
             for budget, update in source_stops.items():
                 starts[f"{label}@{budget}"] = trained[update]
             for arm, state in starts.items():
