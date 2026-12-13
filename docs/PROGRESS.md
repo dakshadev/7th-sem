@@ -380,3 +380,10 @@ functions; parametrisation adds one).
 - Interpretation: rank collapse of the final layer is the common signature and tracks transfer better than rotation; CLS pooling degrades far more than mean pooling; ~2 points are target-independent (K, representation unchanged). H1/H3 supported in the rank-collapse form, H2 untested, H4 awaiting P2, H5 partly exercised.
 - Prior local CPU run (A2/K, seed 17) ended 2.6 points off the GPU endpoint; cause identified — masks are drawn with the on-device torch RNG, so CPU and CUDA runs at the same seed are different trainings. The GPU grid is authoritative; the CPU run is superseded.
 - Next action: run P2 on Kaggle GPU (100/400/1,000 labels × full/top-layer × 5 starts × 3 seeds), then P3 nonlinear probe + token identity.
+
+## P3 complete — the loss is information, not re-parameterisation — 13 December 2026
+
+- Kernel `sudeepaaa007/p3-diagnostics` (T4, 84 min, 9 runs), same grid plus three diagnostics per snapshot. Artifact replaced with the superset: [`results/person1/series_degradation_3seed.json`](../results/person1/series_degradation_3seed.json); write-up [`docs/P3_RESULTS.md`](P3_RESULTS.md).
+- Measured: at init the MLP probe beats the linear probe by +2.3 pts; at 5M it is *worse* (−4.1 A2, −7.6 C2), so nonlinearity does not recover the lost accuracy. Token identity separation falls 0.481 → 0.181 (A2), → 0.005 (C2), → 0.327 (K). C2's within/between cosines both reach ≈0.91 by 700k — a near-isotropic final layer. The swap-similarity diagnostic saturated at 0.9995 and could not test invariance (pairs too similar).
+- Conclusion: training compresses the final layer into a low-rank, near-isotropic space where distinct words stop being separable; the pooled vector loses topic information and no readout recovers it. C2 > A2 > K on every diagnostic — objective-driven, with a smaller target-independent component.
+- Next action: P2 adaptation study (kernel `p2-adaptation-budgets`, running) to test whether the damaged features still adapt better than random under few labels (H4).
