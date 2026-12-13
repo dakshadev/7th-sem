@@ -64,6 +64,10 @@ ARMS = {
     "a2": ROOT / "configs" / "latent_a2_v2.json",
     "c2": ROOT / "configs" / "mlm_c2_v2.json",
     "k": ROOT / "configs" / "latent_k_constant.json",
+    # mechanism arms: J removes the EMA teacher, H and I add anti-collapse regularisers
+    "j": ROOT / "configs" / "latent_j_noema.json",
+    "h": ROOT / "configs" / "latent_h_vicreg.json",
+    "i": ROOT / "configs" / "latent_i_barlow.json",
 }
 Batch = dict[str, Tensor]
 
@@ -329,9 +333,18 @@ def swap_similarity(
     cosine = (left * right).sum(axis=1) / (
         np.linalg.norm(left, axis=1) * np.linalg.norm(right, axis=1) + 1e-8
     )
+    cut = int(0.8 * len(pairs))
+    train_features = np.concatenate([left[:cut], right[:cut]])
+    train_labels = np.concatenate([np.zeros(cut, dtype=int), np.ones(cut, dtype=int)])
+    test_features = np.concatenate([left[cut:], right[cut:]])
+    test_labels = np.concatenate(
+        [np.zeros(len(pairs) - cut, dtype=int), np.ones(len(pairs) - cut, dtype=int)]
+    )
+    probe = probe_features(train_features, train_labels, test_features, test_labels, seed=42)
     return {
         "mean_pairwise_cosine": float(cosine.mean()),
         "fraction_above_0.99": float((cosine > 0.99).mean()),
+        "probe_accuracy": float(probe["accuracy"]),
     }
 
 
@@ -633,8 +646,9 @@ def main() -> int:
                     "mlp": "StandardScaler + MLPClassifier(hidden 256, alpha 1e-3, 60 iters, seed 42)",
                     "token_identity": "within- vs between-word cosine of final-layer token vectors, "
                     "top-150 token ids over 500 sentences",
-                    "swap_similarity": "mean pooled cosine over 400 original/word-swapped pairs "
-                    "(results/person1/word_order_task.json)",
+                    "swap_similarity": "mean pooled cosine and linear order-discrimination "
+                    "accuracy over 400 original/word-swapped pairs "
+                    "(results/person1/word_order_task.json; 80/20 split)",
                 }
             ),
         },
