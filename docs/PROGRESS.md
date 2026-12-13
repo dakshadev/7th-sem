@@ -409,3 +409,10 @@ functions; parametrisation adds one).
 - Measured: the probe fitted at update 0 falls to 0.39 by 128 updates and 0.28 at 5M in every arm, while a refit probe loses only 2–6 pts. Barlow loses the init directions too (fixed 0.27, cos 0.42) despite preserving rank (156) and identity (0.42).
 - Correction: the P3 "information, not re-parameterisation" claim is weakened — the MLP's 5M underperformance may be overfitting, and a refit readout recovers most of the accuracy. What stands: the residual 2–6 pt gap is real, reproducible and objective-ordered; rank, identity and init-direction each dissociate, so no single geometry statistic explains it. P3/P3B carry revision notes.
 - Next action: P4 second task; a readout-generalisation check (more labels / capacity sweep) to test whether the residual gap is probe overfitting.
+
+## P4 complete — the effect replicates on SST-2, at a third the size — 13 December 2026
+
+- Kernel `p4-sst2` (T4, 68 min, 9 runs: A2/C2/K × 3 seeds) on SST-2 (6,000/2,000 disjoint halves from the GLUE train split, stratified seed 42). Lexical floor 0.793. Artifact [`results/person1/series_sst2_3seed.json`](../results/person1/series_sst2_3seed.json); write-up [`docs/P4_RESULTS.md`](P4_RESULTS.md).
+- Measured: ΔL4 A2 −1.5 ± 0.9, C2 −1.9 ± 1.8, K −0.9 ± 0.8 (vs AG News −4.3 / −6.4 / −2.0). Same ordering C2 > A2 > K; rank 202 → 94 (A2) / 61 (C2) / 179 (K); identity 0.46 → 0.14 / 0.03 / 0.31; embeddings flat; MLP below linear in trained arms and above it for K.
+- Conclusion: the degradation is not AG News-specific — the same objectives damage the same layer in the same order on a sentiment task — but its magnitude is task-dependent, about a third as large here. Both tasks sit far below their lexical floors (0.793 SST-2, 0.875 AG News).
+- Next action: a frozen-BERT positive control on SST-2 to bound the probe there, and the readout-generalisation check (more probe labels / capacity) to test whether the residual gap is probe overfitting.
