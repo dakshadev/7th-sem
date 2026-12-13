@@ -402,3 +402,10 @@ functions; parametrisation adds one).
 - Decisive nuance: Barlow restores rank and token identity to near-control levels but leaves the transfer loss as bad as A2, so rank collapse is a symptom, not a sufficient cause. Removing EMA shrinks the loss by ~0.7 pt and raises rank by ~19, with identity unchanged.
 - Order probe (linear original-vs-swapped discrimination) sits at chance at every snapshot and at init for all arms: training creates no measurable order invariance, and the final-layer pooled features never carried the order contrast. H2 not supported by this measure.
 - Next action: P4 second downstream task (non-topic) to test task-generality; then a direction-alignment diagnostic along the initialization-time probe direction.
+
+## P3c complete — stale-probe transfer corrects the P3 wording — 13 December 2026
+
+- Kernel `p3c-direction` (T4, 94 min, 9 runs: A2/C2/I × 3 seeds) with a fixed-init-probe diagnostic and coefficient alignment. Artifact [`results/person1/series_direction_3seed.json`](../results/person1/series_direction_3seed.json); write-up [`docs/P3C_RESULTS.md`](P3C_RESULTS.md).
+- Measured: the probe fitted at update 0 falls to 0.39 by 128 updates and 0.28 at 5M in every arm, while a refit probe loses only 2–6 pts. Barlow loses the init directions too (fixed 0.27, cos 0.42) despite preserving rank (156) and identity (0.42).
+- Correction: the P3 "information, not re-parameterisation" claim is weakened — the MLP's 5M underperformance may be overfitting, and a refit readout recovers most of the accuracy. What stands: the residual 2–6 pt gap is real, reproducible and objective-ordered; rank, identity and init-direction each dissociate, so no single geometry statistic explains it. P3/P3B carry revision notes.
+- Next action: P4 second task; a readout-generalisation check (more labels / capacity sweep) to test whether the residual gap is probe overfitting.

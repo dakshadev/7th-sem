@@ -15,7 +15,13 @@ Diagnostics:
 - **Swap similarity** — mean pooled cosine over 400 original/word-swapped pairs from
   `results/person1/word_order_task.json`; a rise would indicate learned word-order invariance (H2).
 
-## 1. Results, mean over seeds 17 / 43 / 59
+> **Revision after P3c (13 December 2026):** the fixed-init-probe diagnostic shows the encoder's
+> code rotates almost immediately (stale probe 0.61 → 0.28) while a refit probe recovers most of
+> the accuracy. The MLP's underperformance at 5M may be overfitting rather than evidence of lost
+> information, so "information, not re-parameterisation" is weaker than stated here. The measured
+> numbers below stand; the causal wording is superseded by [`P3C_RESULTS.md`](P3C_RESULTS.md).
+
+## 1. The trajectory, mean over seeds 17 / 43 / 59
 
 A2 (latent):
 

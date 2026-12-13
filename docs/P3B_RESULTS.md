@@ -10,6 +10,11 @@ interventions:
 
 Artifact: `results/person1/series_mechanism_3seed.json`.
 
+> **Revision after P3c (13 December 2026):** the fixed-init-probe result shows that init-direction
+> loss also dissociates from the residual accuracy drop (Barlow loses init directions like the
+> others while preserving rank and identity). Read this note as "no single geometry statistic
+> explains the residual gap", not as a mechanism. See [`P3C_RESULTS.md`](P3C_RESULTS.md).
+
 ## 1. Result (5M endpoint, mean ± sd over seeds; delta = L4 acc − init L4 acc)
 
 | Arm | Δ linear L4 | Rank (L4) | Identity separation | MLP L4 | Swap-probe acc |
