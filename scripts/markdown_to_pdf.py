@@ -136,7 +136,7 @@ def inline_html(children: list | None) -> str:
             parts.append("</i>")
         elif token.type == "code_inline":
             parts.append(
-                f'<font face="Mono" size="8.4" backColor="#f4f4f6">{escape(token.content)}</font>'
+                f'<font face="Courier" size="8.4" color="#1f3864">{escape(token.content)}</font>'
             )
         elif token.type == "link_open":
             parts.append('<font color="#1f3864">')
