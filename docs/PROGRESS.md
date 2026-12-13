@@ -394,3 +394,11 @@ functions; parametrisation adds one).
 - Measured (full fine-tuning, mean over seeds): at 100 labels A2@5M 0.3468 vs init 0.3152 (+3.2, every seed); at 400 0.4730 vs 0.4592; at 1,000 init 0.5652 beats A2@5M 0.5503 (and A2@700k 0.5748 beats both). C2@700k is below init at every budget; C2@5M only wins at 100 labels (+1.8). Top-layer-only adaptation is uniformly worse and C2's collapses (−6 to −19).
 - Interpretation: the frozen-linear-probe result stands, but it is readout-dependent — the degraded features remain better than random for 100–400-label full fine-tuning and lose that advantage by 1,000 labels. The usable structure sits below the damaged final layer.
 - Next action: close H2 with a genuine word-swap task (the current pairs saturate at cosine 0.9995), and isolate the rank-collapse mechanism (predictor capacity / target redundancy / EMA horizon).
+
+## P3b complete — interventions: EMA contributes, Barlow dissociates geometry from transfer — 13 December 2026
+
+- Kernel `p3b-mechanism` (T4, 79 min, 9 runs): J (no EMA), H (VICReg 0.1), I (Barlow 0.01), same grid + diagnostics + a swap-discrimination probe. Artifact [`results/person1/series_mechanism_3seed.json`](../results/person1/series_mechanism_3seed.json); write-up [`docs/P3B_RESULTS.md`](P3B_RESULTS.md).
+- Measured (5M, mean over seeds): ΔL4 A2 −4.3, J −3.6, H −3.1, I −4.7, K −2.0; final rank 73 / 92 / 118 / 156 / 191; identity separation 0.18 / 0.17 / 0.26 / 0.42 / 0.33.
+- Decisive nuance: Barlow restores rank and token identity to near-control levels but leaves the transfer loss as bad as A2, so rank collapse is a symptom, not a sufficient cause. Removing EMA shrinks the loss by ~0.7 pt and raises rank by ~19, with identity unchanged.
+- Order probe (linear original-vs-swapped discrimination) sits at chance at every snapshot and at init for all arms: training creates no measurable order invariance, and the final-layer pooled features never carried the order contrast. H2 not supported by this measure.
+- Next action: P4 second downstream task (non-topic) to test task-generality; then a direction-alignment diagnostic along the initialization-time probe direction.

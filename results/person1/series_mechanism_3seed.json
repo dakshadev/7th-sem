@@ -1,0 +1,2880 @@
+{
+  "stage": "series",
+  "code_commit": "65afad1b64b8d0edc8d834cd41c0080f173c407e",
+  "environment": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "gpu": "Tesla T4",
+    "transformers": "5.20.2",
+    "datasets": "4.8.5",
+    "sklearn": "1.6.1"
+  },
+  "protocol": {
+    "probe": "frozen linear probe: StandardScaler + LogisticRegression(C=1.0, max_iter=1000)",
+    "probe_seed": 42,
+    "pooling": "masked mean over valid, non-special tokens; L0 = embedding stack",
+    "headline_layer": "L4 (mean); L4_cls reported alongside",
+    "train": {
+      "dataset": "fancyzhx/ag_news",
+      "revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+      "split": "train",
+      "rows": 6000,
+      "strategy": "stratified",
+      "sampling_seed": 42,
+      "row_ids_sha256": "9f81b0a626e3065d27b7030fa8a0bd43620fe67a1098156652fcb0ef1dfcc979",
+      "records_sha256": "d92b41ede27018b43d371d9b416255f73a73dae0247f71a825f4046104e3cbe3"
+    },
+    "test": {
+      "dataset": "fancyzhx/ag_news",
+      "revision": "eb185aade064a813bc0b7f42de02595523103ca4",
+      "split": "test",
+      "rows": 2000,
+      "strategy": "stratified",
+      "sampling_seed": 42,
+      "row_ids_sha256": "a64dde07c6a5cc6c8231537da84f5f5d9baf31961685bdfb36d7fec32399aa2e",
+      "records_sha256": "e2300f355e12ac8fe1de98730a945edef1ec45868ec3a4e973c88d3836685faf"
+    },
+    "cka": "linear CKA against the same layer at update 0",
+    "validation": {
+      "dataset": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "split": "validation",
+      "records": 512,
+      "mask_seed": 17001
+    },
+    "artifact": {
+      "records": 90000,
+      "seed": 17,
+      "batch_size": 8,
+      "corpus_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "note": "one artifact per masking policy, shared across seeds; stops on updates"
+    },
+    "seeds": [
+      17,
+      43,
+      59
+    ],
+    "stops": [
+      128,
+      1212,
+      4339,
+      8679
+    ],
+    "max_updates": 8679,
+    "diagnostics": {
+      "mlp": "StandardScaler + MLPClassifier(hidden 256, alpha 1e-3, 60 iters, seed 42)",
+      "token_identity": "within- vs between-word cosine of final-layer token vectors, top-150 token ids over 500 sentences",
+      "swap_similarity": "mean pooled cosine and linear order-discrimination accuracy over 400 original/word-swapped pairs (results/person1/word_order_task.json; 80/20 split)"
+    }
+  },
+  "arms": {
+    "j-s17": {
+      "config": "configs/latent_j_noema.json",
+      "seed": 17,
+      "snapshots": [
+        {
+          "updates": 0,
+          "nonpadding_tokens": 0,
+          "train_loss_last_window": null,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.613,
+              "macro_f1": 0.6131246163404198
+            },
+            "L1": {
+              "accuracy": 0.611,
+              "macro_f1": 0.6113087181721873
+            },
+            "L2": {
+              "accuracy": 0.6195,
+              "macro_f1": 0.6197226389728488
+            },
+            "L3": {
+              "accuracy": 0.6145,
+              "macro_f1": 0.6147378921604899
+            },
+            "L4": {
+              "accuracy": 0.6085,
+              "macro_f1": 0.608696363039051
+            },
+            "L4_cls": {
+              "accuracy": 0.587,
+              "macro_f1": 0.5869898569682193
+            }
+          },
+          "cka_vs_init": {
+            "L0": 1.0,
+            "L1": 1.0,
+            "L2": 1.0,
+            "L3": 1.0,
+            "L4": 1.0,
+            "L4_cls": 1.0
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 199.02617771417775,
+            "effective_rank_covariance": 105.71901839145441,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 1.9360425327948592,
+          "observation_seconds": 19.550710521999974,
+          "diagnostics": {
+            "mlp_accuracy": 0.645,
+            "token_identity": {
+              "within_word_cosine": 0.5153571771930346,
+              "between_word_cosine": 0.03734502013221083,
+              "separation": 0.4780121570608238
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.999563455581665,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.4875
+            },
+            "seconds": 27.983003018999966
+          }
+        },
+        {
+          "updates": 128,
+          "nonpadding_tokens": 74457,
+          "train_loss_last_window": 1.3580006971023977,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.612,
+              "macro_f1": 0.612104386145746
+            },
+            "L1": {
+              "accuracy": 0.6055,
+              "macro_f1": 0.6057324933141122
+            },
+            "L2": {
+              "accuracy": 0.6125,
+              "macro_f1": 0.6126854021089565
+            },
+            "L3": {
+              "accuracy": 0.6085,
+              "macro_f1": 0.6087960431152346
+            },
+            "L4": {
+              "accuracy": 0.604,
+              "macro_f1": 0.6045677430599841
+            },
+            "L4_cls": {
+              "accuracy": 0.5755,
+              "macro_f1": 0.5757154204603321
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999997727904886,
+            "L1": 0.9991154508810431,
+            "L2": 0.997910418246873,
+            "L3": 0.996381561927215,
+            "L4": 0.9941271350800033,
+            "L4_cls": 0.9828199268546111
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 193.14169197506703,
+            "effective_rank_covariance": 94.28225778495508,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.7266807189616683,
+          "observation_seconds": 19.260974738000016,
+          "diagnostics": {
+            "mlp_accuracy": 0.638,
+            "token_identity": {
+              "within_word_cosine": 0.46131093712440857,
+              "between_word_cosine": 0.037950443696912715,
+              "separation": 0.4233604934274959
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994962811470032,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 27.950984559000005
+          }
+        },
+        {
+          "updates": 1212,
+          "nonpadding_tokens": 700030,
+          "train_loss_last_window": 0.8898462378419936,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6105,
+              "macro_f1": 0.6106013936132284
+            },
+            "L1": {
+              "accuracy": 0.6175,
+              "macro_f1": 0.617706147804892
+            },
+            "L2": {
+              "accuracy": 0.61,
+              "macro_f1": 0.6101722000096486
+            },
+            "L3": {
+              "accuracy": 0.61,
+              "macro_f1": 0.6103948100932399
+            },
+            "L4": {
+              "accuracy": 0.6115,
+              "macro_f1": 0.6117177029210239
+            },
+            "L4_cls": {
+              "accuracy": 0.5285,
+              "macro_f1": 0.528614389189624
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.999981986092746,
+            "L1": 0.9662493830906979,
+            "L2": 0.9186957690528785,
+            "L3": 0.8697862644735148,
+            "L4": 0.7928430570112136,
+            "L4_cls": 0.9112244362162907
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 165.2027523784818,
+            "effective_rank_covariance": 44.24900855590246,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.608421890541018,
+          "observation_seconds": 21.420598943000016,
+          "diagnostics": {
+            "mlp_accuracy": 0.5995,
+            "token_identity": {
+              "within_word_cosine": 0.22772354533266426,
+              "between_word_cosine": 0.03716936340936434,
+              "separation": 0.19055418192329993
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9996554851531982,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.48125
+            },
+            "seconds": 29.829705348000005
+          }
+        },
+        {
+          "updates": 4339,
+          "nonpadding_tokens": 2503486,
+          "train_loss_last_window": 0.645993871614337,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6125,
+              "macro_f1": 0.6126293878166853
+            },
+            "L1": {
+              "accuracy": 0.6235,
+              "macro_f1": 0.6235747630280357
+            },
+            "L2": {
+              "accuracy": 0.6045,
+              "macro_f1": 0.6047893660650502
+            },
+            "L3": {
+              "accuracy": 0.5975,
+              "macro_f1": 0.5980115908896968
+            },
+            "L4": {
+              "accuracy": 0.5845,
+              "macro_f1": 0.5844057966474763
+            },
+            "L4_cls": {
+              "accuracy": 0.5235,
+              "macro_f1": 0.5219789273440295
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999010714147945,
+            "L1": 0.9097629529728256,
+            "L2": 0.7868970478041478,
+            "L3": 0.701660869060176,
+            "L4": 0.6772630816213933,
+            "L4_cls": 0.8684018652193305
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 107.28107579682562,
+            "effective_rank_covariance": 6.444652220413195,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.4759524007113386,
+          "observation_seconds": 61.53623497000001,
+          "diagnostics": {
+            "mlp_accuracy": 0.5675,
+            "token_identity": {
+              "within_word_cosine": 0.23437447847450132,
+              "between_word_cosine": 0.060071493366565185,
+              "separation": 0.17430298510793613
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9981547594070435,
+              "fraction_above_0.99": 0.96,
+              "probe_accuracy": 0.51875
+            },
+            "seconds": 70.07136378200005
+          }
+        },
+        {
+          "updates": 8679,
+          "nonpadding_tokens": 4995100,
+          "train_loss_last_window": 0.562791152857244,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.615,
+              "macro_f1": 0.6150617403296066
+            },
+            "L1": {
+              "accuracy": 0.623,
+              "macro_f1": 0.6232798864661891
+            },
+            "L2": {
+              "accuracy": 0.602,
+              "macro_f1": 0.60209109162277
+            },
+            "L3": {
+              "accuracy": 0.5915,
+              "macro_f1": 0.591609421012449
+            },
+            "L4": {
+              "accuracy": 0.5775,
+              "macro_f1": 0.577337430976916
+            },
+            "L4_cls": {
+              "accuracy": 0.513,
+              "macro_f1": 0.5122120633432937
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9998700997674784,
+            "L1": 0.9053712888548878,
+            "L2": 0.7728194934698742,
+            "L3": 0.630334224499283,
+            "L4": 0.5786640475592842,
+            "L4_cls": 0.8498673974078013
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 96.59869754239276,
+            "effective_rank_covariance": 9.279558711470946,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.40289639349004447,
+          "observation_seconds": 63.923850609000056,
+          "diagnostics": {
+            "mlp_accuracy": 0.549,
+            "token_identity": {
+              "within_word_cosine": 0.25309798890020113,
+              "between_word_cosine": 0.09449553345783704,
+              "separation": 0.1586024554423641
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9987831711769104,
+              "fraction_above_0.99": 0.9875,
+              "probe_accuracy": 0.53125
+            },
+            "seconds": 72.697472371
+          }
+        }
+      ]
+    },
+    "j-s43": {
+      "config": "configs/latent_j_noema.json",
+      "seed": 43,
+      "snapshots": [
+        {
+          "updates": 0,
+          "nonpadding_tokens": 0,
+          "train_loss_last_window": null,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.6384207268755707
+            },
+            "L1": {
+              "accuracy": 0.638,
+              "macro_f1": 0.6377155539799642
+            },
+            "L2": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6324088677945684
+            },
+            "L3": {
+              "accuracy": 0.626,
+              "macro_f1": 0.625875330742935
+            },
+            "L4": {
+              "accuracy": 0.618,
+              "macro_f1": 0.6177961588762007
+            },
+            "L4_cls": {
+              "accuracy": 0.5835,
+              "macro_f1": 0.5833804481429158
+            }
+          },
+          "cka_vs_init": {
+            "L0": 1.0,
+            "L1": 1.0,
+            "L2": 1.0,
+            "L3": 1.0,
+            "L4": 1.0,
+            "L4_cls": 1.0
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 198.95425300382556,
+            "effective_rank_covariance": 105.25073353624907,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 1.9764239828246248,
+          "observation_seconds": 18.328911172000062,
+          "diagnostics": {
+            "mlp_accuracy": 0.6365,
+            "token_identity": {
+              "within_word_cosine": 0.5167204682957219,
+              "between_word_cosine": 0.031901438447098994,
+              "separation": 0.48481902984862296
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9995256662368774,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.4875
+            },
+            "seconds": 27.047766995000075
+          }
+        },
+        {
+          "updates": 128,
+          "nonpadding_tokens": 74457,
+          "train_loss_last_window": 1.369922015350312,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.6384131692193249
+            },
+            "L1": {
+              "accuracy": 0.635,
+              "macro_f1": 0.6347879331496273
+            },
+            "L2": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6323025289961183
+            },
+            "L3": {
+              "accuracy": 0.625,
+              "macro_f1": 0.6247318838705641
+            },
+            "L4": {
+              "accuracy": 0.615,
+              "macro_f1": 0.6148305495290236
+            },
+            "L4_cls": {
+              "accuracy": 0.5875,
+              "macro_f1": 0.5873597359919783
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999996945808962,
+            "L1": 0.9989529630877431,
+            "L2": 0.9973598337269868,
+            "L3": 0.9948289907553243,
+            "L4": 0.9907502730437608,
+            "L4_cls": 0.9828895769784041
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 192.4951947789244,
+            "effective_rank_covariance": 92.50203355357556,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.7463384178887218,
+          "observation_seconds": 19.21904275099996,
+          "diagnostics": {
+            "mlp_accuracy": 0.63,
+            "token_identity": {
+              "within_word_cosine": 0.4617220015771356,
+              "between_word_cosine": 0.035497623325385246,
+              "separation": 0.42622437825175036
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994999170303345,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.50625
+            },
+            "seconds": 27.801564471000006
+          }
+        },
+        {
+          "updates": 1212,
+          "nonpadding_tokens": 700030,
+          "train_loss_last_window": 0.9079428133554757,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6365,
+              "macro_f1": 0.6364331202827817
+            },
+            "L1": {
+              "accuracy": 0.631,
+              "macro_f1": 0.6304343873691677
+            },
+            "L2": {
+              "accuracy": 0.6235,
+              "macro_f1": 0.6235675727653973
+            },
+            "L3": {
+              "accuracy": 0.6145,
+              "macro_f1": 0.6143277513177463
+            },
+            "L4": {
+              "accuracy": 0.596,
+              "macro_f1": 0.5958912418408856
+            },
+            "L4_cls": {
+              "accuracy": 0.5475,
+              "macro_f1": 0.5472971013258506
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999817784529962,
+            "L1": 0.9773663265738934,
+            "L2": 0.9385705294701353,
+            "L3": 0.9101346481809318,
+            "L4": 0.8842645183806949,
+            "L4_cls": 0.8676386795511429
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 154.7742277739304,
+            "effective_rank_covariance": 30.30708784504826,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.6443387280667806,
+          "observation_seconds": 38.33737387299993,
+          "diagnostics": {
+            "mlp_accuracy": 0.603,
+            "token_identity": {
+              "within_word_cosine": 0.23968882097544914,
+              "between_word_cosine": 0.021124273611966685,
+              "separation": 0.21856454736348246
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.999420166015625,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.49375
+            },
+            "seconds": 46.87548753899989
+          }
+        },
+        {
+          "updates": 4339,
+          "nonpadding_tokens": 2503486,
+          "train_loss_last_window": 0.7078853487037122,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.6384728648422656
+            },
+            "L1": {
+              "accuracy": 0.624,
+              "macro_f1": 0.6237042595173365
+            },
+            "L2": {
+              "accuracy": 0.6165,
+              "macro_f1": 0.6161858913521427
+            },
+            "L3": {
+              "accuracy": 0.6005,
+              "macro_f1": 0.600317805199246
+            },
+            "L4": {
+              "accuracy": 0.5855,
+              "macro_f1": 0.5851256404602753
+            },
+            "L4_cls": {
+              "accuracy": 0.539,
+              "macro_f1": 0.5383141001962541
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999092799790681,
+            "L1": 0.8996552554251293,
+            "L2": 0.7684283772521356,
+            "L3": 0.6946328027316677,
+            "L4": 0.6293667366086342,
+            "L4_cls": 0.5511294229386542
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 97.89514337637107,
+            "effective_rank_covariance": 6.973188034216881,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.5137765954134028,
+          "observation_seconds": 63.584157901000026,
+          "diagnostics": {
+            "mlp_accuracy": 0.5605,
+            "token_identity": {
+              "within_word_cosine": 0.25397643681821,
+              "between_word_cosine": 0.07413468691154225,
+              "separation": 0.1798417499066678
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9988877773284912,
+              "fraction_above_0.99": 0.98,
+              "probe_accuracy": 0.49375
+            },
+            "seconds": 71.77647632499998
+          }
+        },
+        {
+          "updates": 8679,
+          "nonpadding_tokens": 4995100,
+          "train_loss_last_window": 0.6091165780089796,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6395,
+              "macro_f1": 0.639428735969911
+            },
+            "L1": {
+              "accuracy": 0.6245,
+              "macro_f1": 0.6243069554992142
+            },
+            "L2": {
+              "accuracy": 0.628,
+              "macro_f1": 0.6278071198614126
+            },
+            "L3": {
+              "accuracy": 0.599,
+              "macro_f1": 0.5987092847099341
+            },
+            "L4": {
+              "accuracy": 0.588,
+              "macro_f1": 0.5873962158146444
+            },
+            "L4_cls": {
+              "accuracy": 0.5385,
+              "macro_f1": 0.5377793006550189
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9998774074601121,
+            "L1": 0.9119112946872608,
+            "L2": 0.7968449046219227,
+            "L3": 0.6805608788233378,
+            "L4": 0.5884264263388049,
+            "L4_cls": 0.5655372710740801
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 85.2353102139946,
+            "effective_rank_covariance": 7.799142867194653,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.44735668046687865,
+          "observation_seconds": 72.58393564300013,
+          "diagnostics": {
+            "mlp_accuracy": 0.553,
+            "token_identity": {
+              "within_word_cosine": 0.25085000490561815,
+              "between_word_cosine": 0.06807697249117843,
+              "separation": 0.1827730324144397
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9987660050392151,
+              "fraction_above_0.99": 0.98,
+              "probe_accuracy": 0.48125
+            },
+            "seconds": 80.98272388800001
+          }
+        }
+      ]
+    },
+    "j-s59": {
+      "config": "configs/latent_j_noema.json",
+      "seed": 59,
+      "snapshots": [
+        {
+          "updates": 0,
+          "nonpadding_tokens": 0,
+          "train_loss_last_window": null,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.633,
+              "macro_f1": 0.6321232934371549
+            },
+            "L1": {
+              "accuracy": 0.6265,
+              "macro_f1": 0.6257684698275721
+            },
+            "L2": {
+              "accuracy": 0.6225,
+              "macro_f1": 0.621899058583357
+            },
+            "L3": {
+              "accuracy": 0.613,
+              "macro_f1": 0.6123289474372879
+            },
+            "L4": {
+              "accuracy": 0.6125,
+              "macro_f1": 0.6120524289887415
+            },
+            "L4_cls": {
+              "accuracy": 0.564,
+              "macro_f1": 0.5639563971155989
+            }
+          },
+          "cka_vs_init": {
+            "L0": 1.0,
+            "L1": 1.0,
+            "L2": 1.0,
+            "L3": 1.0,
+            "L4": 1.0,
+            "L4_cls": 1.0
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 199.36076848596892,
+            "effective_rank_covariance": 107.28273872817583,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 1.9653630848938735,
+          "observation_seconds": 13.909407724000175,
+          "diagnostics": {
+            "mlp_accuracy": 0.6275,
+            "token_identity": {
+              "within_word_cosine": 0.5117337486675773,
+              "between_word_cosine": 0.03286289178104639,
+              "separation": 0.47887085688653086
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9995153546333313,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 22.286771502999954
+          }
+        },
+        {
+          "updates": 128,
+          "nonpadding_tokens": 74457,
+          "train_loss_last_window": 1.3696892675943673,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6316415920999903
+            },
+            "L1": {
+              "accuracy": 0.623,
+              "macro_f1": 0.6223486408997958
+            },
+            "L2": {
+              "accuracy": 0.624,
+              "macro_f1": 0.6233811039982144
+            },
+            "L3": {
+              "accuracy": 0.6035,
+              "macro_f1": 0.6030084923646171
+            },
+            "L4": {
+              "accuracy": 0.602,
+              "macro_f1": 0.6015403739359944
+            },
+            "L4_cls": {
+              "accuracy": 0.5705,
+              "macro_f1": 0.5705472740015071
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999997399487052,
+            "L1": 0.9977429172220551,
+            "L2": 0.9934927307139932,
+            "L3": 0.989595773233576,
+            "L4": 0.9851815856221441,
+            "L4_cls": 0.9598366296612929
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 193.18644349677626,
+            "effective_rank_covariance": 94.86192010556044,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.7519060281995531,
+          "observation_seconds": 17.46665701400002,
+          "diagnostics": {
+            "mlp_accuracy": 0.616,
+            "token_identity": {
+              "within_word_cosine": 0.45324183352341024,
+              "between_word_cosine": 0.031215871089298162,
+              "separation": 0.42202596243411206
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994482398033142,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.49375
+            },
+            "seconds": 26.113213819000066
+          }
+        },
+        {
+          "updates": 1212,
+          "nonpadding_tokens": 700030,
+          "train_loss_last_window": 0.9623879734426737,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6335,
+              "macro_f1": 0.6325657873835733
+            },
+            "L1": {
+              "accuracy": 0.6265,
+              "macro_f1": 0.6257554138794659
+            },
+            "L2": {
+              "accuracy": 0.612,
+              "macro_f1": 0.6113361874503345
+            },
+            "L3": {
+              "accuracy": 0.607,
+              "macro_f1": 0.6058854887441583
+            },
+            "L4": {
+              "accuracy": 0.592,
+              "macro_f1": 0.5914999583700817
+            },
+            "L4_cls": {
+              "accuracy": 0.541,
+              "macro_f1": 0.5409719294065615
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999860404001426,
+            "L1": 0.9869784167991021,
+            "L2": 0.9579306982277194,
+            "L3": 0.9322727699752262,
+            "L4": 0.893760976251879,
+            "L4_cls": 0.8905973484280785
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 155.56845297582112,
+            "effective_rank_covariance": 30.133262423190025,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.6764695785634149,
+          "observation_seconds": 30.04270560199984,
+          "diagnostics": {
+            "mlp_accuracy": 0.5955,
+            "token_identity": {
+              "within_word_cosine": 0.22602268026532496,
+              "between_word_cosine": 0.013751092903641455,
+              "separation": 0.2122715873616835
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9992856383323669,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 38.496082276999914
+          }
+        },
+        {
+          "updates": 4339,
+          "nonpadding_tokens": 2503486,
+          "train_loss_last_window": 0.7103611449711025,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.637713710189556
+            },
+            "L1": {
+              "accuracy": 0.6175,
+              "macro_f1": 0.6167808818789766
+            },
+            "L2": {
+              "accuracy": 0.602,
+              "macro_f1": 0.6011430581363751
+            },
+            "L3": {
+              "accuracy": 0.5905,
+              "macro_f1": 0.5900808264772526
+            },
+            "L4": {
+              "accuracy": 0.574,
+              "macro_f1": 0.573717859590547
+            },
+            "L4_cls": {
+              "accuracy": 0.5145,
+              "macro_f1": 0.5139458645795019
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999492590742198,
+            "L1": 0.9549323606824793,
+            "L2": 0.8705761768122778,
+            "L3": 0.7589369188964405,
+            "L4": 0.6768579905937416,
+            "L4_cls": 0.7307736103076149
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 115.97328020662069,
+            "effective_rank_covariance": 11.918450456636506,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.5059932002956371,
+          "observation_seconds": 50.05536418700012,
+          "diagnostics": {
+            "mlp_accuracy": 0.572,
+            "token_identity": {
+              "within_word_cosine": 0.25830745287835183,
+              "between_word_cosine": 0.08364866181739203,
+              "separation": 0.1746587910609598
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994279742240906,
+              "fraction_above_0.99": 0.9975,
+              "probe_accuracy": 0.51875
+            },
+            "seconds": 58.64817293200008
+          }
+        },
+        {
+          "updates": 8679,
+          "nonpadding_tokens": 4995100,
+          "train_loss_last_window": 0.6291904910467565,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6395,
+              "macro_f1": 0.6386647834127375
+            },
+            "L1": {
+              "accuracy": 0.6145,
+              "macro_f1": 0.6136802654349017
+            },
+            "L2": {
+              "accuracy": 0.6005,
+              "macro_f1": 0.6000523252088612
+            },
+            "L3": {
+              "accuracy": 0.585,
+              "macro_f1": 0.5847337707327737
+            },
+            "L4": {
+              "accuracy": 0.5665,
+              "macro_f1": 0.5659329630013035
+            },
+            "L4_cls": {
+              "accuracy": 0.509,
+              "macro_f1": 0.5082863689820976
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999310319902575,
+            "L1": 0.9408704945840908,
+            "L2": 0.8201056820269059,
+            "L3": 0.6780027154658275,
+            "L4": 0.5934692502402902,
+            "L4_cls": 0.5766453319128432
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 93.6483892336808,
+            "effective_rank_covariance": 10.303874918592431,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.4656948473081228,
+          "observation_seconds": 56.619125609999855,
+          "diagnostics": {
+            "mlp_accuracy": 0.5335,
+            "token_identity": {
+              "within_word_cosine": 0.25045143978594114,
+              "between_word_cosine": 0.08044857139896439,
+              "separation": 0.17000286838697676
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9991647601127625,
+              "fraction_above_0.99": 0.99,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 65.09160528400002
+          }
+        }
+      ]
+    },
+    "h-s17": {
+      "config": "configs/latent_h_vicreg.json",
+      "seed": 17,
+      "snapshots": [
+        {
+          "updates": 0,
+          "nonpadding_tokens": 0,
+          "train_loss_last_window": null,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.613,
+              "macro_f1": 0.6131246163404198
+            },
+            "L1": {
+              "accuracy": 0.611,
+              "macro_f1": 0.6113087181721873
+            },
+            "L2": {
+              "accuracy": 0.6195,
+              "macro_f1": 0.6197226389728488
+            },
+            "L3": {
+              "accuracy": 0.6145,
+              "macro_f1": 0.6147378921604899
+            },
+            "L4": {
+              "accuracy": 0.6085,
+              "macro_f1": 0.608696363039051
+            },
+            "L4_cls": {
+              "accuracy": 0.587,
+              "macro_f1": 0.5869898569682193
+            }
+          },
+          "cka_vs_init": {
+            "L0": 1.0,
+            "L1": 1.0,
+            "L2": 1.0,
+            "L3": 1.0,
+            "L4": 1.0,
+            "L4_cls": 1.0
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 199.02617771417775,
+            "effective_rank_covariance": 105.71901839145441,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 1.9995456924573856,
+          "observation_seconds": 14.52483306399995,
+          "diagnostics": {
+            "mlp_accuracy": 0.645,
+            "token_identity": {
+              "within_word_cosine": 0.5153571771930346,
+              "between_word_cosine": 0.03734502013221083,
+              "separation": 0.4780121570608238
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.999563455581665,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.4875
+            },
+            "seconds": 22.995077559000038
+          }
+        },
+        {
+          "updates": 128,
+          "nonpadding_tokens": 74457,
+          "train_loss_last_window": 1.2404683083295822,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6135,
+              "macro_f1": 0.6136490223527614
+            },
+            "L1": {
+              "accuracy": 0.6105,
+              "macro_f1": 0.6108525585015556
+            },
+            "L2": {
+              "accuracy": 0.619,
+              "macro_f1": 0.6191756270020128
+            },
+            "L3": {
+              "accuracy": 0.6155,
+              "macro_f1": 0.6157833226732013
+            },
+            "L4": {
+              "accuracy": 0.616,
+              "macro_f1": 0.6162009045792376
+            },
+            "L4_cls": {
+              "accuracy": 0.5715,
+              "macro_f1": 0.571784906883577
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999997925507361,
+            "L1": 0.9996221933664768,
+            "L2": 0.9986305447483023,
+            "L3": 0.9973380954026773,
+            "L4": 0.9961330348958556,
+            "L4_cls": 0.9939434026177814
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 196.770325095111,
+            "effective_rank_covariance": 105.34753960751098,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.6992198934643427,
+          "observation_seconds": 18.253320334000136,
+          "diagnostics": {
+            "mlp_accuracy": 0.619,
+            "token_identity": {
+              "within_word_cosine": 0.48094762219738874,
+              "between_word_cosine": 0.030956639342703884,
+              "separation": 0.44999098285468486
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994305968284607,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.49375
+            },
+            "seconds": 26.589821064000034
+          }
+        },
+        {
+          "updates": 1212,
+          "nonpadding_tokens": 700030,
+          "train_loss_last_window": 0.36520289187319577,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.612,
+              "macro_f1": 0.612081362113877
+            },
+            "L1": {
+              "accuracy": 0.612,
+              "macro_f1": 0.6123094238143018
+            },
+            "L2": {
+              "accuracy": 0.612,
+              "macro_f1": 0.6121608190382443
+            },
+            "L3": {
+              "accuracy": 0.6105,
+              "macro_f1": 0.6104649720923795
+            },
+            "L4": {
+              "accuracy": 0.6015,
+              "macro_f1": 0.6014834515146497
+            },
+            "L4_cls": {
+              "accuracy": 0.5535,
+              "macro_f1": 0.5530784232535833
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999904064276045,
+            "L1": 0.9867294830700262,
+            "L2": 0.9442021073561809,
+            "L3": 0.8351439854360868,
+            "L4": 0.6168002619027413,
+            "L4_cls": 0.9228448956793336
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 168.22728469354905,
+            "effective_rank_covariance": 55.070022046799444,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.33779431143276134,
+          "observation_seconds": 23.721257815999707,
+          "diagnostics": {
+            "mlp_accuracy": 0.609,
+            "token_identity": {
+              "within_word_cosine": 0.36327686561114664,
+              "between_word_cosine": 0.022810201424714856,
+              "separation": 0.3404666641864318
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9992964267730713,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 32.21560297099995
+          }
+        },
+        {
+          "updates": 4339,
+          "nonpadding_tokens": 2503486,
+          "train_loss_last_window": 0.3089970962610096,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6175,
+              "macro_f1": 0.6176316774901405
+            },
+            "L1": {
+              "accuracy": 0.6095,
+              "macro_f1": 0.609687612892394
+            },
+            "L2": {
+              "accuracy": 0.6035,
+              "macro_f1": 0.6032213782204847
+            },
+            "L3": {
+              "accuracy": 0.6045,
+              "macro_f1": 0.6045222080631363
+            },
+            "L4": {
+              "accuracy": 0.592,
+              "macro_f1": 0.5919763571935188
+            },
+            "L4_cls": {
+              "accuracy": 0.5515,
+              "macro_f1": 0.5516493329031749
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999349217455291,
+            "L1": 0.845932477433946,
+            "L2": 0.6171590207841168,
+            "L3": 0.4509433749440367,
+            "L4": 0.3314302770449055,
+            "L4_cls": 0.7391413853322788
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 121.14118075875933,
+            "effective_rank_covariance": 26.002754191990945,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.2937958792427831,
+          "observation_seconds": 33.734274842000104,
+          "diagnostics": {
+            "mlp_accuracy": 0.557,
+            "token_identity": {
+              "within_word_cosine": 0.32040133433622814,
+              "between_word_cosine": 0.04115891909820504,
+              "separation": 0.27924241523802307
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9989875555038452,
+              "fraction_above_0.99": 0.995,
+              "probe_accuracy": 0.49375
+            },
+            "seconds": 42.28641567600016
+          }
+        },
+        {
+          "updates": 8679,
+          "nonpadding_tokens": 4995100,
+          "train_loss_last_window": 0.3000390862580389,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.621,
+              "macro_f1": 0.6211259978021225
+            },
+            "L1": {
+              "accuracy": 0.608,
+              "macro_f1": 0.6082202719878284
+            },
+            "L2": {
+              "accuracy": 0.5955,
+              "macro_f1": 0.5951954390485873
+            },
+            "L3": {
+              "accuracy": 0.593,
+              "macro_f1": 0.5927337570842569
+            },
+            "L4": {
+              "accuracy": 0.5705,
+              "macro_f1": 0.5703439431739111
+            },
+            "L4_cls": {
+              "accuracy": 0.525,
+              "macro_f1": 0.5252032511903821
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999080080641599,
+            "L1": 0.8646385146469282,
+            "L2": 0.6736049097634724,
+            "L3": 0.5009171735688975,
+            "L4": 0.3517209992392085,
+            "L4_cls": 0.8269732222857805
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 115.85779715094641,
+            "effective_rank_covariance": 27.395868683405848,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.2883292162785019,
+          "observation_seconds": 41.80738581200012,
+          "diagnostics": {
+            "mlp_accuracy": 0.545,
+            "token_identity": {
+              "within_word_cosine": 0.2973052838847903,
+              "between_word_cosine": 0.040732507000782125,
+              "separation": 0.25657277688400815
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9976853132247925,
+              "fraction_above_0.99": 0.965,
+              "probe_accuracy": 0.51875
+            },
+            "seconds": 50.03701926700023
+          }
+        }
+      ]
+    },
+    "h-s43": {
+      "config": "configs/latent_h_vicreg.json",
+      "seed": 43,
+      "snapshots": [
+        {
+          "updates": 0,
+          "nonpadding_tokens": 0,
+          "train_loss_last_window": null,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.6384207268755707
+            },
+            "L1": {
+              "accuracy": 0.638,
+              "macro_f1": 0.6377155539799642
+            },
+            "L2": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6324088677945684
+            },
+            "L3": {
+              "accuracy": 0.626,
+              "macro_f1": 0.625875330742935
+            },
+            "L4": {
+              "accuracy": 0.618,
+              "macro_f1": 0.6177961588762007
+            },
+            "L4_cls": {
+              "accuracy": 0.5835,
+              "macro_f1": 0.5833804481429158
+            }
+          },
+          "cka_vs_init": {
+            "L0": 1.0,
+            "L1": 1.0,
+            "L2": 1.0,
+            "L3": 1.0,
+            "L4": 1.0,
+            "L4_cls": 1.0
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 198.95425300382556,
+            "effective_rank_covariance": 105.25073353624907,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 1.9895686441180458,
+          "observation_seconds": 15.702201350999985,
+          "diagnostics": {
+            "mlp_accuracy": 0.6365,
+            "token_identity": {
+              "within_word_cosine": 0.5167204682957219,
+              "between_word_cosine": 0.031901438447098994,
+              "separation": 0.48481902984862296
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9995256662368774,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.4875
+            },
+            "seconds": 24.03455822399974
+          }
+        },
+        {
+          "updates": 128,
+          "nonpadding_tokens": 74457,
+          "train_loss_last_window": 1.2387610478326678,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.6384329064772787
+            },
+            "L1": {
+              "accuracy": 0.633,
+              "macro_f1": 0.6328534683465705
+            },
+            "L2": {
+              "accuracy": 0.631,
+              "macro_f1": 0.6310131312657581
+            },
+            "L3": {
+              "accuracy": 0.6225,
+              "macro_f1": 0.6222265404615033
+            },
+            "L4": {
+              "accuracy": 0.61,
+              "macro_f1": 0.6099166324233667
+            },
+            "L4_cls": {
+              "accuracy": 0.5775,
+              "macro_f1": 0.5775473328673015
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999998886455191,
+            "L1": 0.9994252120295314,
+            "L2": 0.9978762801532212,
+            "L3": 0.9969576664761477,
+            "L4": 0.9958962544987364,
+            "L4_cls": 0.9910363788478763
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 196.7398164846637,
+            "effective_rank_covariance": 103.63229497545103,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.7053582894289719,
+          "observation_seconds": 16.93675604200007,
+          "diagnostics": {
+            "mlp_accuracy": 0.633,
+            "token_identity": {
+              "within_word_cosine": 0.48421948770666806,
+              "between_word_cosine": 0.03207654057258961,
+              "separation": 0.45214294713407843
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994529485702515,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.51875
+            },
+            "seconds": 25.33168163900018
+          }
+        },
+        {
+          "updates": 1212,
+          "nonpadding_tokens": 700030,
+          "train_loss_last_window": 0.375479759182781,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.636,
+              "macro_f1": 0.6360052345329532
+            },
+            "L1": {
+              "accuracy": 0.6345,
+              "macro_f1": 0.6341081895394052
+            },
+            "L2": {
+              "accuracy": 0.6145,
+              "macro_f1": 0.6142642314930131
+            },
+            "L3": {
+              "accuracy": 0.6105,
+              "macro_f1": 0.6102179911296707
+            },
+            "L4": {
+              "accuracy": 0.611,
+              "macro_f1": 0.6112279957590535
+            },
+            "L4_cls": {
+              "accuracy": 0.5645,
+              "macro_f1": 0.5641031025947683
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999945841303043,
+            "L1": 0.9912828953873917,
+            "L2": 0.9718893786410424,
+            "L3": 0.9271525109153591,
+            "L4": 0.8357337125581212,
+            "L4_cls": 0.9586039959006317
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 167.9295200479975,
+            "effective_rank_covariance": 52.68560174089459,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.3488396747560719,
+          "observation_seconds": 23.27275313500013,
+          "diagnostics": {
+            "mlp_accuracy": 0.613,
+            "token_identity": {
+              "within_word_cosine": 0.3768276872421411,
+              "between_word_cosine": 0.029095139070476568,
+              "separation": 0.34773254817166455
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9993956089019775,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.49375
+            },
+            "seconds": 31.73265361499989
+          }
+        },
+        {
+          "updates": 4339,
+          "nonpadding_tokens": 2503486,
+          "train_loss_last_window": 0.32446237932890654,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6405,
+              "macro_f1": 0.640552960625884
+            },
+            "L1": {
+              "accuracy": 0.6255,
+              "macro_f1": 0.6253559813477911
+            },
+            "L2": {
+              "accuracy": 0.5985,
+              "macro_f1": 0.5986698339720571
+            },
+            "L3": {
+              "accuracy": 0.588,
+              "macro_f1": 0.5877154915073662
+            },
+            "L4": {
+              "accuracy": 0.585,
+              "macro_f1": 0.585373745816606
+            },
+            "L4_cls": {
+              "accuracy": 0.5185,
+              "macro_f1": 0.5179608493541665
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.999961430544816,
+            "L1": 0.9241212834273819,
+            "L2": 0.7608518582661392,
+            "L3": 0.5556389714791816,
+            "L4": 0.38011422002926193,
+            "L4_cls": 0.8767009597100599
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 121.23157618913396,
+            "effective_rank_covariance": 25.25818527487696,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.3116085345530736,
+          "observation_seconds": 41.90925511899968,
+          "diagnostics": {
+            "mlp_accuracy": 0.567,
+            "token_identity": {
+              "within_word_cosine": 0.33451911256272554,
+              "between_word_cosine": 0.049463518714947814,
+              "separation": 0.28505559384777773
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9986372590065002,
+              "fraction_above_0.99": 0.99,
+              "probe_accuracy": 0.50625
+            },
+            "seconds": 50.18758941099986
+          }
+        },
+        {
+          "updates": 8679,
+          "nonpadding_tokens": 4995100,
+          "train_loss_last_window": 0.3183507595676929,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6395,
+              "macro_f1": 0.6393714115597281
+            },
+            "L1": {
+              "accuracy": 0.606,
+              "macro_f1": 0.6057144418202282
+            },
+            "L2": {
+              "accuracy": 0.601,
+              "macro_f1": 0.6009111635289928
+            },
+            "L3": {
+              "accuracy": 0.5905,
+              "macro_f1": 0.5901096333871563
+            },
+            "L4": {
+              "accuracy": 0.5855,
+              "macro_f1": 0.5851428926412101
+            },
+            "L4_cls": {
+              "accuracy": 0.5065,
+              "macro_f1": 0.5060265059479867
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.999943017788042,
+            "L1": 0.9280518911642424,
+            "L2": 0.7911018584251502,
+            "L3": 0.5891648193834158,
+            "L4": 0.34826398151451715,
+            "L4_cls": 0.8938404466900661
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 121.16973997534492,
+            "effective_rank_covariance": 29.51739838942043,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.30574261681514586,
+          "observation_seconds": 35.91400721900027,
+          "diagnostics": {
+            "mlp_accuracy": 0.554,
+            "token_identity": {
+              "within_word_cosine": 0.31404504615898116,
+              "between_word_cosine": 0.05266219258151068,
+              "separation": 0.2613828535774705
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9962232708930969,
+              "fraction_above_0.99": 0.915,
+              "probe_accuracy": 0.4875
+            },
+            "seconds": 44.189502085000186
+          }
+        }
+      ]
+    },
+    "h-s59": {
+      "config": "configs/latent_h_vicreg.json",
+      "seed": 59,
+      "snapshots": [
+        {
+          "updates": 0,
+          "nonpadding_tokens": 0,
+          "train_loss_last_window": null,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.633,
+              "macro_f1": 0.6321232934371549
+            },
+            "L1": {
+              "accuracy": 0.6265,
+              "macro_f1": 0.6257684698275721
+            },
+            "L2": {
+              "accuracy": 0.6225,
+              "macro_f1": 0.621899058583357
+            },
+            "L3": {
+              "accuracy": 0.613,
+              "macro_f1": 0.6123289474372879
+            },
+            "L4": {
+              "accuracy": 0.6125,
+              "macro_f1": 0.6120524289887415
+            },
+            "L4_cls": {
+              "accuracy": 0.564,
+              "macro_f1": 0.5639563971155989
+            }
+          },
+          "cka_vs_init": {
+            "L0": 1.0,
+            "L1": 1.0,
+            "L2": 1.0,
+            "L3": 1.0,
+            "L4": 1.0,
+            "L4_cls": 1.0
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 199.36076848596892,
+            "effective_rank_covariance": 107.28273872817583,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 1.9772722144091166,
+          "observation_seconds": 17.6045234610001,
+          "diagnostics": {
+            "mlp_accuracy": 0.6275,
+            "token_identity": {
+              "within_word_cosine": 0.5117337486675773,
+              "between_word_cosine": 0.03286289178104639,
+              "separation": 0.47887085688653086
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9995153546333313,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 25.962778825999976
+          }
+        },
+        {
+          "updates": 128,
+          "nonpadding_tokens": 74457,
+          "train_loss_last_window": 1.2358237789012492,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6315900171657985
+            },
+            "L1": {
+              "accuracy": 0.6255,
+              "macro_f1": 0.6250166466204832
+            },
+            "L2": {
+              "accuracy": 0.6175,
+              "macro_f1": 0.6170185984393923
+            },
+            "L3": {
+              "accuracy": 0.6105,
+              "macro_f1": 0.610121486121644
+            },
+            "L4": {
+              "accuracy": 0.606,
+              "macro_f1": 0.6056776255898304
+            },
+            "L4_cls": {
+              "accuracy": 0.5555,
+              "macro_f1": 0.555446855583005
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999998634123226,
+            "L1": 0.9991891730938948,
+            "L2": 0.9964967613598327,
+            "L3": 0.9952100124010171,
+            "L4": 0.9953252598574795,
+            "L4_cls": 0.9867894335459966
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 197.2813458231802,
+            "effective_rank_covariance": 105.90312165114447,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.7036172948213594,
+          "observation_seconds": 15.792211435999889,
+          "diagnostics": {
+            "mlp_accuracy": 0.62,
+            "token_identity": {
+              "within_word_cosine": 0.47069134892493625,
+              "between_word_cosine": 0.02482018739994215,
+              "separation": 0.4458711615249941
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9993657469749451,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5125
+            },
+            "seconds": 24.092694689999917
+          }
+        },
+        {
+          "updates": 1212,
+          "nonpadding_tokens": 700030,
+          "train_loss_last_window": 0.3682994805276394,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6316421379386177
+            },
+            "L1": {
+              "accuracy": 0.628,
+              "macro_f1": 0.6275089828251518
+            },
+            "L2": {
+              "accuracy": 0.6195,
+              "macro_f1": 0.6189540949016
+            },
+            "L3": {
+              "accuracy": 0.607,
+              "macro_f1": 0.6065824391858615
+            },
+            "L4": {
+              "accuracy": 0.596,
+              "macro_f1": 0.5958864410438119
+            },
+            "L4_cls": {
+              "accuracy": 0.56,
+              "macro_f1": 0.5597213894779065
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999940646766953,
+            "L1": 0.9890258430150203,
+            "L2": 0.9609524922450045,
+            "L3": 0.8907361997457176,
+            "L4": 0.7189454742039888,
+            "L4_cls": 0.9272201084366526
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 166.87302076746494,
+            "effective_rank_covariance": 51.99602669292939,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.33933532210977674,
+          "observation_seconds": 19.473639957999694,
+          "diagnostics": {
+            "mlp_accuracy": 0.6015,
+            "token_identity": {
+              "within_word_cosine": 0.3692115366032928,
+              "between_word_cosine": 0.0260155700183201,
+              "separation": 0.3431959665849727
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994024634361267,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 27.636343744999976
+          }
+        },
+        {
+          "updates": 4339,
+          "nonpadding_tokens": 2503486,
+          "train_loss_last_window": 0.30880896747112274,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.637,
+              "macro_f1": 0.6361611163549392
+            },
+            "L1": {
+              "accuracy": 0.6305,
+              "macro_f1": 0.6302066958196615
+            },
+            "L2": {
+              "accuracy": 0.6075,
+              "macro_f1": 0.6073023749737314
+            },
+            "L3": {
+              "accuracy": 0.606,
+              "macro_f1": 0.606193180879033
+            },
+            "L4": {
+              "accuracy": 0.603,
+              "macro_f1": 0.6024820763097218
+            },
+            "L4_cls": {
+              "accuracy": 0.499,
+              "macro_f1": 0.4989915891243164
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999534367255423,
+            "L1": 0.9106686186052992,
+            "L2": 0.7235566514748625,
+            "L3": 0.5450787738737989,
+            "L4": 0.34942997589486513,
+            "L4_cls": 0.8000102934230716
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 118.44834524372831,
+            "effective_rank_covariance": 24.657792086494197,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.2953875654667898,
+          "observation_seconds": 36.64802593000013,
+          "diagnostics": {
+            "mlp_accuracy": 0.5875,
+            "token_identity": {
+              "within_word_cosine": 0.32287018176219545,
+              "between_word_cosine": 0.04247909828069885,
+              "separation": 0.2803910834814966
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9986535906791687,
+              "fraction_above_0.99": 0.9925,
+              "probe_accuracy": 0.50625
+            },
+            "seconds": 44.84315367699992
+          }
+        },
+        {
+          "updates": 8679,
+          "nonpadding_tokens": 4995100,
+          "train_loss_last_window": 0.3070722874253988,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.6376461291605041
+            },
+            "L1": {
+              "accuracy": 0.6145,
+              "macro_f1": 0.6143764380189388
+            },
+            "L2": {
+              "accuracy": 0.6045,
+              "macro_f1": 0.6044508428833585
+            },
+            "L3": {
+              "accuracy": 0.5965,
+              "macro_f1": 0.5962136696149622
+            },
+            "L4": {
+              "accuracy": 0.5895,
+              "macro_f1": 0.5894869522255162
+            },
+            "L4_cls": {
+              "accuracy": 0.5005,
+              "macro_f1": 0.500379872179548
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999273480689623,
+            "L1": 0.8992762105068028,
+            "L2": 0.7380952527197333,
+            "L3": 0.6100083371950438,
+            "L4": 0.36124434271794575,
+            "L4_cls": 0.6840365622996101
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 117.76097887003304,
+            "effective_rank_covariance": 29.28022073615169,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.2952480315221973,
+          "observation_seconds": 30.490924093999638,
+          "diagnostics": {
+            "mlp_accuracy": 0.5705,
+            "token_identity": {
+              "within_word_cosine": 0.29785510632359236,
+              "between_word_cosine": 0.04022908379515711,
+              "separation": 0.25762602252843525
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.996817409992218,
+              "fraction_above_0.99": 0.9375,
+              "probe_accuracy": 0.50625
+            },
+            "seconds": 38.77248853299989
+          }
+        }
+      ]
+    },
+    "i-s17": {
+      "config": "configs/latent_i_barlow.json",
+      "seed": 17,
+      "snapshots": [
+        {
+          "updates": 0,
+          "nonpadding_tokens": 0,
+          "train_loss_last_window": null,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.613,
+              "macro_f1": 0.6131246163404198
+            },
+            "L1": {
+              "accuracy": 0.611,
+              "macro_f1": 0.6113087181721873
+            },
+            "L2": {
+              "accuracy": 0.6195,
+              "macro_f1": 0.6197226389728488
+            },
+            "L3": {
+              "accuracy": 0.6145,
+              "macro_f1": 0.6147378921604899
+            },
+            "L4": {
+              "accuracy": 0.6085,
+              "macro_f1": 0.608696363039051
+            },
+            "L4_cls": {
+              "accuracy": 0.587,
+              "macro_f1": 0.5869898569682193
+            }
+          },
+          "cka_vs_init": {
+            "L0": 1.0,
+            "L1": 1.0,
+            "L2": 1.0,
+            "L3": 1.0,
+            "L4": 1.0,
+            "L4_cls": 1.0
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 199.02617771417775,
+            "effective_rank_covariance": 105.71901839145441,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 2.0103850393829283,
+          "observation_seconds": 16.34149018800008,
+          "diagnostics": {
+            "mlp_accuracy": 0.645,
+            "token_identity": {
+              "within_word_cosine": 0.5153571771930346,
+              "between_word_cosine": 0.03734502013221083,
+              "separation": 0.4780121570608238
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.999563455581665,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.4875
+            },
+            "seconds": 24.552269584999976
+          }
+        },
+        {
+          "updates": 128,
+          "nonpadding_tokens": 74457,
+          "train_loss_last_window": 1.2477206997573376,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6135,
+              "macro_f1": 0.6136490223527614
+            },
+            "L1": {
+              "accuracy": 0.6105,
+              "macro_f1": 0.6108525585015556
+            },
+            "L2": {
+              "accuracy": 0.6185,
+              "macro_f1": 0.6186957017933215
+            },
+            "L3": {
+              "accuracy": 0.613,
+              "macro_f1": 0.6133126713216819
+            },
+            "L4": {
+              "accuracy": 0.6165,
+              "macro_f1": 0.6167225148944065
+            },
+            "L4_cls": {
+              "accuracy": 0.5725,
+              "macro_f1": 0.5727372088804724
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999997449088192,
+            "L1": 0.9995770306113207,
+            "L2": 0.998383021138941,
+            "L3": 0.9968800348955598,
+            "L4": 0.9953178665656243,
+            "L4_cls": 0.9939643835370949
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 197.08594104740996,
+            "effective_rank_covariance": 105.97518339930917,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.7090882409469751,
+          "observation_seconds": 17.42707828499988,
+          "diagnostics": {
+            "mlp_accuracy": 0.625,
+            "token_identity": {
+              "within_word_cosine": 0.4825782788064542,
+              "between_word_cosine": 0.030308663406270198,
+              "separation": 0.452269615400184
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994227886199951,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.50625
+            },
+            "seconds": 25.75614934000032
+          }
+        },
+        {
+          "updates": 1212,
+          "nonpadding_tokens": 700030,
+          "train_loss_last_window": 0.32826228346675634,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.613,
+              "macro_f1": 0.6130637514686934
+            },
+            "L1": {
+              "accuracy": 0.615,
+              "macro_f1": 0.6152306371538875
+            },
+            "L2": {
+              "accuracy": 0.609,
+              "macro_f1": 0.6090102661531046
+            },
+            "L3": {
+              "accuracy": 0.6155,
+              "macro_f1": 0.6155075547779763
+            },
+            "L4": {
+              "accuracy": 0.6055,
+              "macro_f1": 0.60557619218741
+            },
+            "L4_cls": {
+              "accuracy": 0.5685,
+              "macro_f1": 0.5676655125909127
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999898138424579,
+            "L1": 0.9869265960493112,
+            "L2": 0.9403972391192144,
+            "L3": 0.8082853507792072,
+            "L4": 0.5214622982604479,
+            "L4_cls": 0.8860746857493222
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 177.88090576133956,
+            "effective_rank_covariance": 65.88710226513454,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.29694652537982735,
+          "observation_seconds": 20.768090094999934,
+          "diagnostics": {
+            "mlp_accuracy": 0.622,
+            "token_identity": {
+              "within_word_cosine": 0.49228842736370654,
+              "between_word_cosine": 0.052172107091645804,
+              "separation": 0.4401163202720607
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9993755221366882,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.49375
+            },
+            "seconds": 29.113783673999933
+          }
+        },
+        {
+          "updates": 4339,
+          "nonpadding_tokens": 2503486,
+          "train_loss_last_window": 0.1538219325011596,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.617,
+              "macro_f1": 0.6171029509575072
+            },
+            "L1": {
+              "accuracy": 0.611,
+              "macro_f1": 0.6111127438470555
+            },
+            "L2": {
+              "accuracy": 0.599,
+              "macro_f1": 0.5988403856330573
+            },
+            "L3": {
+              "accuracy": 0.596,
+              "macro_f1": 0.595918586014551
+            },
+            "L4": {
+              "accuracy": 0.5955,
+              "macro_f1": 0.5951389493761144
+            },
+            "L4_cls": {
+              "accuracy": 0.5435,
+              "macro_f1": 0.5444837444932433
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999627246290507,
+            "L1": 0.9068588431788577,
+            "L2": 0.7979779566602371,
+            "L3": 0.7391995588781098,
+            "L4": 0.3152103565677518,
+            "L4_cls": 0.7978529318355958
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 157.6164345822918,
+            "effective_rank_covariance": 43.56487394268917,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.1475377711629031,
+          "observation_seconds": 19.020025423000334,
+          "diagnostics": {
+            "mlp_accuracy": 0.584,
+            "token_identity": {
+              "within_word_cosine": 0.5870786951734072,
+              "between_word_cosine": 0.1494030664421999,
+              "separation": 0.43767562873120724
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9989097714424133,
+              "fraction_above_0.99": 0.9975,
+              "probe_accuracy": 0.51875
+            },
+            "seconds": 27.14413315799993
+          }
+        },
+        {
+          "updates": 8679,
+          "nonpadding_tokens": 4995100,
+          "train_loss_last_window": 0.1361603387631476,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.618,
+              "macro_f1": 0.6180501024126868
+            },
+            "L1": {
+              "accuracy": 0.6095,
+              "macro_f1": 0.6096768104798669
+            },
+            "L2": {
+              "accuracy": 0.601,
+              "macro_f1": 0.6011700836512834
+            },
+            "L3": {
+              "accuracy": 0.5815,
+              "macro_f1": 0.5810426028187483
+            },
+            "L4": {
+              "accuracy": 0.566,
+              "macro_f1": 0.5656813489517202
+            },
+            "L4_cls": {
+              "accuracy": 0.51,
+              "macro_f1": 0.5093414190403159
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.999942482920854,
+            "L1": 0.9185513380085729,
+            "L2": 0.8723782974154491,
+            "L3": 0.8631002434940346,
+            "L4": 0.30201684253959576,
+            "L4_cls": 0.8464384031198707
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 154.44382992853113,
+            "effective_rank_covariance": 46.330435291451735,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.13271683302035184,
+          "observation_seconds": 21.990203656000176,
+          "diagnostics": {
+            "mlp_accuracy": 0.5655,
+            "token_identity": {
+              "within_word_cosine": 0.5579065299021948,
+              "between_word_cosine": 0.13684469700652918,
+              "separation": 0.4210618328956656
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9980008006095886,
+              "fraction_above_0.99": 0.98,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 30.239291565000258
+          }
+        }
+      ]
+    },
+    "i-s43": {
+      "config": "configs/latent_i_barlow.json",
+      "seed": 43,
+      "snapshots": [
+        {
+          "updates": 0,
+          "nonpadding_tokens": 0,
+          "train_loss_last_window": null,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.6384207268755707
+            },
+            "L1": {
+              "accuracy": 0.638,
+              "macro_f1": 0.6377155539799642
+            },
+            "L2": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6324088677945684
+            },
+            "L3": {
+              "accuracy": 0.626,
+              "macro_f1": 0.625875330742935
+            },
+            "L4": {
+              "accuracy": 0.618,
+              "macro_f1": 0.6177961588762007
+            },
+            "L4_cls": {
+              "accuracy": 0.5835,
+              "macro_f1": 0.5833804481429158
+            }
+          },
+          "cka_vs_init": {
+            "L0": 1.0,
+            "L1": 1.0,
+            "L2": 1.0,
+            "L3": 1.0,
+            "L4": 1.0,
+            "L4_cls": 1.0
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 198.95425300382556,
+            "effective_rank_covariance": 105.25073353624907,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 2.0010711810425255,
+          "observation_seconds": 17.289682835999884,
+          "diagnostics": {
+            "mlp_accuracy": 0.6365,
+            "token_identity": {
+              "within_word_cosine": 0.5167204682957219,
+              "between_word_cosine": 0.031901438447098994,
+              "separation": 0.48481902984862296
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9995256662368774,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.4875
+            },
+            "seconds": 25.563335472999825
+          }
+        },
+        {
+          "updates": 128,
+          "nonpadding_tokens": 74457,
+          "train_loss_last_window": 1.2459629024378955,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6385,
+              "macro_f1": 0.6384434892173944
+            },
+            "L1": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6323725041103807
+            },
+            "L2": {
+              "accuracy": 0.632,
+              "macro_f1": 0.6320308302560049
+            },
+            "L3": {
+              "accuracy": 0.6215,
+              "macro_f1": 0.6213299578240482
+            },
+            "L4": {
+              "accuracy": 0.6105,
+              "macro_f1": 0.6104111050730707
+            },
+            "L4_cls": {
+              "accuracy": 0.58,
+              "macro_f1": 0.5800023343898566
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999998842486963,
+            "L1": 0.9994125473460965,
+            "L2": 0.997718602027773,
+            "L3": 0.9965354311964015,
+            "L4": 0.9945461922871409,
+            "L4_cls": 0.9916961420339028
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 197.1515890235821,
+            "effective_rank_covariance": 104.54948266394314,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.7148823774175878,
+          "observation_seconds": 16.042149662000156,
+          "diagnostics": {
+            "mlp_accuracy": 0.6285,
+            "token_identity": {
+              "within_word_cosine": 0.4855159814212321,
+              "between_word_cosine": 0.03120367702386306,
+              "separation": 0.454312304397369
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994444251060486,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 24.23461017999989
+          }
+        },
+        {
+          "updates": 1212,
+          "nonpadding_tokens": 700030,
+          "train_loss_last_window": 0.3226684178225696,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.637,
+              "macro_f1": 0.6369518916845787
+            },
+            "L1": {
+              "accuracy": 0.631,
+              "macro_f1": 0.6309089607129963
+            },
+            "L2": {
+              "accuracy": 0.6225,
+              "macro_f1": 0.6223507121757774
+            },
+            "L3": {
+              "accuracy": 0.619,
+              "macro_f1": 0.6187861204592003
+            },
+            "L4": {
+              "accuracy": 0.612,
+              "macro_f1": 0.6119715093776057
+            },
+            "L4_cls": {
+              "accuracy": 0.5705,
+              "macro_f1": 0.570645519006808
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999959333729865,
+            "L1": 0.9893797140427261,
+            "L2": 0.9611148658096131,
+            "L3": 0.9007469562823955,
+            "L4": 0.7666902637887503,
+            "L4_cls": 0.9351132057734359
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 178.13363559274734,
+            "effective_rank_covariance": 64.9055756814076,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.29212802435838464,
+          "observation_seconds": 20.220139770999594,
+          "diagnostics": {
+            "mlp_accuracy": 0.625,
+            "token_identity": {
+              "within_word_cosine": 0.5062196629773207,
+              "between_word_cosine": 0.05342940613477395,
+              "separation": 0.45279025684254676
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9993984699249268,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.525
+            },
+            "seconds": 28.17798399899948
+          }
+        },
+        {
+          "updates": 4339,
+          "nonpadding_tokens": 2503486,
+          "train_loss_last_window": 0.15460942266508937,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6405,
+              "macro_f1": 0.6405097102207928
+            },
+            "L1": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6321749094130114
+            },
+            "L2": {
+              "accuracy": 0.619,
+              "macro_f1": 0.6190070023679137
+            },
+            "L3": {
+              "accuracy": 0.608,
+              "macro_f1": 0.607522861135981
+            },
+            "L4": {
+              "accuracy": 0.593,
+              "macro_f1": 0.5929208108345612
+            },
+            "L4_cls": {
+              "accuracy": 0.5605,
+              "macro_f1": 0.5604473159733715
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999807686768851,
+            "L1": 0.952023427694502,
+            "L2": 0.8593451511151836,
+            "L3": 0.8018581702448403,
+            "L4": 0.30836322502549823,
+            "L4_cls": 0.9292133421431167
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 157.02250291704266,
+            "effective_rank_covariance": 43.20239336662515,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.1489333219044733,
+          "observation_seconds": 25.0670424380005,
+          "diagnostics": {
+            "mlp_accuracy": 0.591,
+            "token_identity": {
+              "within_word_cosine": 0.5931257022475332,
+              "between_word_cosine": 0.14807240392292112,
+              "separation": 0.44505329832461216
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.998802661895752,
+              "fraction_above_0.99": 0.9925,
+              "probe_accuracy": 0.4875
+            },
+            "seconds": 33.53405484199993
+          }
+        },
+        {
+          "updates": 8679,
+          "nonpadding_tokens": 4995100,
+          "train_loss_last_window": 0.1407173394691199,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6425,
+              "macro_f1": 0.6424258217559391
+            },
+            "L1": {
+              "accuracy": 0.6165,
+              "macro_f1": 0.6163510831823804
+            },
+            "L2": {
+              "accuracy": 0.608,
+              "macro_f1": 0.60746352809868
+            },
+            "L3": {
+              "accuracy": 0.574,
+              "macro_f1": 0.5741592024603634
+            },
+            "L4": {
+              "accuracy": 0.562,
+              "macro_f1": 0.5621736426463922
+            },
+            "L4_cls": {
+              "accuracy": 0.5325,
+              "macro_f1": 0.5331744424384279
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999680949556414,
+            "L1": 0.9608338658768094,
+            "L2": 0.9015829322295027,
+            "L3": 0.8719911425144247,
+            "L4": 0.29538687132051833,
+            "L4_cls": 0.93680301814642
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 156.7649091690932,
+            "effective_rank_covariance": 45.186327911767584,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.13700311637133925,
+          "observation_seconds": 16.47571947800043,
+          "diagnostics": {
+            "mlp_accuracy": 0.5585,
+            "token_identity": {
+              "within_word_cosine": 0.5572465600583735,
+              "between_word_cosine": 0.1311067625242774,
+              "separation": 0.4261397975340961
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9958251714706421,
+              "fraction_above_0.99": 0.8925,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 24.807528764999915
+          }
+        }
+      ]
+    },
+    "i-s59": {
+      "config": "configs/latent_i_barlow.json",
+      "seed": 59,
+      "snapshots": [
+        {
+          "updates": 0,
+          "nonpadding_tokens": 0,
+          "train_loss_last_window": null,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.633,
+              "macro_f1": 0.6321232934371549
+            },
+            "L1": {
+              "accuracy": 0.6265,
+              "macro_f1": 0.6257684698275721
+            },
+            "L2": {
+              "accuracy": 0.6225,
+              "macro_f1": 0.621899058583357
+            },
+            "L3": {
+              "accuracy": 0.613,
+              "macro_f1": 0.6123289474372879
+            },
+            "L4": {
+              "accuracy": 0.6125,
+              "macro_f1": 0.6120524289887415
+            },
+            "L4_cls": {
+              "accuracy": 0.564,
+              "macro_f1": 0.5639563971155989
+            }
+          },
+          "cka_vs_init": {
+            "L0": 1.0,
+            "L1": 1.0,
+            "L2": 1.0,
+            "L3": 1.0,
+            "L4": 1.0,
+            "L4_cls": 1.0
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 199.36076848596892,
+            "effective_rank_covariance": 107.28273872817583,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 1.988593242944979,
+          "observation_seconds": 16.653647772000113,
+          "diagnostics": {
+            "mlp_accuracy": 0.6275,
+            "token_identity": {
+              "within_word_cosine": 0.5117337486675773,
+              "between_word_cosine": 0.03286289178104639,
+              "separation": 0.47887085688653086
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9995153546333313,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5
+            },
+            "seconds": 24.8425107209996
+          }
+        },
+        {
+          "updates": 128,
+          "nonpadding_tokens": 74457,
+          "train_loss_last_window": 1.2432396477088332,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6315900171657985
+            },
+            "L1": {
+              "accuracy": 0.625,
+              "macro_f1": 0.624477139631664
+            },
+            "L2": {
+              "accuracy": 0.6195,
+              "macro_f1": 0.6189775763424278
+            },
+            "L3": {
+              "accuracy": 0.6105,
+              "macro_f1": 0.6101159187422274
+            },
+            "L4": {
+              "accuracy": 0.6075,
+              "macro_f1": 0.6072260788225121
+            },
+            "L4_cls": {
+              "accuracy": 0.553,
+              "macro_f1": 0.5529678573377912
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999998198638037,
+            "L1": 0.9990845492076201,
+            "L2": 0.9959427640821285,
+            "L3": 0.9941092205759651,
+            "L4": 0.9938502493482108,
+            "L4_cls": 0.986613563965413
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 197.57640198823208,
+            "effective_rank_covariance": 106.35501992627415,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.7137866067914557,
+          "observation_seconds": 15.123057844999494,
+          "diagnostics": {
+            "mlp_accuracy": 0.622,
+            "token_identity": {
+              "within_word_cosine": 0.472387875888103,
+              "between_word_cosine": 0.025037176508726725,
+              "separation": 0.44735069937937627
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9993635416030884,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.50625
+            },
+            "seconds": 23.414571898999384
+          }
+        },
+        {
+          "updates": 1212,
+          "nonpadding_tokens": 700030,
+          "train_loss_last_window": 0.32948254817165434,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6325,
+              "macro_f1": 0.6316308895355489
+            },
+            "L1": {
+              "accuracy": 0.628,
+              "macro_f1": 0.6275636976791901
+            },
+            "L2": {
+              "accuracy": 0.619,
+              "macro_f1": 0.6185477148579457
+            },
+            "L3": {
+              "accuracy": 0.603,
+              "macro_f1": 0.6026005754542032
+            },
+            "L4": {
+              "accuracy": 0.605,
+              "macro_f1": 0.6046964720647159
+            },
+            "L4_cls": {
+              "accuracy": 0.5665,
+              "macro_f1": 0.5660682252846997
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999944089703765,
+            "L1": 0.9855542704908273,
+            "L2": 0.9428652266476575,
+            "L3": 0.8476523996560948,
+            "L4": 0.6017902655024837,
+            "L4_cls": 0.9023494183180729
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 175.68229716052426,
+            "effective_rank_covariance": 60.622661164378215,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.2972349652709081,
+          "observation_seconds": 19.910147444999893,
+          "diagnostics": {
+            "mlp_accuracy": 0.602,
+            "token_identity": {
+              "within_word_cosine": 0.4889627734348444,
+              "between_word_cosine": 0.0468008537526077,
+              "separation": 0.4421619196822367
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9994081258773804,
+              "fraction_above_0.99": 1.0,
+              "probe_accuracy": 0.5125
+            },
+            "seconds": 28.24145789100021
+          }
+        },
+        {
+          "updates": 4339,
+          "nonpadding_tokens": 2503486,
+          "train_loss_last_window": 0.15295746456831694,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6335,
+              "macro_f1": 0.6326888051102251
+            },
+            "L1": {
+              "accuracy": 0.6225,
+              "macro_f1": 0.6222747115102952
+            },
+            "L2": {
+              "accuracy": 0.6095,
+              "macro_f1": 0.6093594980140891
+            },
+            "L3": {
+              "accuracy": 0.592,
+              "macro_f1": 0.5918007976959053
+            },
+            "L4": {
+              "accuracy": 0.604,
+              "macro_f1": 0.6037066538998708
+            },
+            "L4_cls": {
+              "accuracy": 0.5215,
+              "macro_f1": 0.521393004500835
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999714927101149,
+            "L1": 0.9381516182698016,
+            "L2": 0.8381122230128898,
+            "L3": 0.8027746796678022,
+            "L4": 0.3603267446956107,
+            "L4_cls": 0.8250854451478873
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 152.31922616370633,
+            "effective_rank_covariance": 38.9331902795043,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.14730801365752513,
+          "observation_seconds": 22.41306367099969,
+          "diagnostics": {
+            "mlp_accuracy": 0.595,
+            "token_identity": {
+              "within_word_cosine": 0.5981605470758606,
+              "between_word_cosine": 0.17147047373286278,
+              "separation": 0.42669007334299786
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9991948008537292,
+              "fraction_above_0.99": 0.9975,
+              "probe_accuracy": 0.5125
+            },
+            "seconds": 30.948261169000034
+          }
+        },
+        {
+          "updates": 8679,
+          "nonpadding_tokens": 4995100,
+          "train_loss_last_window": 0.13678984181024134,
+          "transfer": {
+            "L0": {
+              "accuracy": 0.6355,
+              "macro_f1": 0.6346521293168549
+            },
+            "L1": {
+              "accuracy": 0.6195,
+              "macro_f1": 0.6192462661557796
+            },
+            "L2": {
+              "accuracy": 0.6035,
+              "macro_f1": 0.602991685588951
+            },
+            "L3": {
+              "accuracy": 0.5745,
+              "macro_f1": 0.5743364366229806
+            },
+            "L4": {
+              "accuracy": 0.5715,
+              "macro_f1": 0.571069399562381
+            },
+            "L4_cls": {
+              "accuracy": 0.504,
+              "macro_f1": 0.5038684293142238
+            }
+          },
+          "cka_vs_init": {
+            "L0": 0.9999491816453511,
+            "L1": 0.9437813894785723,
+            "L2": 0.8873304980554226,
+            "L3": 0.8785795955028547,
+            "L4": 0.2816680181704286,
+            "L4_cls": 0.8503009350602099
+          },
+          "final_layer_geometry": {
+            "effective_rank_singular": 155.65954933250873,
+            "effective_rank_covariance": 42.99555498396287,
+            "dead_dimensions": 0,
+            "status": "healthy"
+          },
+          "validation_loss": 0.13384099391491772,
+          "observation_seconds": 23.775952768000025,
+          "diagnostics": {
+            "mlp_accuracy": 0.5605,
+            "token_identity": {
+              "within_word_cosine": 0.5641664038794025,
+              "between_word_cosine": 0.1472192665374358,
+              "separation": 0.41694713734196676
+            },
+            "swap_similarity": {
+              "mean_pairwise_cosine": 0.9960700869560242,
+              "fraction_above_0.99": 0.875,
+              "probe_accuracy": 0.49375
+            },
+            "seconds": 32.297454155000196
+          }
+        }
+      ]
+    }
+  },
+  "artifact_stats": {
+    "span": {
+      "batches": 11250,
+      "nonpadding_tokens": 6480948
+    }
+  },
+  "status": "complete",
+  "elapsed_seconds": 4728.241543866
+}
