@@ -377,6 +377,19 @@ def probe_series(
     return scores
 
 
+def fit_probe(
+    features: np.ndarray, labels: Sequence[int], seed: int = PROBE_SEED
+) -> tuple[Any, Any]:
+    """Fit the canonical scaler + logistic probe and return it (for reuse, not just scoring)."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+
+    scaler = StandardScaler().fit(features)
+    classifier = LogisticRegression(C=1.0, max_iter=1000, random_state=seed)
+    classifier.fit(scaler.transform(features), np.asarray(labels))
+    return scaler, classifier
+
+
 def observe(
     trainer: Trainer,
     tokenizer: Any,
@@ -386,6 +399,7 @@ def observe(
     heldout: list[Batch],
     initial: dict[str, np.ndarray] | None,
     diagnostics: dict[str, Any] | None = None,
+    state: dict[str, Any] | None = None,
 ) -> tuple[dict[str, Any], dict[str, np.ndarray]]:
     start = perf_counter()
     cfg = trainer.config.model
@@ -418,6 +432,23 @@ def observe(
         "validation_loss": weighted_validation_loss(trainer, heldout),
         "observation_seconds": perf_counter() - start,
     }
+    if state is not None:
+        final = f"L{cfg.layers}"
+        if "probe" not in state:
+            state["probe"] = fit_probe(train_features[final], train[1])
+        scaler, classifier = state["probe"]
+        fixed_accuracy = float(
+            classifier.score(scaler.transform(test_features[final]), np.asarray(test[1]))
+        )
+        _, current = fit_probe(train_features[final], train[1])
+        cosines = []
+        for before, after in zip(classifier.coef_, current.coef_):
+            denominator = float(np.linalg.norm(before) * np.linalg.norm(after))
+            cosines.append(float(before @ after / denominator) if denominator else 0.0)
+        observation["init_direction"] = {
+            "fixed_probe_accuracy": fixed_accuracy,
+            "probe_coef_cosine": float(np.mean(cosines)),
+        }
     if diagnostics is not None:
         final = f"L{cfg.layers}"
         observation["diagnostics"] = {
@@ -487,6 +518,7 @@ def run_arm(
     out.mkdir(parents=True, exist_ok=True)
     snapshots: list[dict[str, Any]] = []
     initial: dict[str, np.ndarray] | None = None
+    state: dict[str, Any] = {}
     window: list[dict[str, Any]] = []
     for update in (0, *stops):
         if update:
@@ -502,7 +534,7 @@ def run_arm(
                 raise ValueError(f"arm {label}/{seed} ended before update {update}")
             (out / "checkpoint.pt").unlink(missing_ok=True)
         observation, features = observe(
-            trainer, tokenizer, train, test, cka_texts, heldout, initial, diagnostics
+            trainer, tokenizer, train, test, cka_texts, heldout, initial, diagnostics, state
         )
         if initial is None:
             initial = features
@@ -639,6 +671,10 @@ def main() -> int:
             "seeds": seeds,
             "stops": list(stops),
             "max_updates": max_updates,
+            "init_direction": (
+                "probe fit at update 0 and applied unchanged to later snapshots; "
+                "cosine between the refit and initial coefficient rows"
+            ),
             "diagnostics": (
                 None
                 if diagnostics is None
