@@ -15,6 +15,31 @@ the updated plan, what each person owns, and a CPU check you can run without mod
 [failure review](docs/WHY_LATENT_FAILS.md) and [swap-site follow-up](docs/WORD_SWAP_FOLLOWUP.md)
 explain the latest results. The early pilots below are historical comparisons.
 
+## Current status (14 December 2026)
+
+This branch, `research/representation-degradation`, carries a follow-up investigation into the
+project's most uncomfortable result: a trained masked-latent encoder transfers **worse** than a
+randomly initialised one under a frozen linear probe. Six phases are complete (P0–P5); a seventh
+(P5.1, a readout-optimisation audit) is **blocked** because P5 retained no encoder checkpoints or
+feature arrays. Suite: **145 passed, 2 skipped**.
+
+| Phase | Question | Result |
+|---|---|---|
+| P0 | Is the random baseline consistent? | 61.57% vs 59.29% is probe sample size; canonical 6,000/2,000 band **0.6157 ± 0.0056**, TF-IDF 0.875, frozen BERT 0.849 |
+| P1 | Where and when does transfer degrade? | Embeddings untouched; loss in top two layers; **A2 −4.3 ± 1.5**, **C2 −6.4 ± 0.7**, **K −2.0 ± 1.4** pp; rank 199 → 73 / 38 |
+| P2 | Does it matter with fine-tuning? | At 100 labels A2@5M **0.3468** vs random init **0.3152**; by 1,000 labels init wins |
+| P3 | What changes in the representation? | Token identity collapses (0.48 → 0.18 / 0.005); Barlow restores rank and identity yet still loses accuracy |
+| P4 | Does it replicate? | SST-2, five seeds: **A2 −1.28 [−1.83, −0.73]**, **C2 −1.54 [−2.58, −0.50]**, K −0.41 [−1.17, +0.36]; BERT control 0.846 vs TF-IDF 0.793 |
+| P5 | Is it a readout artefact? | No: it survives 500 → 6,000 probe examples and an MLP readout; the MLP amplifies it (A2 −9.9, C2 −10.7 at full budget) |
+
+Narrow reading: training costs the final layer 1–6 points of frozen-linear transfer, ordered
+C2 ≥ A2 > K, on two tasks; a refit readout recovers most of the accuracy; and low-label fine-tuning
+still beats random initialisation. No single geometry statistic explains the residual gap, and the
+MLP amplification is not yet audited for optimisation or initialisation sensitivity.
+
+Start with [`docs/P5_RESULTS.md`](docs/P5_RESULTS.md) for the latest evidence and
+[`docs/P5_1_PREFLIGHT.md`](docs/P5_1_PREFLIGHT.md) for the blocker.
+
 ## Research question
 
 Masked-token prediction spends its capacity on lexical identity. A masked-latent objective instead
@@ -73,8 +98,11 @@ and what is inside the presentation and the draft paper.
 
 ## Results so far (all bounded pilots)
 
-Everything below is measured, stored as JSON in `results/person1/`, and regenerated into the
-mid-project deck by a script — no number in the slides is hand-typed.
+> **Dated note (14 December 2026):** sections 1–4 below use the **earlier 4,000/1,000 probe
+> protocol** and the single 0.632 random draw. They are kept as the historical record. The
+> canonical protocol is 6,000/2,000 (band 0.6157 ± 0.0056), and every number in the current
+> investigation uses it — see the status table above and
+> [`docs/P0_PROTOCOL_AUDIT.md`](docs/P0_PROTOCOL_AUDIT.md) for the reconciliation.
 
 ### 1. Scaled pilot — 700,482 tokens per run, two seeds (free Kaggle T4)
 
@@ -208,7 +236,8 @@ large gap; with 400 records it disappears. The 400-record result is the one we r
 
 - Even 5M tokens is three orders of magnitude below BERT-scale pretraining; nothing here speaks
   to what these objectives do at scale.
-- Two seeds bound run-to-run stability; they are not confidence intervals.
+- Three seeds bound run-to-run stability on AG News and five on SST-2; the reported intervals are
+  exploratory, not significance tests.
 - Ablations D–G are single-seed, so their differences cannot be separated from seed noise.
 - A random 4-layer encoder is a strong baseline on an easy 4-class task.
 - The ambiguity estimate comes from a different (pretrained) model than the project encoder.
@@ -230,6 +259,12 @@ scripts/
   run_pilot.py            # one bounded run with the real trainer
   run_sweep.py            # budget sweep, schedule derived from the artifact
   run_probe.py            # frozen AG News linear probe
+  run_degradation_series.py  # per-layer, per-snapshot degradation (AG News / SST-2) + diagnostics
+  run_adaptation_budgets.py  # low-label fine-tuning grid
+  run_p5_readout.py          # readout budget x capacity x checkpoint
+  analyze_p5_readout.py      # paired seed-level analysis of the readout grid
+  run_sst2_bert_control.py   # frozen-BERT positive control on the SST-2 split
+  analyze_sst2_seeds.py      # five-seed paired analysis
   target_geometry.py      # rank and variance of the latent targets
   ambiguity_analysis.py   # Objective 1, single-position masking
   build_midreview_deck.py # regenerates docs/mid-project-review.pptx from results/
@@ -241,9 +276,9 @@ docs/                     # protocol, interfaces, reviews, runbook, deck
 ## How to reproduce
 
 ```bash
-git clone --branch results/why-campaign --single-branch https://github.com/dakshadev/7th-sem.git
+git clone --branch research/representation-degradation --single-branch https://github.com/dakshadev/7th-sem.git
 cd 7th-sem
-python -m pytest -q
+python -m pytest -q                        # 145 passed, 2 skipped
 python scripts/build_batches.py --help    # dataset → batch artifact + manifest
 python scripts/run_pilot.py --help        # one bounded pilot
 python scripts/run_sweep.py --help        # budget sweep with a derived schedule
@@ -254,6 +289,23 @@ python scripts/build_midreview_deck.py    # rebuild the deck from results/
 python scripts/build_synopsis.py          # rebuild the draft paper from results/
 python scripts/audit_documents.py         # re-verify references and every printed number
 ```
+
+Investigation runners added on this branch (P1–P5):
+
+```bash
+# per-layer, per-snapshot degradation series (AG News); --diagnostics adds MLP/identity/swap
+python -m scripts.run_degradation_series --out out --arms a2,c2,k --seeds 17,43,59 --diagnostics
+# SST-2 replication and its positive control
+python -m scripts.run_degradation_series --out out --arms a2,c2,k --seeds 17,43,59 --task sst2 --diagnostics
+python -m scripts.run_sst2_bert_control --out results/person1/control_sst2_bert_5seed_split.json
+python -m scripts.analyze_sst2_seeds --artifacts <3seed> <extension> --out <analysis>
+# readout sensitivity (budget x capacity x checkpoint) and its analysis
+python -m scripts.run_p5_readout --out out --arms a2,c2,k --seeds 17,43,59
+python -m scripts.analyze_p5_readout --artifacts <a>/p5.json <b>/p5.json --out <analysis>
+```
+
+CPU smoke runs use `--smoke`; full series require CUDA unless `ALLOW_CPU=1` is set. The 700k and
+5M tiers are counted tokens (700,030 and 4,995,100), not stream sizes.
 
 Compute: **free GPU only** — a Kaggle T4 is sufficient (30 GPU-hours/week). Colab's free tier
 refused to allocate a backend from our location, which is why the runbook targets Kaggle. On a GPU
@@ -270,7 +322,8 @@ labelled as such rather than reported as finished.
 | `main` | both, integration only | shared reviewed source and earlier evidence |
 | `person1` | Daksh | encoder, objectives, training, configs, model tests |
 | `person2` | teammate | data, masking, evaluation, plots, data/evaluation tests |
-| `results/why-campaign` | current research handoff | latest evidence, supporting code, and the next experiments |
+| `results/why-campaign` | earlier research handoff | evidence and code that this branch builds on |
+| `research/representation-degradation` | current research branch | P0–P5 investigation, additive scripts, blocked P5.1 audit |
 
 One shared encoder and one runner; never two incompatible models. Changes to shared code go to
 `main` and are reported to the other owner, who replicates them on their branch.
@@ -285,6 +338,15 @@ One shared encoder and one runner; never two incompatible models. Changes to sha
 - [docs/PERSON1_LONG_PILOT.md](docs/PERSON1_LONG_PILOT.md) — scaled pilot, ablations, probe, ambiguity.
 - [docs/PERSON2_REVIEW.md](docs/PERSON2_REVIEW.md) — review of the data/evaluation modules.
 - [docs/DATA_INTEGRITY.md](docs/DATA_INTEGRITY.md) — independent audit of every reported number, plus the six ways these files can be misread.
+- [docs/P0_PROTOCOL_AUDIT.md](docs/P0_PROTOCOL_AUDIT.md) — reconciles the 61.57% and 59.29% baselines; defines the canonical 6,000/2,000 protocol.
+- [docs/P1_RESULTS.md](docs/P1_RESULTS.md) — where in the stack and when during training transfer degrades.
+- [docs/P2_RESULTS.md](docs/P2_RESULTS.md) — low-label fine-tuning grid; the verdict is readout-dependent.
+- [docs/P3_RESULTS.md](docs/P3_RESULTS.md) — nonlinear probe, token identity, swap probe (with revision note).
+- [docs/P3B_RESULTS.md](docs/P3B_RESULTS.md) — VICReg, Barlow and no-EMA interventions.
+- [docs/P3C_RESULTS.md](docs/P3C_RESULTS.md) — fixed-init probe and direction alignment; corrects P3's wording.
+- [docs/P4_RESULTS.md](docs/P4_RESULTS.md), [docs/P4_GATE.md](docs/P4_GATE.md), [docs/P4_VALIDATION_AUDIT.md](docs/P4_VALIDATION_AUDIT.md) — SST-2 replication, five seeds, positive control and gate.
+- [docs/P5_PROTOCOL.md](docs/P5_PROTOCOL.md), [docs/P5_RESULTS.md](docs/P5_RESULTS.md) — readout sensitivity: the deficit persists and is amplified by capacity.
+- [docs/P5_1_PREFLIGHT.md](docs/P5_1_PREFLIGHT.md), [docs/P5_1_PROTOCOL.md](docs/P5_1_PROTOCOL.md) — the blocked optimisation audit and its fixed design.
 - [docs/COLAB_RUNBOOK.md](docs/COLAB_RUNBOOK.md) — GPU runbook (Kaggle).
 - [docs/mid-project-review.pptx](docs/mid-project-review.pptx) — mid-project deck, generated from results.
 
