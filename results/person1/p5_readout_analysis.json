@@ -1,0 +1,327 @@
+{
+ "stage": "p5-analysis",
+ "artifacts": [
+  "/Users/sukesh/.hermes/cache/scratch/p5a_out/out/p5.json",
+  "/Users/sukesh/.hermes/cache/scratch/p5b_out/out/p5.json"
+ ],
+ "split": {
+  "config": "sst2",
+  "dataset": "nyu-mll/glue",
+  "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+  "sampling_seed": 42,
+  "test_rows": 2000,
+  "train_rows": 6000
+ },
+ "design": "paired by encoder seed; checkpoints from one run are not independent; intervals exploratory",
+ "arms": {
+  "a2": {
+   "seeds": [
+    17,
+    43,
+    59,
+    71,
+    89
+   ],
+   "cells": {
+    "500-linear": {
+     "budget": 500,
+     "capacity": "linear",
+     "n_seeds": 5,
+     "initial_mean": 0.5702999999999999,
+     "final_mean": 0.5672,
+     "mean_delta": -0.0030999999999999695,
+     "sd_delta": 0.013263672191365405,
+     "exploratory_interval": [
+      -0.014499999999999957,
+      0.006400000000000028
+     ]
+    },
+    "500-mlp": {
+     "budget": 500,
+     "capacity": "mlp",
+     "n_seeds": 5,
+     "initial_mean": 0.5911000000000001,
+     "final_mean": 0.5589000000000001,
+     "mean_delta": -0.032199999999999986,
+     "sd_delta": 0.022086760740316822,
+     "exploratory_interval": [
+      -0.04740000000000002,
+      -0.01319999999999999
+     ]
+    },
+    "2000-linear": {
+     "budget": 2000,
+     "capacity": "linear",
+     "n_seeds": 5,
+     "initial_mean": 0.6046,
+     "final_mean": 0.5907,
+     "mean_delta": -0.013900000000000023,
+     "sd_delta": 0.016478774226258465,
+     "exploratory_interval": [
+      -0.028200000000000024,
+      -0.0031000000000000138
+     ]
+    },
+    "2000-mlp": {
+     "budget": 2000,
+     "capacity": "mlp",
+     "n_seeds": 5,
+     "initial_mean": 0.6301,
+     "final_mean": 0.5782999999999999,
+     "mean_delta": -0.0518,
+     "sd_delta": 0.014051690289783626,
+     "exploratory_interval": [
+      -0.06339999999999998,
+      -0.041300000000000045
+     ]
+    },
+    "6000-linear": {
+     "budget": 6000,
+     "capacity": "linear",
+     "n_seeds": 5,
+     "initial_mean": 0.6334,
+     "final_mean": 0.6206,
+     "mean_delta": -0.012799999999999968,
+     "sd_delta": 0.00696957674468112,
+     "exploratory_interval": [
+      -0.018299999999999962,
+      -0.007299999999999973
+     ]
+    },
+    "6000-mlp": {
+     "budget": 6000,
+     "capacity": "mlp",
+     "n_seeds": 5,
+     "initial_mean": 0.6986999999999999,
+     "final_mean": 0.5993,
+     "mean_delta": -0.09939999999999996,
+     "sd_delta": 0.010231080099383434,
+     "exploratory_interval": [
+      -0.10669999999999993,
+      -0.09119999999999998
+     ]
+    }
+   },
+   "probe_variance_slice": {
+    "42": {
+     "mean": 0.6206,
+     "n": 5
+    },
+    "43": {
+     "mean": 0.6206,
+     "n": 5
+    },
+    "44": {
+     "mean": 0.6206,
+     "n": 5
+    }
+   }
+  },
+  "c2": {
+   "seeds": [
+    17,
+    43,
+    59,
+    71,
+    89
+   ],
+   "cells": {
+    "500-linear": {
+     "budget": 500,
+     "capacity": "linear",
+     "n_seeds": 5,
+     "initial_mean": 0.5702999999999999,
+     "final_mean": 0.5623,
+     "mean_delta": -0.007999999999999962,
+     "sd_delta": 0.011763290356018613,
+     "exploratory_interval": [
+      -0.01749999999999998,
+      0.0008000000000000451
+     ]
+    },
+    "500-mlp": {
+     "budget": 500,
+     "capacity": "mlp",
+     "n_seeds": 5,
+     "initial_mean": 0.5911000000000001,
+     "final_mean": 0.562,
+     "mean_delta": -0.029099999999999994,
+     "sd_delta": 0.01615317306290008,
+     "exploratory_interval": [
+      -0.0413,
+      -0.016099999999999958
+     ]
+    },
+    "2000-linear": {
+     "budget": 2000,
+     "capacity": "linear",
+     "n_seeds": 5,
+     "initial_mean": 0.6046,
+     "final_mean": 0.585,
+     "mean_delta": -0.019600000000000017,
+     "sd_delta": 0.019676762945159486,
+     "exploratory_interval": [
+      -0.03390000000000004,
+      -0.0036999999999999924
+     ]
+    },
+    "2000-mlp": {
+     "budget": 2000,
+     "capacity": "mlp",
+     "n_seeds": 5,
+     "initial_mean": 0.6301,
+     "final_mean": 0.5612999999999999,
+     "mean_delta": -0.0688,
+     "sd_delta": 0.014889593681494414,
+     "exploratory_interval": [
+      -0.08029999999999995,
+      -0.05730000000000004
+     ]
+    },
+    "6000-linear": {
+     "budget": 6000,
+     "capacity": "linear",
+     "n_seeds": 5,
+     "initial_mean": 0.6334,
+     "final_mean": 0.618,
+     "mean_delta": -0.015399999999999992,
+     "sd_delta": 0.013492590559266198,
+     "exploratory_interval": [
+      -0.02579999999999998,
+      -0.0050000000000000044
+     ]
+    },
+    "6000-mlp": {
+     "budget": 6000,
+     "capacity": "mlp",
+     "n_seeds": 5,
+     "initial_mean": 0.6986999999999999,
+     "final_mean": 0.5919000000000001,
+     "mean_delta": -0.10679999999999998,
+     "sd_delta": 0.01110517897199322,
+     "exploratory_interval": [
+      -0.11609999999999998,
+      -0.09889999999999996
+     ]
+    }
+   },
+   "probe_variance_slice": {
+    "42": {
+     "mean": 0.618,
+     "n": 5
+    },
+    "43": {
+     "mean": 0.618,
+     "n": 5
+    },
+    "44": {
+     "mean": 0.618,
+     "n": 5
+    }
+   }
+  },
+  "k": {
+   "seeds": [
+    17,
+    43,
+    59,
+    71,
+    89
+   ],
+   "cells": {
+    "500-linear": {
+     "budget": 500,
+     "capacity": "linear",
+     "n_seeds": 5,
+     "initial_mean": 0.5702999999999999,
+     "final_mean": 0.5725,
+     "mean_delta": 0.002200000000000024,
+     "sd_delta": 0.007471612945007288,
+     "exploratory_interval": [
+      -0.0032000000000000028,
+      0.008100000000000062
+     ]
+    },
+    "500-mlp": {
+     "budget": 500,
+     "capacity": "mlp",
+     "n_seeds": 5,
+     "initial_mean": 0.5911000000000001,
+     "final_mean": 0.5881,
+     "mean_delta": -0.0030000000000000248,
+     "sd_delta": 0.005798706752371596,
+     "exploratory_interval": [
+      -0.007300000000000017,
+      0.0016999999999999682
+     ]
+    },
+    "2000-linear": {
+     "budget": 2000,
+     "capacity": "linear",
+     "n_seeds": 5,
+     "initial_mean": 0.6046,
+     "final_mean": 0.5963,
+     "mean_delta": -0.00830000000000002,
+     "sd_delta": 0.010963576058932594,
+     "exploratory_interval": [
+      -0.017400000000000016,
+      -0.00020000000000002237
+     ]
+    },
+    "2000-mlp": {
+     "budget": 2000,
+     "capacity": "mlp",
+     "n_seeds": 5,
+     "initial_mean": 0.6301,
+     "final_mean": 0.6179,
+     "mean_delta": -0.012199999999999966,
+     "sd_delta": 0.008311137106317017,
+     "exploratory_interval": [
+      -0.01839999999999995,
+      -0.005499999999999972
+     ]
+    },
+    "6000-linear": {
+     "budget": 6000,
+     "capacity": "linear",
+     "n_seeds": 5,
+     "initial_mean": 0.6334,
+     "final_mean": 0.6293000000000001,
+     "mean_delta": -0.0040999999999999925,
+     "sd_delta": 0.009496051811147604,
+     "exploratory_interval": [
+      -0.011699999999999978,
+      0.0036000000000000034
+     ]
+    },
+    "6000-mlp": {
+     "budget": 6000,
+     "capacity": "mlp",
+     "n_seeds": 5,
+     "initial_mean": 0.6986999999999999,
+     "final_mean": 0.6781,
+     "mean_delta": -0.020599999999999997,
+     "sd_delta": 0.006922788455528576,
+     "exploratory_interval": [
+      -0.02579999999999998,
+      -0.015100000000000002
+     ]
+    }
+   },
+   "probe_variance_slice": {
+    "42": {
+     "mean": 0.6293000000000001,
+     "n": 5
+    },
+    "43": {
+     "mean": 0.6293000000000001,
+     "n": 5
+    },
+    "44": {
+     "mean": 0.6293000000000001,
+     "n": 5
+    }
+   }
+  }
+ }
+}

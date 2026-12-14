@@ -1,0 +1,3683 @@
+{
+ "stage": "p5-readout-5seed",
+ "provenance": {
+  "sources": [
+   "kernel sudeepaaa007/p5-readout-a (seeds 17/43/59)",
+   "kernel sudeepaaa007/p5-readout-b (seeds 71/89)"
+  ],
+  "note": "rows merged; protocol block from kernel A, split hashes verified identical to P4"
+ },
+ "environment": {
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "gpu": "Tesla T4",
+  "transformers": "5.20.2",
+  "datasets": "4.8.5",
+  "sklearn": "1.6.1"
+ },
+ "protocol": {
+  "task": "sst2",
+  "train": {
+   "dataset": "nyu-mll/glue",
+   "config": "sst2",
+   "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+   "source_split": "train",
+   "strategy": "stratified",
+   "sampling_seed": 42,
+   "evaluation_design": "internal holdout sampled from the SST-2 training split; not the official GLUE validation/dev split",
+   "split": "train",
+   "rows": 6000,
+   "class_counts": {
+    "0": 3000,
+    "1": 3000
+   },
+   "row_ids_sha256": "eae010037ff49dfd32bd40cbbb2021e4e4e84fe7d043763018d4e607d55cdb6b"
+  },
+  "test": {
+   "dataset": "nyu-mll/glue",
+   "config": "sst2",
+   "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+   "source_split": "train",
+   "strategy": "stratified",
+   "sampling_seed": 42,
+   "evaluation_design": "internal holdout sampled from the SST-2 training split; not the official GLUE validation/dev split",
+   "split": "evaluation (internal holdout)",
+   "rows": 2000,
+   "class_counts": {
+    "0": 1000,
+    "1": 1000
+   },
+   "row_ids_sha256": "d745e293b5b91a74088cd8147ed8d8cfc62dc11a892889de3debae0ee87b904f"
+  },
+  "budgets": [
+   500,
+   2000,
+   6000
+  ],
+  "capacities": [
+   "linear",
+   "mlp"
+  ],
+  "checkpoints": [
+   0,
+   4339,
+   8679
+  ],
+  "probe_seed": 42,
+  "variance_probe_seeds": [
+   42,
+   43,
+   44
+  ],
+  "variance_budget": 6000,
+  "note": "no hyperparameter tuned; the 1,000-example validation carve-out is unused",
+  "artifact": {
+   "records": 90000,
+   "seed": 17,
+   "batch_size": 8
+  }
+ },
+ "rows": [
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.569,
+   "macro_f1": 0.5688275310124049
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6085,
+   "macro_f1": 0.6084176698150786
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5985,
+   "macro_f1": 0.5981961358277197
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6355,
+   "macro_f1": 0.6354007378508799
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.627,
+   "macro_f1": 0.6267476814326485
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.708,
+   "macro_f1": 0.7079894876215543
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.627,
+   "macro_f1": 0.6267476814326485
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.627,
+   "macro_f1": 0.6267476814326485
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5805,
+   "macro_f1": 0.5804873097411196
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5515,
+   "macro_f1": 0.5511848195395217
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.575,
+   "macro_f1": 0.5739348370927319
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5785,
+   "macro_f1": 0.5783396636571057
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.604,
+   "macro_f1": 0.6033967664818188
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.62,
+   "macro_f1": 0.6199619961996199
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.604,
+   "macro_f1": 0.6033967664818188
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.604,
+   "macro_f1": 0.6033967664818188
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5785,
+   "macro_f1": 0.5784113609886479
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.562,
+   "macro_f1": 0.5619014278212597
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.593,
+   "macro_f1": 0.5918964881038328
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.583,
+   "macro_f1": 0.5817347476115249
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.622,
+   "macro_f1": 0.6214533786788122
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.606,
+   "macro_f1": 0.6053685897435898
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.622,
+   "macro_f1": 0.6214533786788122
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.622,
+   "macro_f1": 0.6214533786788122
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.572,
+   "macro_f1": 0.5719571957195719
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.569,
+   "macro_f1": 0.5689271486881282
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.611,
+   "macro_f1": 0.6105228905409126
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.634,
+   "macro_f1": 0.6339633963396339
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6515,
+   "macro_f1": 0.6511084564652682
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.707,
+   "macro_f1": 0.7069812467997951
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6515,
+   "macro_f1": 0.6511084564652682
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6515,
+   "macro_f1": 0.6511084564652682
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.577,
+   "macro_f1": 0.577
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5885,
+   "macro_f1": 0.5884974281089257
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.599,
+   "macro_f1": 0.598967516368826
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5875,
+   "macro_f1": 0.5874916467058457
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6345,
+   "macro_f1": 0.634330969490647
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.621,
+   "macro_f1": 0.620586819045941
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6345,
+   "macro_f1": 0.634330969490647
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6345,
+   "macro_f1": 0.634330969490647
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.578,
+   "macro_f1": 0.5779995779995779
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.573,
+   "macro_f1": 0.5728116099199747
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.613,
+   "macro_f1": 0.6123798076923077
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5805,
+   "macro_f1": 0.580462136707838
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6315,
+   "macro_f1": 0.6312786750246836
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6035,
+   "macro_f1": 0.6034880055121667
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6315,
+   "macro_f1": 0.6312786750246836
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6315,
+   "macro_f1": 0.6312786750246836
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5675,
+   "macro_f1": 0.56740904775229
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5885,
+   "macro_f1": 0.5884875517484405
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6201230671133433
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6305,
+   "macro_f1": 0.6304999076249769
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6335,
+   "macro_f1": 0.6332798762457166
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.691,
+   "macro_f1": 0.6909922748068702
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6335,
+   "macro_f1": 0.6332798762457166
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6335,
+   "macro_f1": 0.6332798762457166
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5625,
+   "macro_f1": 0.5624753892406448
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.547,
+   "macro_f1": 0.5469959229633067
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5825,
+   "macro_f1": 0.5816716051961897
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.583,
+   "macro_f1": 0.5827792902445394
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.623,
+   "macro_f1": 0.6227827228483607
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.595,
+   "macro_f1": 0.5949963549671946
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.623,
+   "macro_f1": 0.6227827228483607
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.623,
+   "macro_f1": 0.6227827228483607
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.559,
+   "macro_f1": 0.5588870750912234
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.557,
+   "macro_f1": 0.556936198812629
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5795,
+   "macro_f1": 0.5792044963575671
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5835,
+   "macro_f1": 0.5834240790384048
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6135,
+   "macro_f1": 0.6133042352691049
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5795,
+   "macro_f1": 0.5794115712828622
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6135,
+   "macro_f1": 0.6133042352691049
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6135,
+   "macro_f1": 0.6133042352691049
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.569,
+   "macro_f1": 0.5688275310124049
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6085,
+   "macro_f1": 0.6084176698150786
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5985,
+   "macro_f1": 0.5981961358277197
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6355,
+   "macro_f1": 0.6354007378508799
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.627,
+   "macro_f1": 0.6267476814326485
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.708,
+   "macro_f1": 0.7079894876215543
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.627,
+   "macro_f1": 0.6267476814326485
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.627,
+   "macro_f1": 0.6267476814326485
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.586,
+   "macro_f1": 0.5859068290365332
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.56,
+   "macro_f1": 0.5597464139344263
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6065,
+   "macro_f1": 0.6060034658678599
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5675,
+   "macro_f1": 0.5628167840954262
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6199069598340812
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.598,
+   "macro_f1": 0.5954106280193237
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6199069598340812
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6199069598340812
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5745,
+   "macro_f1": 0.5742844815187689
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.561,
+   "macro_f1": 0.560260798402114
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5825,
+   "macro_f1": 0.582399671521083
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.549,
+   "macro_f1": 0.5469663318637363
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6285,
+   "macro_f1": 0.6280572951956065
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.598,
+   "macro_f1": 0.5978697097859706
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6285,
+   "macro_f1": 0.6280572951956065
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6285,
+   "macro_f1": 0.6280572951956065
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.572,
+   "macro_f1": 0.5719571957195719
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.569,
+   "macro_f1": 0.5689271486881282
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.611,
+   "macro_f1": 0.6105228905409126
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.634,
+   "macro_f1": 0.6339633963396339
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6515,
+   "macro_f1": 0.6511084564652682
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.707,
+   "macro_f1": 0.7069812467997951
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6515,
+   "macro_f1": 0.6511084564652682
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6515,
+   "macro_f1": 0.6511084564652682
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.559,
+   "macro_f1": 0.558999558999559
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.554,
+   "macro_f1": 0.5528369288519439
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.595,
+   "macro_f1": 0.5949088544922607
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5735,
+   "macro_f1": 0.5677334562396004
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.625,
+   "macro_f1": 0.6248015200040822
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.606,
+   "macro_f1": 0.6052701444971753
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.625,
+   "macro_f1": 0.6248015200040822
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.625,
+   "macro_f1": 0.6248015200040822
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.57,
+   "macro_f1": 0.569791779221143
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.562,
+   "macro_f1": 0.5614930860074245
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5915,
+   "macro_f1": 0.5911679261480137
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.551,
+   "macro_f1": 0.5481078904991948
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.624,
+   "macro_f1": 0.6237456520607931
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.583,
+   "macro_f1": 0.5829182519773876
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.624,
+   "macro_f1": 0.6237456520607931
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.624,
+   "macro_f1": 0.6237456520607931
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5675,
+   "macro_f1": 0.56740904775229
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5885,
+   "macro_f1": 0.5884875517484405
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6201230671133433
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6305,
+   "macro_f1": 0.6304999076249769
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6335,
+   "macro_f1": 0.6332798762457166
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.691,
+   "macro_f1": 0.6909922748068702
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6335,
+   "macro_f1": 0.6332798762457166
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6335,
+   "macro_f1": 0.6332798762457166
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.546,
+   "macro_f1": 0.5453776219644694
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5555,
+   "macro_f1": 0.5554865534682425
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.576,
+   "macro_f1": 0.5753868586238529
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5625,
+   "macro_f1": 0.5619163630747063
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6185,
+   "macro_f1": 0.6182892002108165
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.577,
+   "macro_f1": 0.5757165425411871
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6185,
+   "macro_f1": 0.6182892002108165
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6185,
+   "macro_f1": 0.6182892002108165
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5495,
+   "macro_f1": 0.5485654175556947
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5485,
+   "macro_f1": 0.5484809233190102
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.577,
+   "macro_f1": 0.5762525094266285
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.568,
+   "macro_f1": 0.5645508069417859
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.603,
+   "macro_f1": 0.6026423781403263
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.595,
+   "macro_f1": 0.5943180486397635
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.603,
+   "macro_f1": 0.6026423781403263
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.603,
+   "macro_f1": 0.6026423781403263
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.569,
+   "macro_f1": 0.5688275310124049
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6085,
+   "macro_f1": 0.6084176698150786
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5985,
+   "macro_f1": 0.5981961358277197
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6355,
+   "macro_f1": 0.6354007378508799
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.627,
+   "macro_f1": 0.6267476814326485
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.708,
+   "macro_f1": 0.7079894876215543
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.627,
+   "macro_f1": 0.6267476814326485
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.627,
+   "macro_f1": 0.6267476814326485
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5805,
+   "macro_f1": 0.5803857600231663
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.598,
+   "macro_f1": 0.5979211925537405
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5995,
+   "macro_f1": 0.5989657220832454
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.627,
+   "macro_f1": 0.6268193805802009
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6215,
+   "macro_f1": 0.6209085225222654
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6835,
+   "macro_f1": 0.6833251162954742
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6215,
+   "macro_f1": 0.6209085225222654
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6215,
+   "macro_f1": 0.6209085225222654
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5825,
+   "macro_f1": 0.5824823598797049
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6015,
+   "macro_f1": 0.6014472914042883
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6,
+   "macro_f1": 0.5994516493079025
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.626,
+   "macro_f1": 0.625727155096065
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6199069598340812
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.691,
+   "macro_f1": 0.6908067542213883
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6199069598340812
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 17,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6199069598340812
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.572,
+   "macro_f1": 0.5719571957195719
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.569,
+   "macro_f1": 0.5689271486881282
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.611,
+   "macro_f1": 0.6105228905409126
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.634,
+   "macro_f1": 0.6339633963396339
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6515,
+   "macro_f1": 0.6511084564652682
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.707,
+   "macro_f1": 0.7069812467997951
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6515,
+   "macro_f1": 0.6511084564652682
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6515,
+   "macro_f1": 0.6511084564652682
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.574,
+   "macro_f1": 0.5738120511145415
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.578,
+   "macro_f1": 0.5779793209867283
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6025,
+   "macro_f1": 0.6018469294259909
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6305,
+   "macro_f1": 0.6304666496151278
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.629,
+   "macro_f1": 0.6287679799874921
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.695,
+   "macro_f1": 0.694975292998733
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.629,
+   "macro_f1": 0.6287679799874921
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.629,
+   "macro_f1": 0.6287679799874921
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5765,
+   "macro_f1": 0.5763389028678154
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.571,
+   "macro_f1": 0.5709961389652507
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.609,
+   "macro_f1": 0.6083733974358974
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.622,
+   "macro_f1": 0.6218774883062113
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.634,
+   "macro_f1": 0.6337711069418386
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6815,
+   "macro_f1": 0.6814502265979059
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.634,
+   "macro_f1": 0.6337711069418386
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 43,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.634,
+   "macro_f1": 0.6337711069418386
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5675,
+   "macro_f1": 0.56740904775229
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5885,
+   "macro_f1": 0.5884875517484405
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6201230671133433
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6305,
+   "macro_f1": 0.6304999076249769
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6335,
+   "macro_f1": 0.6332798762457166
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.691,
+   "macro_f1": 0.6909922748068702
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6335,
+   "macro_f1": 0.6332798762457166
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6335,
+   "macro_f1": 0.6332798762457166
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.572,
+   "macro_f1": 0.5719571957195719
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5875,
+   "macro_f1": 0.5874767955697509
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5995,
+   "macro_f1": 0.5993628819463461
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6125,
+   "macro_f1": 0.6123370846598283
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6325,
+   "macro_f1": 0.6323300445630993
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.664,
+   "macro_f1": 0.6639663966396641
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6325,
+   "macro_f1": 0.6323300445630993
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6325,
+   "macro_f1": 0.6323300445630993
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5635,
+   "macro_f1": 0.5634606023193593
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.582,
+   "macro_f1": 0.5819962379661416
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5975,
+   "macro_f1": 0.5973307782595636
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6125,
+   "macro_f1": 0.6122067313405763
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6305,
+   "macro_f1": 0.6302595762894823
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6625,
+   "macro_f1": 0.6624897903161571
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6305,
+   "macro_f1": 0.6302595762894823
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 59,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6305,
+   "macro_f1": 0.6302595762894823
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.58,
+   "macro_f1": 0.5799794189915306
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6015,
+   "macro_f1": 0.6014560605306736
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5825,
+   "macro_f1": 0.5824447783219331
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.63,
+   "macro_f1": 0.6298930390882965
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.628,
+   "macro_f1": 0.6277286141597225
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6885,
+   "macro_f1": 0.688496184078255
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.628,
+   "macro_f1": 0.6277286141597225
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.628,
+   "macro_f1": 0.6277286141597225
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5555,
+   "macro_f1": 0.5552543892364559
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5605,
+   "macro_f1": 0.5604752767343163
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.574,
+   "macro_f1": 0.5737544825819672
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5695,
+   "macro_f1": 0.5693362401053
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6055,
+   "macro_f1": 0.6053175580412045
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6035,
+   "macro_f1": 0.6031999199394542
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6055,
+   "macro_f1": 0.6053175580412045
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6055,
+   "macro_f1": 0.6053175580412045
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5565,
+   "macro_f1": 0.5562753644032292
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5485,
+   "macro_f1": 0.5482288243518172
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5735,
+   "macro_f1": 0.57332068801914
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5575,
+   "macro_f1": 0.557255494346753
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6165,
+   "macro_f1": 0.6164078419840366
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6045,
+   "macro_f1": 0.6044049582912294
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6165,
+   "macro_f1": 0.6164078419840366
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6165,
+   "macro_f1": 0.6164078419840366
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.563,
+   "macro_f1": 0.5627267041901187
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.588,
+   "macro_f1": 0.5877212995985286
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6105,
+   "macro_f1": 0.6104718565916387
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6204498044866433
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.627,
+   "macro_f1": 0.627
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.699,
+   "macro_f1": 0.6989566497575651
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.627,
+   "macro_f1": 0.627
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.627,
+   "macro_f1": 0.627
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.57,
+   "macro_f1": 0.5688786533774347
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.568,
+   "macro_f1": 0.5670839496374328
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.602,
+   "macro_f1": 0.6017307700005203
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.587,
+   "macro_f1": 0.5869851314647327
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.628,
+   "macro_f1": 0.6279627962796279
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6335,
+   "macro_f1": 0.633484514720747
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.628,
+   "macro_f1": 0.6279627962796279
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.628,
+   "macro_f1": 0.6279627962796279
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.564,
+   "macro_f1": 0.5627249058253868
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.554,
+   "macro_f1": 0.5526956605461526
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5945,
+   "macro_f1": 0.5940167784705745
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.587,
+   "macro_f1": 0.5864027655935171
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6195,
+   "macro_f1": 0.6194884895268082
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.603,
+   "macro_f1": 0.5979567697193596
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6195,
+   "macro_f1": 0.6194884895268082
+  },
+  {
+   "arm": "a2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6195,
+   "macro_f1": 0.6194884895268082
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.58,
+   "macro_f1": 0.5799794189915306
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6015,
+   "macro_f1": 0.6014560605306736
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5825,
+   "macro_f1": 0.5824447783219331
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.63,
+   "macro_f1": 0.6298930390882965
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.628,
+   "macro_f1": 0.6277286141597225
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6885,
+   "macro_f1": 0.688496184078255
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.628,
+   "macro_f1": 0.6277286141597225
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.628,
+   "macro_f1": 0.6277286141597225
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5575,
+   "macro_f1": 0.55703211517165
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5805,
+   "macro_f1": 0.5804696889350256
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.588,
+   "macro_f1": 0.587998351993408
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.584,
+   "macro_f1": 0.5796264334132313
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6185,
+   "macro_f1": 0.6182708670879695
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5815,
+   "macro_f1": 0.58115979704515
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6185,
+   "macro_f1": 0.6182708670879695
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6185,
+   "macro_f1": 0.6182708670879695
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5575,
+   "macro_f1": 0.5571651061114968
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.582,
+   "macro_f1": 0.5808225304881411
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5925,
+   "macro_f1": 0.5924550681712659
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5755,
+   "macro_f1": 0.5751302571062467
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6202720683090024
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.583,
+   "macro_f1": 0.5807659014890351
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6202720683090024
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6202720683090024
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.563,
+   "macro_f1": 0.5627267041901187
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.588,
+   "macro_f1": 0.5877212995985286
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6105,
+   "macro_f1": 0.6104718565916387
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6204498044866433
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.627,
+   "macro_f1": 0.627
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.699,
+   "macro_f1": 0.6989566497575651
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.627,
+   "macro_f1": 0.627
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.627,
+   "macro_f1": 0.627
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5465,
+   "macro_f1": 0.5452465859023934
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.564,
+   "macro_f1": 0.5639018779225327
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5805,
+   "macro_f1": 0.5804873097411196
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.583,
+   "macro_f1": 0.5776064568474856
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6195,
+   "macro_f1": 0.619396380664636
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.599,
+   "macro_f1": 0.5989855634802852
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6195,
+   "macro_f1": 0.619396380664636
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6195,
+   "macro_f1": 0.619396380664636
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.56,
+   "macro_f1": 0.5593297405353543
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5565,
+   "macro_f1": 0.5564750517216593
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5815,
+   "macro_f1": 0.5814823176279198
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.563,
+   "macro_f1": 0.5591874119257457
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.614,
+   "macro_f1": 0.614
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6005,
+   "macro_f1": 0.6004039970602937
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.614,
+   "macro_f1": 0.614
+  },
+  {
+   "arm": "c2",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.614,
+   "macro_f1": 0.614
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.58,
+   "macro_f1": 0.5799794189915306
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6015,
+   "macro_f1": 0.6014560605306736
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5825,
+   "macro_f1": 0.5824447783219331
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.63,
+   "macro_f1": 0.6298930390882965
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.628,
+   "macro_f1": 0.6277286141597225
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6885,
+   "macro_f1": 0.688496184078255
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.628,
+   "macro_f1": 0.6277286141597225
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.628,
+   "macro_f1": 0.6277286141597225
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.574,
+   "macro_f1": 0.5739279938309574
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6015,
+   "macro_f1": 0.6012407067695769
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.568,
+   "macro_f1": 0.567998271993088
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.619,
+   "macro_f1": 0.6189024390243902
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.626,
+   "macro_f1": 0.6257661038148843
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.676,
+   "macro_f1": 0.6759737538740638
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.626,
+   "macro_f1": 0.6257661038148843
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.626,
+   "macro_f1": 0.6257661038148843
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.575,
+   "macro_f1": 0.5747750560046265
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.606,
+   "macro_f1": 0.6056683670967283
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.5655,
+   "macro_f1": 0.5654990223728004
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6085,
+   "macro_f1": 0.6084646639359202
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6255,
+   "macro_f1": 0.6253717834929005
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6675,
+   "macro_f1": 0.6673981406805835
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6255,
+   "macro_f1": 0.6253717834929005
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 71,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6255,
+   "macro_f1": 0.6253717834929005
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.563,
+   "macro_f1": 0.5627267041901187
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.588,
+   "macro_f1": 0.5877212995985286
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6105,
+   "macro_f1": 0.6104718565916387
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6204498044866433
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.627,
+   "macro_f1": 0.627
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.699,
+   "macro_f1": 0.6989566497575651
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.627,
+   "macro_f1": 0.627
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 0,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.627,
+   "macro_f1": 0.627
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.56,
+   "macro_f1": 0.5593297405353543
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.5755,
+   "macro_f1": 0.5753843984024651
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.608,
+   "macro_f1": 0.607999607999608
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.622,
+   "macro_f1": 0.621998487993952
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6295,
+   "macro_f1": 0.6294843457136063
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.698,
+   "macro_f1": 0.6979226682030599
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.6295,
+   "macro_f1": 0.6294843457136063
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 4339,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.6295,
+   "macro_f1": 0.6294843457136063
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.565,
+   "macro_f1": 0.5645541034018835
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 500,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.58,
+   "macro_f1": 0.5798638758957902
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.6095,
+   "macro_f1": 0.609497559359746
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 2000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.6205,
+   "macro_f1": 0.6204657470336699
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 42,
+   "accuracy": 0.636,
+   "macro_f1": 0.6359767025089605
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "mlp",
+   "probe_seed": 42,
+   "accuracy": 0.688,
+   "macro_f1": 0.6879887675956335
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 43,
+   "accuracy": 0.636,
+   "macro_f1": 0.6359767025089605
+  },
+  {
+   "arm": "k",
+   "encoder_seed": 89,
+   "checkpoint": 8679,
+   "budget": 6000,
+   "capacity": "linear",
+   "probe_seed": 44,
+   "accuracy": 0.636,
+   "macro_f1": 0.6359767025089605
+  }
+ ]
+}

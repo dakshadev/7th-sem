@@ -431,3 +431,10 @@ functions; parametrisation adds one).
 - Five-seed paired deltas: A2 −1.28 ± 0.70 [−1.83, −0.73]; C2 −1.54 ± 1.35 [−2.58, −0.50]; K −0.41 ± 0.95 [−1.17, +0.36]. A2 and C2 intervals now exclude zero; K's includes zero (one K seed +0.9); one C2 seed still improves (+0.15). Ordering C2 > A2 > K preserved; magnitudes smaller than the three-seed estimates.
 - Gate re-issued: all eleven criteria **PASS** ([`docs/P4_GATE.md`](P4_GATE.md)). P4 stays explicitly exploratory (five seeds, small effect, wide intervals). P5 design approved ([`docs/P5_PROTOCOL.md`](P5_PROTOCOL.md)); P5 execution awaits an owner decision.
 - Next action: owner decision on P5 execution (budget × capacity × checkpoint grid, ≈2.5–3 GPU-hours).
+
+## P5 complete — the deficit is persistent and amplified by capacity — 13 December 2026
+
+- Kernels `p5-readout-a` (seeds 17/43/59) and `p5-readout-b` (71/89); 360 rows; split hashes match the P4 five-seed artifact. Artifact [`results/person1/p5_readout_5seed.json`](../results/person1/p5_readout_5seed.json); analysis [`results/person1/p5_readout_analysis.json`](../results/person1/p5_readout_analysis.json); write-up [`docs/P5_RESULTS.md`](P5_RESULTS.md).
+- Linear endpoint deltas (5 seeds): A2 −0.3 / −1.4 / −1.3 pp at 500 / 2,000 / 6,000 probe examples; C2 −0.8 / −2.0 / −1.5; K +0.2 / −0.8 / −0.4. MLP: A2 −3.2 / −5.2 / −9.9; C2 −2.9 / −6.9 / −10.7; K −0.3 / −1.2 / −2.1.
+- Interpretation: the deficit is not a small-data readout artifact (it grows then stabilises with probe data), and higher capacity does not rescue it — the MLP starts +6.5 points above the linear probe and loses 10 points, so training destroys the nonlinear structure the untrained encoder had. H-budget and H-capacity rejected; H-persistent supported. Probe-seed variance slice is degenerate (lbfgs deterministic); the validation carve-out was unnecessary and recorded as a deviation.
+- Next action: diagnostic on existing checkpoints — is the MLP advantage lost through class-direction rotation or through variance shrinkage along them?

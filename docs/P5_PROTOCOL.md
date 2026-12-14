@@ -1,7 +1,7 @@
 # P5 protocol — readout sensitivity of the measured degradation
 
-**Status:** design approved by the P4 gate (13 Dec 2026); execution awaits an explicit owner
-decision. This document fixes the design so the run is not improvised.
+**Status:** executed 13 December 2026 (kernels `p5-readout-a`, `p5-readout-b`); results in
+[`P5_RESULTS.md`](P5_RESULTS.md). Protocol deviations are recorded there.
 
 ## 1. Question
 
