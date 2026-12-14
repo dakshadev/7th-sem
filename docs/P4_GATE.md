@@ -34,3 +34,15 @@ owner decision.
 
 Owner decision on P5 execution; if approved, the protocol's budget × capacity × checkpoint grid is
 ready to run (≈2.5–3 GPU-hours).
+
+## Post-gate notes (append-only)
+
+- **13 December 2026 — P5 executed.** The paragraph above is historical. P5 was authorised and run
+  after this gate (kernels `p5-readout-a`/`-b`); results are in
+  [`P5_RESULTS.md`](P5_RESULTS.md) and the status line in `P5_PROTOCOL.md` was updated. This does
+  not change any P4 criterion or decision.
+- **14 December 2026 — P5.1 blocked, not pending.** The diagnostic audit cannot run on the P5
+  artefacts: no encoder weights or feature arrays were stored and the kernels were deleted. See
+  [`P5_1_PREFLIGHT.md`](P5_1_PREFLIGHT.md); the design is fixed in
+  [`P5_1_PROTOCOL.md`](P5_1_PROTOCOL.md) and awaits a decision on re-training with exported
+  checkpoints.

@@ -72,6 +72,9 @@ supported either — the more flexible readout reads *more* of the damage.
   a solver property rather than quantifying probe randomness.
 - Five encoder seeds, one task (SST-2), one architecture (4×256), final layer only, MLP
   hyperparameters fixed and untuned.
+- **No reuse artefacts were kept:** the runner deleted each encoder checkpoint after extracting a
+  snapshot, and no feature arrays were saved, so this result cannot be audited further without
+  re-training the encoders with export (see [`P5_1_PREFLIGHT.md`](P5_1_PREFLIGHT.md)).
 - Intervals are exploratory percentile intervals over seed-level pairs; checkpoints within a run
   are not independent observations.
 

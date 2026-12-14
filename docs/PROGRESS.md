@@ -438,3 +438,13 @@ functions; parametrisation adds one).
 - Linear endpoint deltas (5 seeds): A2 −0.3 / −1.4 / −1.3 pp at 500 / 2,000 / 6,000 probe examples; C2 −0.8 / −2.0 / −1.5; K +0.2 / −0.8 / −0.4. MLP: A2 −3.2 / −5.2 / −9.9; C2 −2.9 / −6.9 / −10.7; K −0.3 / −1.2 / −2.1.
 - Interpretation: the deficit is not a small-data readout artifact (it grows then stabilises with probe data), and higher capacity does not rescue it — the MLP starts +6.5 points above the linear probe and loses 10 points, so training destroys the nonlinear structure the untrained encoder had. H-budget and H-capacity rejected; H-persistent supported. Probe-seed variance slice is degenerate (lbfgs deterministic); the validation carve-out was unnecessary and recorded as a deviation.
 - Next action: diagnostic on existing checkpoints — is the MLP advantage lost through class-direction rotation or through variance shrinkage along them?
+
+## P5.1 preflight — blocked on missing P5 checkpoints — 14 December 2026
+
+- Preflight only; no experiment was run and no P5.1 result exists. Branch `research/representation-degradation` at `ff341b5`, clean.
+- Finding: P5 stored no encoder weights and no feature arrays. Each run directory holds only `metadata.json` and `metrics.jsonl`; `metadata.outputs.checkpoint` names a `checkpoint.pt` the runner deleted after each snapshot, and both Kaggle kernels were deleted after download (`kernels.get` now denied). Nothing is recoverable from the repository or local caches.
+- Recoverable provenance: batch A commit `39a2aa8` (seeds 17/43/59, 216 rows), batch B commit `f2e5cd0` (seeds 71/89, 144 rows); run metadata `git_commit 39a2aa8`, `dirty: false`, 8,679 updates / 4,995,100 tokens; split hashes match the P4 five-seed artifact. Gap: run metadata `data_manifest` is absent.
+- Verified: P5 contains no validation partition, so the "unused carve-out" is a non-existent partition rather than an untouched one.
+- Context re-analysis from existing P5 rows (paired by encoder seed): A2−K and C2−K endpoint deltas under the MLP are −7.9 and −8.6 pp at 6,000 examples (linear −0.9 and −1.1), so the MLP amplification is not only a K-wide shift. This is not P5.1 evidence: optimisation and initialisation sensitivity remain untested.
+- Stop condition applied: features cannot be reproduced without retraining encoders, which the protocol forbids. Design fixed in [`P5_1_PROTOCOL.md`](P5_1_PROTOCOL.md); evidence in [`P5_1_PREFLIGHT.md`](P5_1_PREFLIGHT.md).
+- Next action: owner decision on option 1 (retrain 15 encoder runs with exported checkpoints as a labelled replication, ≈1.5 GPU-h training plus ≈0.5–1 h diagnostics) or option 2 (keep P5 as final).
