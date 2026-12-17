@@ -42,7 +42,7 @@ def is_usable_line(raw: str) -> str | None:
     text = raw.strip()
     if not text:
         return None
-    if text.startswith(" = ") and text.endswith(" = "):
+    if text.startswith("=") and text.endswith("="):
         return None
     return text
 
