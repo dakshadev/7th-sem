@@ -10,3 +10,8 @@ scripts/run_news_adaptation.py -text
 scripts/run_sentence_roles.py -text
 results/person1/news_adaptation.json -text
 results/person1/sentence_roles.json -text
+results/person1/frozen_nonlinear.json -text
+results/person1/frozen_token_pooling.json -text
+scripts/run_frozen_diagnostics.py -text
+results/person1/decoded_news_counts.json -text
+scripts/decode_news_counts.py -text

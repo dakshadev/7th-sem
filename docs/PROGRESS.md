@@ -345,3 +345,26 @@ functions; parametrisation adds one).
   The latent start helped under the tested low-label recipe; the masked-word start did not.
   Direct supervision fit training batches but did not beat the frozen-encoder control on new
   sentence patterns. Neither pilot proves why the original frozen news scores dropped.
+
+## Frozen layer diagnostics
+
+- Ran all three CPU checks in [FROZEN_DIAGNOSTICS.md](FROZEN_DIAGNOSTICS.md): validation-selected
+  linear versus nonlinear classifiers, training-only IDF versus uniform pooling, and linear
+  topic-token decoding on held-out positions. All model weights stayed frozen. The report
+  re-derives the scores from saved predictions and records the reused-split and solver limits.
+- Neither tested change improved final-layer news accuracy in the trained encoders. The sampled
+  token identities remained decodable at every layer; the exact cause of the article-level gap
+  is still open. Local suite: 134 passed, 2 skipped; changed Python files passed Ruff.
+
+## Reconstruct topic counts from the final layer
+
+- [DECODED_NEWS_COUNTS.md](DECODED_NEWS_COUNTS.md) compares decoded and actual counts of the
+  same selected tokens against the final-layer average on the locked news test articles.
+  The decoder scans every eligible position, including background. Decoder training, threshold
+  selection, and news classifier fitting use separate article subsets.
+- Counts decoded from the trained models were close to actual-count performance. They were
+  more useful than the averaged vector in articles containing the selected tokens, but did not
+  replace the averaged vector across the full test. This localizes one way the mean readout can
+  miss accessible cues; it does not establish the full cause of the original score gap.
+- Results, coverage and ordered predictions checked with `scripts.build_decoded_news_counts`.
+  The local suite passed 136 tests, with two expected skips; changed Python files passed Ruff.
