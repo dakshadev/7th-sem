@@ -1,0 +1,32 @@
+{
+  "objective": {
+    "kind": "latent",
+    "target": "final",
+    "predictor": "attention",
+    "loss": "mse",
+    "label": "DT-PT",
+    "predictor_dropout": 0.1
+  },
+  "teacher": {
+    "mode": "bert_pretrained",
+    "target_norm": "none",
+    "bert_model": "google-bert/bert-base-uncased",
+    "bert_revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+    "bert_local_files_only": false,
+    "bert_seed": 17
+  },
+  "mask": {
+    "policy": "span",
+    "ratio": 0.15,
+    "span_length": 3,
+    "max_span_length": 5,
+    "corruption": "mask",
+    "resample_in_loop": true
+  },
+  "run": {
+    "seed": 17,
+    "token_budget": 700000,
+    "device": "cpu"
+  },
+  "_note": "Track A distillation extension DT-PT: A2 span recipe with frozen pretrained google-bert/bert-base-uncased at pinned revision 86b5e0934494bd15c9632b12f734a8a67f723594 (no pooler). Targets are detached final-layer hidden states gathered at prediction_mask; the 256->768 student projection is trained from scratch and teacher weights never enter the student or its export. Separate extension, not one of the archived A/B/C conditions."
+}

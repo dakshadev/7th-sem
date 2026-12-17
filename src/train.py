@@ -14,12 +14,13 @@ from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import torch
 from torch import Tensor, nn
 
-from .config import ExperimentConfig, load_config
+from .bert_teacher import bert_teacher_descriptor, load_frozen_bert_teacher
+from .config import BERT_TEACHER_MODES, ExperimentConfig, load_config
 from .model import SmallEncoder
 from .objectives import (
     AttentionPredictor,
@@ -33,6 +34,9 @@ from .objectives import (
     selected_mlm_loss,
     selected_mlm_loss_from_states,
 )
+
+if TYPE_CHECKING:
+    from transformers import BertModel
 
 CHECKPOINT_SCHEMA = 1
 Batch = Mapping[str, Tensor]
@@ -136,6 +140,9 @@ class Trainer:
         self.mlm_head: MLMHead | None = None
         self.predictor: nn.Module | None = None
         self.teacher: SmallEncoder | None = None
+        self.frozen_teacher: BertModel | None = None
+        self.target_projection: nn.Linear | None = None
+        self._frozen_teacher_descriptor: dict[str, Any] | None = None
         isolated = config.run.init_streams == "isolated"
 
         def build(stream: str, factory: Callable[[], nn.Module]) -> nn.Module:
@@ -155,6 +162,7 @@ class Trainer:
             finally:
                 torch.set_rng_state(state)
 
+        modules: list[nn.Module]
         if config.objective.kind == "mlm":
             self.mlm_head = build(
                 "mlm_head",
@@ -164,7 +172,7 @@ class Trainer:
                     config.objective.mlm_head_width,
                 ),
             ).to(self.device)
-            modules: list[nn.Module] = [self.student, self.mlm_head]
+            modules = [self.student, self.mlm_head]
         else:
             if config.teacher.mode == "ema":
                 teacher = build("teacher", lambda: SmallEncoder(config.model)).to(self.device)
@@ -172,6 +180,12 @@ class Trainer:
                 teacher.requires_grad_(False)
                 teacher.eval()
                 self.teacher = teacher
+            elif config.teacher.mode in BERT_TEACHER_MODES:
+                frozen_teacher = load_frozen_bert_teacher(config.teacher, self.device)
+                self.frozen_teacher = frozen_teacher
+                self._frozen_teacher_descriptor = bert_teacher_descriptor(
+                    config.teacher, frozen_teacher
+                )
             self.predictor = build(
                 "predictor",
                 lambda: (
@@ -191,6 +205,13 @@ class Trainer:
                     ),
                 ).to(self.device)
                 modules.append(self.mlm_head)
+            if self.frozen_teacher is not None:
+                teacher_width = int(self.frozen_teacher.config.hidden_size)
+                self.target_projection = build(
+                    "target_projection",
+                    lambda: nn.Linear(config.model.width, teacher_width),
+                ).to(self.device)
+                modules.append(self.target_projection)
         parameters = [parameter for module in modules for parameter in module.parameters()]
         self.optimizer = torch.optim.AdamW(
             parameters,
@@ -261,6 +282,18 @@ class Trainer:
                 count, self.config.model.width, device=device, dtype=scale.dtype
             )
             return (noise * scale).detach()
+        if mode in BERT_TEACHER_MODES:
+            assert self.frozen_teacher is not None
+            self.frozen_teacher.eval()
+            with torch.no_grad():
+                source = self.frozen_teacher(
+                    input_ids=batch["input_ids"],
+                    attention_mask=batch["attention_mask"].long(),
+                )
+            # Same rule as 'final': raw final-layer hidden states, no hidden normalization.
+            return final_target(source.last_hidden_state, batch["prediction_mask"]).to(
+                torch.float32
+            )
         want_hidden = self.config.objective.target == "top2_normalized"
         if mode == "ema":
             assert self.teacher is not None
@@ -326,6 +359,10 @@ class Trainer:
             predictions = self.predictor(
                 student_output.last_hidden_state, batch["attention_mask"]
             )
+            if self.target_projection is not None:
+                # Position-wise linear, so projecting the full sequence equals gathering the
+                # masked predictions first and projecting those student-side vectors.
+                predictions = self.target_projection(predictions)
             outcome = latent_loss(
                 predictions,
                 targets,
@@ -368,7 +405,7 @@ class Trainer:
                 self.counters.nonpadding_tokens += tokens
                 self.counters.skipped_batches += 1
             return StepResult(None, 0, False, tokens)
-        for module in (self.student, self.mlm_head, self.predictor):
+        for module in (self.student, self.mlm_head, self.predictor, self.target_projection):
             if module is not None:
                 module.train(training)
         with torch.enable_grad() if training else torch.no_grad():
@@ -440,6 +477,50 @@ class Trainer:
                 teacher.mul_(decay).add_(student, alpha=1 - decay)
         self.teacher.eval()
 
+    def frozen_teacher_descriptor(self) -> dict[str, Any] | None:
+        """Descriptor and state digest for the frozen BERT teacher, or None for other modes."""
+        if self._frozen_teacher_descriptor is None:
+            return None
+        return dict(self._frozen_teacher_descriptor)
+
+    def _verify_frozen_teacher_state(self, state: Mapping[str, Any]) -> None:
+        """Refuse resume unless the reconstructed frozen teacher matches the checkpoint."""
+        assert self._frozen_teacher_descriptor is not None
+        if state.get("teacher") is not None:
+            raise ValueError(
+                "cannot verify frozen BERT teacher state: checkpoint unexpectedly serializes "
+                "teacher weights"
+            )
+        stored = state.get("frozen_teacher")
+        if not isinstance(stored, Mapping) or not isinstance(stored.get("state_digest"), str):
+            raise ValueError(
+                "cannot verify frozen BERT teacher state: checkpoint has no teacher state digest"
+            )
+        current = self._frozen_teacher_descriptor
+        if stored["state_digest"] != current["state_digest"]:
+            raise ValueError(
+                "cannot verify frozen BERT teacher state: reconstructed state digest "
+                f"{current['state_digest']} does not match checkpoint digest "
+                f"{stored['state_digest']}"
+            )
+        for key in (
+            "mode",
+            "model",
+            "revision",
+            "path",
+            "seed",
+            "hidden_size",
+            "num_hidden_layers",
+            "num_attention_heads",
+            "vocab_size",
+            "add_pooling_layer",
+        ):
+            if stored.get(key) != current.get(key):
+                raise ValueError(
+                    "cannot verify frozen BERT teacher state: descriptor field "
+                    f"{key!r} differs from the checkpoint"
+                )
+
     def checkpoint_state(self, data_state: Mapping[str, Any] | None = None) -> dict[str, Any]:
         return {
             "schema_version": CHECKPOINT_SCHEMA,
@@ -447,7 +528,11 @@ class Trainer:
             "student": self.student.state_dict(),
             "mlm_head": None if self.mlm_head is None else self.mlm_head.state_dict(),
             "predictor": None if self.predictor is None else self.predictor.state_dict(),
+            "target_projection": (
+                None if self.target_projection is None else self.target_projection.state_dict()
+            ),
             "teacher": None if self.teacher is None else self.teacher.state_dict(),
+            "frozen_teacher": self.frozen_teacher_descriptor(),
             "optimizer": self.optimizer.state_dict(),
             "scheduler": self.scheduler.state_dict(),
             "counters": asdict(self.counters),
@@ -470,11 +555,22 @@ class Trainer:
             raise ValueError("unsupported checkpoint schema")
         if _resume_semantics(state.get("config")) != _resume_semantics(self.config.to_dict()):
             raise ValueError("checkpoint config is incompatible with this trainer")
+        stored_projection = state.get("target_projection")
+        if self.frozen_teacher is not None:
+            self._verify_frozen_teacher_state(state)
+            if not isinstance(stored_projection, Mapping):
+                raise ValueError(
+                    "cannot verify frozen BERT teacher state: checkpoint has no target "
+                    "projection state"
+                )
         self.student.load_state_dict(state["student"])
         if self.mlm_head is not None:
             self.mlm_head.load_state_dict(state["mlm_head"])
         if self.predictor is not None:
             self.predictor.load_state_dict(state["predictor"])
+        if self.target_projection is not None:
+            assert isinstance(stored_projection, Mapping)
+            self.target_projection.load_state_dict(dict(stored_projection))
         if self.teacher is not None:
             self.teacher.load_state_dict(state["teacher"])
             self.teacher.requires_grad_(False)
@@ -526,6 +622,15 @@ def _resume_semantics(config: Any) -> Any:
     model = value.get("model") or {}
     objective = value.get("objective") or {}
     teacher = value.get("teacher") or {}
+    teacher_mode = teacher.get("mode")
+    frozen = None
+    if teacher_mode in BERT_TEACHER_MODES:
+        frozen = {
+            "model": teacher.get("bert_model"),
+            "revision": teacher.get("bert_revision"),
+            "path": teacher.get("bert_path"),
+            "seed": teacher.get("bert_seed") if teacher_mode == "bert_random" else None,
+        }
     return {
         "schema_version": value.get("schema_version", 1),
         "model": {
@@ -544,7 +649,8 @@ def _resume_semantics(config: Any) -> Any:
                 "mlm_weight",
             )
         },
-        "teacher_mode": teacher.get("mode"),
+        "teacher_mode": teacher_mode,
+        "frozen_teacher": frozen,
     }
 
 
@@ -578,7 +684,11 @@ def _source_fingerprint() -> dict[str, Any]:
     return {"sha256": hashlib.sha256(canonical).hexdigest(), "files": hashes}
 
 
-def metadata(config: ExperimentConfig, device: torch.device | None = None) -> dict[str, Any]:
+def metadata(
+    config: ExperimentConfig,
+    device: torch.device | None = None,
+    frozen_teacher: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
     def git(args: list[str]) -> str:
         try:
             return subprocess.check_output(
@@ -589,6 +699,21 @@ def metadata(config: ExperimentConfig, device: torch.device | None = None) -> di
 
     actual_device = str(device or config.run.device)
     device_hash = hashlib.sha256(actual_device.encode()).hexdigest()[:8]
+    frozen_descriptor = None if frozen_teacher is None else dict(frozen_teacher)
+    teacher_record: dict[str, Any] = {
+        "mode": config.teacher.mode,
+        "ema_decay": config.teacher.ema_decay,
+        "ema_decay_end": config.teacher.ema_decay_end,
+        "start_horizon_updates": _ema_horizon(config.teacher.ema_decay),
+        "end_horizon_updates": (
+            None
+            if config.teacher.ema_decay_end is None
+            else _ema_horizon(config.teacher.ema_decay_end)
+        ),
+    }
+    if frozen_descriptor is not None:
+        teacher_record["frozen"] = frozen_descriptor
+        teacher_record["state_digest"] = frozen_descriptor.get("state_digest")
     return {
         "run_id": f"{datetime.now(UTC):%Y%m%dT%H%M%S%fZ}-{device_hash}",
         "started_at": datetime.now(UTC).isoformat(),
@@ -603,17 +728,8 @@ def metadata(config: ExperimentConfig, device: torch.device | None = None) -> di
         "cuda_available": torch.cuda.is_available(),
         "hardware": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
         "precision": "fp32 (AMP unsupported by design)",
-        "teacher": {
-            "mode": config.teacher.mode,
-            "ema_decay": config.teacher.ema_decay,
-            "ema_decay_end": config.teacher.ema_decay_end,
-            "start_horizon_updates": _ema_horizon(config.teacher.ema_decay),
-            "end_horizon_updates": (
-                None
-                if config.teacher.ema_decay_end is None
-                else _ema_horizon(config.teacher.ema_decay_end)
-            ),
-        },
+        "teacher": teacher_record,
+        "frozen_teacher": frozen_descriptor,
         "token_counting": "nonpadding original student input tokens; masked targets separately",
         "data_manifest": {"status": "absent"},
         "lifecycle": {"status": "running", "stop_reason": None},
@@ -654,7 +770,7 @@ def run_batches(
     path.mkdir(parents=True, exist_ok=True)
     metadata_path, checkpoint_path = path / "metadata.json", path / "checkpoint.pt"
     started_segment, initial_updates = time.perf_counter(), trainer.counters.updates
-    record = metadata(trainer.config, trainer.device)
+    record = metadata(trainer.config, trainer.device, trainer.frozen_teacher_descriptor())
     if metadata_path.exists():
         previous = json.loads(metadata_path.read_text(encoding="utf-8"))
         record["run_id"] = previous.get("run_id", record["run_id"])

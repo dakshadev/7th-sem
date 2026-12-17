@@ -8,6 +8,10 @@ from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from typing import Any, Literal
 
+BERT_TEACHER_MODES = ("bert_random", "bert_pretrained")
+DEFAULT_BERT_MODEL = "google-bert/bert-base-uncased"
+DEFAULT_BERT_REVISION = "86b5e0934494bd15c9632b12f734a8a67f723594"
+
 
 def _finite_number(value: object, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -120,23 +124,60 @@ class TeacherConfig:
     # 'ema' and 'self' are the real objectives. 'constant' (zero targets) and 'noise'
     # (scale-matched Gaussian) are controls: if they degrade the probe as much as the real
     # objective, the degradation is optimisation-induced, not caused by the target.
-    mode: Literal["ema", "self", "constant", "noise"] = "ema"
+    mode: Literal[
+        "ema", "self", "constant", "noise", "bert_random", "bert_pretrained"
+    ] = "ema"
     # Target construction lives in ObjectiveConfig.target so component-wise ablations (D-G) can
     # vary the target without also changing masking, predictor or loss. This flag is now only a
     # cross-check: 'layernorm' is legal solely with the top2_normalized target.
     target_norm: Literal["none", "layernorm"] = "none"
+    # Frozen teacher extension for masked latent distillation (teacher.mode bert_random or
+    # bert_pretrained). The pretrained branch loads google-bert/bert-base-uncased at a pinned
+    # revision; the random branch instantiates the same BertConfig from scratch using bert_seed
+    # inside an isolated RNG so the student's initialisation and training stream are untouched.
+    # bert_path overrides bert_model/bert_revision with a local model directory (offline).
+    bert_model: str = DEFAULT_BERT_MODEL
+    bert_revision: str = DEFAULT_BERT_REVISION
+    bert_path: str | None = None
+    bert_local_files_only: bool = False
+    bert_seed: int = 0
 
     def __post_init__(self) -> None:
         if self.target_norm not in {"none", "layernorm"}:
             raise ValueError("teacher normalization must be 'none' or 'layernorm'")
-        if self.mode not in {"ema", "self", "constant", "noise"}:
-            raise ValueError("teacher mode must be 'ema', 'self', 'constant' or 'noise'")
+        if self.mode not in {"ema", "self", "constant", "noise", *BERT_TEACHER_MODES}:
+            raise ValueError(
+                "teacher mode must be 'ema', 'self', 'constant', 'noise', "
+                "'bert_random' or 'bert_pretrained'"
+            )
         if not 0 <= _finite_number(self.ema_decay, "ema_decay") < 1:
             raise ValueError("ema_decay must be in [0, 1)")
         if self.ema_decay_end is not None:
             end = _finite_number(self.ema_decay_end, "ema_decay_end")
             if not 0 <= end < 1 or end < self.ema_decay:
                 raise ValueError("ema_decay_end must be in [0, 1) and at least ema_decay")
+        if not isinstance(self.bert_model, str) or not self.bert_model.strip():
+            raise ValueError("bert_model must be a nonempty string")
+        if not isinstance(self.bert_revision, str) or not self.bert_revision.strip():
+            raise ValueError("bert_revision must be a nonempty string")
+        if self.bert_path is not None and (
+            not isinstance(self.bert_path, str) or not self.bert_path.strip()
+        ):
+            raise ValueError("bert_path must be a nonempty string or None")
+        if not isinstance(self.bert_local_files_only, bool):
+            raise ValueError("bert_local_files_only must be boolean")
+        _positive_int(self.bert_seed, "bert_seed", 0)
+        if self.mode in BERT_TEACHER_MODES:
+            if self.target_norm != "none":
+                raise ValueError(
+                    "teacher.target_norm='layernorm' is not used by a frozen BERT teacher; "
+                    "frozen BERT targets are the raw final layer"
+                )
+            if self.ema_decay_end is not None:
+                raise ValueError(
+                    "ema_decay_end is not used by a frozen BERT teacher; the teacher is frozen "
+                    "and EMA is disabled"
+                )
 
 
 @dataclass(frozen=True)
@@ -391,6 +432,17 @@ class ExperimentConfig:
                 "mlm has no teacher target, predictor or latent loss; "
                 "use kind='latent' to select target/predictor/loss"
             )
+        if self.teacher.mode in BERT_TEACHER_MODES:
+            if self.objective.kind != "latent":
+                raise ValueError(
+                    "frozen BERT teacher requires objective kind 'latent'; "
+                    "MLM has no teacher target"
+                )
+            if self.objective.target != "final":
+                raise ValueError(
+                    "frozen BERT teacher supplies final-layer targets only; "
+                    "objective.target must be 'final'"
+                )
         if (
             self.objective.kind == "latent"
             and self.teacher.target_norm == "layernorm"
