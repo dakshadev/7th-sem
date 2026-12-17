@@ -48,6 +48,9 @@ CONFIG_BY_VARIANT = {
     "mlm_span": "configs/mlm_span.json",
     "ema_span": "configs/ema_span.json",
     "hybrid_span": "configs/hybrid_span.json",
+    # Track A frozen-teacher distillation extension.
+    "distill_random": "configs/distill_random.json",
+    "distill_pretrained": "configs/distill_pretrained.json",
 }
 # CLI name -> the run label recorded in the config. Labels are what appear in results.
 VARIANT_LABEL = {
@@ -70,6 +73,8 @@ VARIANT_LABEL = {
     "mlm_span": "MLM-SPAN",
     "ema_span": "EMA-SPAN",
     "hybrid_span": "HYBRID-SPAN",
+    "distill_random": "DT-RAND",
+    "distill_pretrained": "DT-PT",
 }
 DEFAULT_OUTPUT_ROOT = Path("artifacts/person1")
 
@@ -99,7 +104,11 @@ def resolve_config(args: argparse.Namespace) -> tuple[ExperimentConfig, Path]:
         run = replace(run, seed=args.seed)
     if args.max_tokens is not None:
         run = replace(run, token_budget=args.max_tokens)
-    return replace(config, run=run), config_path
+    teacher = config.teacher
+    if teacher.mode == "bert_random":
+        # A random teacher must be paired with the run seed for matched seed comparisons.
+        teacher = replace(teacher, bert_seed=run.seed)
+    return replace(config, run=run, teacher=teacher), config_path
 
 
 def _build_namespace(
