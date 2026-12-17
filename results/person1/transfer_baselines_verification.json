@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checks_run": 439,
+  "checks_passed": 439,
+  "checks_failed": 0,
+  "failures": [],
+  "warnings": [],
+  "inputs": {
+    "manifest_path": "results\\person1\\transfer_eval_manifest.json",
+    "manifest_sha256": "165b2aa5bd497f7db6e2a862245147889b8b748153d0f5d6f2031fc68e7cfcb4",
+    "predictions_sha256": "6dfb326d9707493fb265667b4ec22419661aa9a496a1ba983b3f6e10910a89f3",
+    "scope": "lexical",
+    "verify_bootstrap": true
+  }
+}
