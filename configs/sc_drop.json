@@ -1,0 +1,58 @@
+{
+  "objective": {
+    "kind": "contrastive",
+    "label": "SC-DROP"
+  },
+  "contrastive": {
+    "arm": "sc_drop",
+    "temperature": 0.05,
+    "logical_batch_size": 32,
+    "duplicate_negative_masking": true,
+    "mask_ratio": 0.0,
+    "mask_mean_span_length": 3,
+    "mask_max_span_length": 5
+  },
+  "model": {
+    "vocab_size": 30522,
+    "max_length": 128,
+    "width": 256,
+    "layers": 4,
+    "heads": 4,
+    "ffn_width": 1024,
+    "dropout": 0.1,
+    "norm_first": true,
+    "pad_token_id": 0,
+    "special_token_ids": [0, 100, 101, 102, 103]
+  },
+  "mask": {
+    "policy": "independent",
+    "ratio": 0.15,
+    "span_length": 3,
+    "max_span_length": 5,
+    "mask_token_id": 103,
+    "corruption": "mask",
+    "resample_in_loop": false
+  },
+  "optimizer": {
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "betas": [0.9, 0.999],
+    "warmup_updates": 100,
+    "max_updates": 10000,
+    "grad_clip_norm": 1.0
+  },
+  "regulariser": {
+    "kind": "none",
+    "weight": 0.0
+  },
+  "run": {
+    "seed": 17,
+    "token_budget": 5000000,
+    "device": "cpu",
+    "amp": false,
+    "output_dir": "results/track_c/sc_drop",
+    "checkpoint_every_updates": 100
+  },
+  "schema_version": 1,
+  "_note": "Track C SC-DROP: same clean base span, two independent dropout views at temperature 0.05; logical batch 32 base spans, tail repacked; shared 4x256x4 student seed 17. Token budget and max_updates are configurable."
+}

@@ -219,6 +219,37 @@ class MaskConfig:
 
 
 @dataclass(frozen=True)
+class ContrastiveConfig:
+    """Two-view sentence contrastive settings (SC-DROP / SC-MASK)."""
+
+    arm: Literal["sc_drop", "sc_mask"] = "sc_drop"
+    temperature: float = 0.05
+    logical_batch_size: int = 32
+    duplicate_negative_masking: bool = True
+    mask_ratio: float = 0.0
+    mask_mean_span_length: int = 3
+    mask_max_span_length: int = 5
+
+    def __post_init__(self) -> None:
+        if self.arm not in {"sc_drop", "sc_mask"}:
+            raise ValueError("contrastive arm must be 'sc_drop' or 'sc_mask'")
+        if _finite_number(self.temperature, "temperature") <= 0:
+            raise ValueError("temperature must be positive")
+        _positive_int(self.logical_batch_size, "logical_batch_size", 2)
+        if not isinstance(self.duplicate_negative_masking, bool):
+            raise ValueError("duplicate_negative_masking must be boolean")
+        ratio = _finite_number(self.mask_ratio, "mask_ratio")
+        if self.arm == "sc_drop" and ratio != 0:
+            raise ValueError("sc_drop requires mask_ratio == 0")
+        if self.arm == "sc_mask" and not 0 < ratio <= 0.5:
+            raise ValueError("sc_mask requires mask_ratio in (0, 0.5]")
+        _positive_int(self.mask_mean_span_length, "mask_mean_span_length")
+        _positive_int(self.mask_max_span_length, "mask_max_span_length")
+        if self.mask_mean_span_length > self.mask_max_span_length:
+            raise ValueError("mask_mean_span_length must not exceed mask_max_span_length")
+
+
+@dataclass(frozen=True)
 class RegulariserConfig:
     """Optional anti-collapse term added to the latent objective.
 
@@ -277,7 +308,7 @@ class ObjectiveConfig:
     relative to A while masking stays in MaskConfig. `label` is the reported run name.
     """
 
-    kind: Literal["mlm", "latent", "hybrid"] = "mlm"
+    kind: Literal["mlm", "latent", "hybrid", "contrastive"] = "mlm"
     target: Literal["final", "top2_normalized"] = "final"
     predictor: Literal["attention", "linear"] = "attention"
     loss: Literal["mse", "smooth_l1"] = "mse"
@@ -307,8 +338,8 @@ class ObjectiveConfig:
             for key, value in LEGACY_VARIANTS[self.variant].items():
                 object.__setattr__(self, key, value)
             object.__setattr__(self, "variant", "")
-        if self.kind not in {"mlm", "latent", "hybrid"}:
-            raise ValueError("objective kind must be 'mlm', 'latent' or 'hybrid'")
+        if self.kind not in {"mlm", "latent", "hybrid", "contrastive"}:
+            raise ValueError("objective kind must be 'mlm', 'latent', 'hybrid' or 'contrastive'")
         if self.target not in {"final", "top2_normalized"}:
             raise ValueError("objective target must be 'final' or 'top2_normalized'")
         if self.predictor not in {"attention", "linear"}:
@@ -412,12 +443,20 @@ class ExperimentConfig:
     mask: MaskConfig = field(default_factory=MaskConfig)
     objective: ObjectiveConfig = field(default_factory=ObjectiveConfig)
     regulariser: RegulariserConfig = field(default_factory=RegulariserConfig)
+    contrastive: ContrastiveConfig = field(default_factory=ContrastiveConfig)
     run: RunConfig = field(default_factory=RunConfig)
     schema_version: int = 1
 
     def __post_init__(self) -> None:
         if self.schema_version != 1:
             raise ValueError("unsupported config schema")
+        if self.objective.kind == "contrastive":
+            if _finite_number(self.model.dropout, "model.dropout") <= 0:
+                raise ValueError(
+                    "contrastive arms need a nonzero model.dropout for independent views"
+                )
+            if not 0 <= self.mask.mask_token_id < self.model.vocab_size:
+                raise ValueError("contrastive mask mask_token_id must be inside vocabulary")
         # Masking is a free axis so component-wise ablations can hold it fixed or vary it
         # independently of the objective. Structural constraints only:
         if self.objective.kind == "latent" and self.objective.target == "top2_normalized":
@@ -473,6 +512,7 @@ class ExperimentConfig:
             "mask",
             "objective",
             "regulariser",
+            "contrastive",
             "run",
             "schema_version",
             "_note",  # free-form documentation carried in the config file; ignored
@@ -486,6 +526,9 @@ class ExperimentConfig:
         mask = _allowed_mapping(value.get("mask", {}), MaskConfig, "mask")
         regulariser = _allowed_mapping(
             value.get("regulariser", {}), RegulariserConfig, "regulariser"
+        )
+        contrastive = _allowed_mapping(
+            value.get("contrastive", {}), ContrastiveConfig, "contrastive"
         )
         objective = dict(value.get("objective", {}))
         if not isinstance(objective, dict):
@@ -510,6 +553,7 @@ class ExperimentConfig:
             mask=MaskConfig(**mask),
             objective=ObjectiveConfig(**objective),
             regulariser=RegulariserConfig(**regulariser),
+            contrastive=ContrastiveConfig(**contrastive),
             run=RunConfig(**run),
             schema_version=value.get("schema_version", 1),
         )
