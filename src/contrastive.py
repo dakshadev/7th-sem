@@ -439,6 +439,8 @@ class ContrastiveTrainer:
         tokens = int(attention.sum().item())
         step_index = self.attempts
         mask1, mask2 = self._corruption_masks(ids, attention, step_index)
+        mask1 = mask1.to(self.device)
+        mask2 = mask2.to(self.device)
         if self.config.contrastive.arm == "sc_mask":
             active_mask = mask1.any(dim=1) & mask2.any(dim=1)
         else:
