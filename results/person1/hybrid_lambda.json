@@ -1,0 +1,96 @@
+{
+  "chosen_lambda": 2.0674045900453155,
+  "statistic": "median",
+  "clip": [
+    0.01,
+    10.0
+  ],
+  "latent_weight_key": "latent_weight",
+  "mlm_weight_fixed_at": 1.0,
+  "batches_fetched": 8,
+  "batches_measured": 8,
+  "batches_skipped": 0,
+  "per_batch": [
+    {
+      "batch_index": 0,
+      "batch_hash": "d1718037a4996b44d5e2e47df49fe0f2ef718dbd6ebf5cb6290b4b39e4cc3b24",
+      "targets": 140,
+      "latent_norm": 0.433671236038208,
+      "mlm_norm": 0.757364809513092,
+      "ratio": 1.7464031426939404
+    },
+    {
+      "batch_index": 1,
+      "batch_hash": "bdd3df5355e8ca200e0bbdb5396851c820c92521e08df8c9408f20c58e27e4f5",
+      "targets": 140,
+      "latent_norm": 0.42535200715065,
+      "mlm_norm": 0.8153114914894104,
+      "ratio": 1.9167923926138795
+    },
+    {
+      "batch_index": 2,
+      "batch_hash": "83688d7bf5c51df7e80cddd4ec600f7b554c0e376ffaf5b0eaeae8fc101356b6",
+      "targets": 133,
+      "latent_norm": 0.42594102025032043,
+      "mlm_norm": 0.8114097118377686,
+      "ratio": 1.9049813783159761
+    },
+    {
+      "batch_index": 3,
+      "batch_hash": "efd767bd3a1e1fd1167cecd0e8ee905a05aa4e078398dce750ab7654310e56c0",
+      "targets": 101,
+      "latent_norm": 0.4535733759403229,
+      "mlm_norm": 0.9338013529777527,
+      "ratio": 2.058765797357149
+    },
+    {
+      "batch_index": 4,
+      "batch_hash": "f43e6ae5471be78fca88bafa2b144e677736b7eb0a90877bcd70afc0f242575b",
+      "targets": 47,
+      "latent_norm": 0.4761560559272766,
+      "mlm_norm": 1.278275728225708,
+      "ratio": 2.684573077068958
+    },
+    {
+      "batch_index": 5,
+      "batch_hash": "5adb898e2100acd51c69aac7e261893c12bb80f518f82af5f2b552de7da0934f",
+      "targets": 29,
+      "latent_norm": 0.5424103736877441,
+      "mlm_norm": 1.6137487888336182,
+      "ratio": 2.9751436681825414
+    },
+    {
+      "batch_index": 6,
+      "batch_hash": "10f15cbe3a77405b120f30b9210076423851d3665bb7bab3a6db36a02ec8d13e",
+      "targets": 127,
+      "latent_norm": 0.4224436283111572,
+      "mlm_norm": 0.8770112991333008,
+      "ratio": 2.0760433827334825
+    },
+    {
+      "batch_index": 7,
+      "batch_hash": "743d1cbb8e09814c1d38696f76e8dae96dabaa5182699c2a26847052eb988721",
+      "targets": 21,
+      "latent_norm": 0.5966670513153076,
+      "mlm_norm": 1.7796876430511475,
+      "ratio": 2.982714797352996
+    }
+  ],
+  "batch_hashes": [
+    "d1718037a4996b44d5e2e47df49fe0f2ef718dbd6ebf5cb6290b4b39e4cc3b24",
+    "bdd3df5355e8ca200e0bbdb5396851c820c92521e08df8c9408f20c58e27e4f5",
+    "83688d7bf5c51df7e80cddd4ec600f7b554c0e376ffaf5b0eaeae8fc101356b6",
+    "efd767bd3a1e1fd1167cecd0e8ee905a05aa4e078398dce750ab7654310e56c0",
+    "f43e6ae5471be78fca88bafa2b144e677736b7eb0a90877bcd70afc0f242575b",
+    "5adb898e2100acd51c69aac7e261893c12bb80f518f82af5f2b552de7da0934f",
+    "10f15cbe3a77405b120f30b9210076423851d3665bb7bab3a6db36a02ec8d13e",
+    "743d1cbb8e09814c1d38696f76e8dae96dabaa5182699c2a26847052eb988721"
+  ],
+  "config_label": "HYBRID-SPAN",
+  "note": "Training-only calibration measured before optimization; ratio = mlm_grad_norm / latent_grad_norm on student.layers[-1]; chosen_lambda is the clipped median ratio. Never select on validation/test data.",
+  "config_path": "configs/hybrid_span.json",
+  "batch_artifact": {
+    "path": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\stream\\seed_17\\batches.pt",
+    "sha256": "7d05521ef9ba5462f5de49bb6a1207637c77f7c3fdebeb5911eb4e8667a275ba"
+  }
+}

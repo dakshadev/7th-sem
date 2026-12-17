@@ -6,7 +6,7 @@
     "loss": "mse",
     "label": "HYBRID-SPAN",
     "predictor_dropout": 0.1,
-    "latent_weight": 1.0,
+    "latent_weight": 2.0674045900453155,
     "mlm_weight": 1.0
   },
   "teacher": {
@@ -34,5 +34,5 @@
     "device": "cpu",
     "init_streams": "isolated"
   },
-  "_note": "HYBRID-SPAN: joint masked-word CE and masked-latent MSE on one masked student forward with shared prediction_mask and the clean-input EMA teacher. latent_weight/mlm_weight are the configured 1.0 default (not a measured calibration); before pilots use scripts/calibrate_lambda.py on fixed training-only batches, log its batch hashes/norms/chosen lambda, and set latent_weight to that logged value."
+  "_note": "HYBRID-SPAN: joint masked-word CE and masked-latent MSE on one masked student forward with shared prediction_mask and the clean-input EMA teacher. latent_weight=2.0674045900453155 is the clipped median MLM/latent gradient-norm ratio over 8 fixed seed-17 training-only batches in results/person1/hybrid_lambda.json; mlm_weight remains 1.0."
 }
