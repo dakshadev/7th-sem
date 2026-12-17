@@ -643,6 +643,10 @@ def _accuracy_f1_from_probe(
         raise ValueError("feature/label length mismatch")
     if len(fit_features) == 0 or len(eval_features) == 0:
         raise ValueError("probe requires nonempty fit and evaluation features")
+    # Use one dtype for both the production probe and its independent shared-evaluator check;
+    # float32 vs float64 lbfgs paths can make different boundary predictions.
+    fit_features = np.asarray(fit_features, dtype=np.float64)
+    eval_features = np.asarray(eval_features, dtype=np.float64)
     scaler = StandardScaler()
     fit_scaled = scaler.fit_transform(fit_features)
     eval_scaled = scaler.transform(eval_features)
