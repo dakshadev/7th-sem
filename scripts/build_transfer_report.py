@@ -116,7 +116,7 @@ def track_verdict(
 
 def build(
     eval_dir: Path, run_root: Path, out_json: Path, out_doc: Path, baselines_path: Path,
-    manifest_path: Path,
+    manifest_path: Path, adapt_dir: Path | None = None, adapt_verification: Path | None = None,
 ) -> dict[str, Any]:
     baseline = json.loads(baselines_path.read_text(encoding="utf-8"))
     lexical = {}
@@ -221,6 +221,50 @@ def build(
     training_audit = {
         k: v for k, v in seeds_meta.items()
     }
+    adaptation: dict[str, Any] | None = None
+    if adapt_dir is not None and adapt_verification is not None:
+        verification = json.loads(adapt_verification.read_text(encoding="utf-8"))
+        if verification.get("status") != "passed":
+            raise ValueError("adaptation verification did not pass")
+        settings: dict[str, Any] = {}
+        for key, filename in (
+            ("ag_news_400", "ag_news-400.json"),
+            ("sst2_400", "sst2-400.json"),
+            ("sst2_100", "sst2-100.json"),
+        ):
+            path = adapt_dir / filename
+            report = json.loads(path.read_text(encoding="utf-8"))
+            path_sha = sha256(path)
+            if verification.get("files_sha256", {}).get(filename) not in (None, path_sha):
+                raise ValueError(f"adaptation verification hash mismatch for {filename}")
+            by_start: dict[str, Any] = {}
+            for start in sorted({run["start_label"] for run in report["runs"]}):
+                rows = [run for run in report["runs"] if run["start_label"] == start]
+                by_start[start] = {
+                    "by_seed": {str(run["seed"]): run["accuracy"] for run in rows},
+                    "mean_accuracy": mean(run["accuracy"] for run in rows),
+                }
+            for start in by_start:
+                per_seed_deltas = {
+                    seed: by_start[start]["by_seed"][seed] - by_start["INIT"]["by_seed"][seed]
+                    for seed in by_start[start]["by_seed"]
+                }
+                by_start[start]["delta_vs_init"] = mean(per_seed_deltas.values())
+                by_start[start]["positive_seeds_vs_init"] = sum(
+                    value > 0 for value in per_seed_deltas.values()
+                )
+            settings[key] = {
+                "task": report["task"], "label_budget": report["label_budget"],
+                "labels_per_class": report["labels_per_class"],
+                "seeds": [int(seed) for seed in sorted({run["seed"] for run in report["runs"]})],
+                "starts": by_start, "report_sha256": path_sha, "status": report["status"],
+            }
+        adaptation = {
+            "verification_status": verification["status"],
+            "checks_run": verification["checks_run"],
+            "checks_passed": verification["checks_passed"],
+            "settings": settings,
+        }
     payload: dict[str, Any] = {
         "schema_version": 1,
         "status": "verified",
@@ -230,6 +274,7 @@ def build(
         "seeds": list(SEEDS),
         "variants": summaries,
         "tracks": {"A": track_a, "B": track_b, "C": track_c},
+        "adaptation": adaptation,
         "training_runs": training_audit,
         "eval_files_sha256": {
             f"{key}-s{seed}.json": sha256(eval_dir / f"{key}-s{seed}.json")
@@ -317,6 +362,30 @@ def render_doc(payload: dict[str, Any]) -> str:
             lines.append(f"- SC-MASK minus SC-DROP: {md['mean_delta']:+.4f} Spearman "
                          f"(positive seeds {md['positive_seeds']}/3; descriptive only).")
         lines.append("")
+    adaptation = payload.get("adaptation")
+    if adaptation is not None:
+        lines += [
+            "## Secondary low-label adaptation",
+            "",
+            "Descriptive only, not part of the primary thresholds. Full fine-tuning used the locked",
+            "balanced label subset, five epochs, the same optimizer/batch size and seed-specific head",
+            "initialization. Accuracy is on the locked evaluation split. Independent adaptation",
+            f"verification passed {adaptation['checks_passed']}/{adaptation['checks_run']} checks.",
+            "",
+            "| Task / labels | Start | Mean accuracy | Delta vs INIT (pp) | Positive seeds |",
+            "| --- | --- | ---: | ---: | ---: |",
+        ]
+        for label, key in (
+            ("AG News 400", "ag_news_400"), ("SST-2 400", "sst2_400"), ("SST-2 100", "sst2_100")
+        ):
+            setting = adaptation["settings"][key]
+            for start in sorted(setting["starts"]):
+                entry = setting["starts"][start]
+                lines.append(
+                    f"| {label} | {start} | {pct(entry['mean_accuracy'])} | "
+                    f"{entry['delta_vs_init'] * 100:+.2f} | {entry['positive_seeds_vs_init']}/3 |"
+                )
+        lines.append("")
     lines += [
         "## Scope and limitations",
         "",
@@ -325,10 +394,9 @@ def render_doc(payload: dict[str, Any]) -> str:
         "- The common WikiText stream uses pinned raw files, drops blank/headings/duplicates, retains",
         "  68,384 ordered records / 6.50M tokens for seeding per-seed masks, and stops each run at the",
         "  first batch crossing the nominal 5.0M-token budget. All runs used local RTX 4070 8 GB fp32.",
-        "- These are three-seed averages, not a significance test or proof of a general",
-        "  corpus or architecture effect. Scores are frozen-probe readouts, not full fine-tuning.",
-        "  The optional low-label adaptation grid and external STS-B encoder are not part of this",
-        "  results file unless separately recorded in the progress log.",
+        "- Secondary low-label adaptation was run descriptively on a fixed start list and the locked",
+        "  label budgets; it was not used to choose the frozen primary thresholds.",
+        "  The optional external STS-B sentence-encoder baseline remains explicitly not_run.",
         "- Training-only weight calibration for HYBRID-SPAN used eight fixed seed-17 batches; no",
         "  final-test labels were used to select a weight, policy or primary metric.",
         "",
@@ -352,8 +420,11 @@ def main() -> int:
     parser.add_argument("--out-doc", type=Path, default=Path("docs/TRANSFER_RESULTS.md"))
     parser.add_argument("--baselines", type=Path, default=Path("results/person1/transfer_baselines.json"))
     parser.add_argument("--manifest", type=Path, default=Path("results/person1/transfer_eval_manifest.json"))
+    parser.add_argument("--adapt-dir", type=Path)
+    parser.add_argument("--adapt-verification", type=Path)
     args = parser.parse_args()
-    payload = build(args.eval_dir, args.run_root, args.out_json, args.out_doc, args.baselines, args.manifest)
+    payload = build(args.eval_dir, args.run_root, args.out_json, args.out_doc, args.baselines, args.manifest,
+                    args.adapt_dir, args.adapt_verification)
     print(json.dumps({"status": payload["status"], "variants": list(payload["variants"]),
                       "tracks": {k: v["status"] for k, v in payload["tracks"].items()}}))
     return 0

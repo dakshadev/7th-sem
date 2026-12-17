@@ -77,7 +77,19 @@ def main() -> int:
         env["HF_HUB_CACHE"] = str(args.hf_cache)
         env["OMP_NUM_THREADS"] = "1"
         env["MKL_NUM_THREADS"] = "1"
+        env["OPENBLAS_NUM_THREADS"] = "1"
+        env["NUMEXPR_NUM_THREADS"] = "1"
+        env["VECLIB_MAXIMUM_THREADS"] = "1"
         log_path = args.output_dir / f"{label}.log"
+        if output_path.is_file() and verify_path.is_file():
+            try:
+                existing = json.loads(output_path.read_text(encoding="utf-8"))
+                verification = json.loads(verify_path.read_text(encoding="utf-8"))
+                if (verification.get("status") == "passed"
+                        and existing.get("student", {}).get("source_sha256") == sha256(student)):
+                    return {"label": label, "status": "skipped_verified", "student_sha256": sha256(student)}
+            except (json.JSONDecodeError, OSError):
+                pass
         with log_path.open("w", encoding="utf-8") as log_handle:
             cmd = [
                 args.python, "-E", "-u", "-m", "scripts.evaluate_transfer",
@@ -107,7 +119,7 @@ def main() -> int:
         for future in as_completed(futures):
             report = future.result()
             print(json.dumps(report), flush=True)
-            if report["status"] != "verified":
+            if report["status"] not in {"verified", "skipped_verified"}:
                 failures.append(report)
     return 1 if failures else 0
 
