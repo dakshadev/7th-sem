@@ -1,0 +1,38 @@
+{
+  "objective": {
+    "kind": "hybrid",
+    "target": "final",
+    "predictor": "attention",
+    "loss": "mse",
+    "label": "HYBRID-SPAN",
+    "predictor_dropout": 0.1,
+    "latent_weight": 1.0,
+    "mlm_weight": 1.0
+  },
+  "teacher": {
+    "mode": "ema",
+    "ema_decay": 0.996,
+    "ema_decay_end": 0.9999,
+    "target_norm": "none"
+  },
+  "mask": {
+    "policy": "span",
+    "ratio": 0.15,
+    "span_length": 3,
+    "max_span_length": 5,
+    "corruption": "mask",
+    "resample_in_loop": true
+  },
+  "model": {
+    "width": 256,
+    "layers": 4,
+    "heads": 4
+  },
+  "run": {
+    "seed": 17,
+    "token_budget": 5000000,
+    "device": "cpu",
+    "init_streams": "isolated"
+  },
+  "_note": "HYBRID-SPAN: joint masked-word CE and masked-latent MSE on one masked student forward with shared prediction_mask and the clean-input EMA teacher. latent_weight/mlm_weight are the configured 1.0 default (not a measured calibration); before pilots use scripts/calibrate_lambda.py on fixed training-only batches, log its batch hashes/norms/chosen lambda, and set latent_weight to that logged value."
+}

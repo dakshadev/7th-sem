@@ -1,0 +1,29 @@
+{
+  "objective": {
+    "kind": "mlm",
+    "label": "MLM-SPAN"
+  },
+  "teacher": {
+    "target_norm": "none"
+  },
+  "mask": {
+    "policy": "span",
+    "ratio": 0.15,
+    "span_length": 3,
+    "max_span_length": 5,
+    "corruption": "mask",
+    "resample_in_loop": true
+  },
+  "model": {
+    "width": 256,
+    "layers": 4,
+    "heads": 4
+  },
+  "run": {
+    "seed": 17,
+    "token_budget": 5000000,
+    "device": "cpu",
+    "init_streams": "isolated"
+  },
+  "_note": "MLM-SPAN comparator: masked language modelling with the shared A2 span-mask recipe (span, ratio 0.15, resampled in loop, 4x256x4 encoder, seed 17). objective.kind='mlm' never constructs an EMA teacher. init_streams='isolated' gives its MLMHead the same seed-derived initialization as HYBRID-SPAN's MLMHead at seed 17."
+}

@@ -45,6 +45,30 @@ def selected_mlm_loss(logits: Tensor, input_ids: Tensor, prediction_mask: Tensor
     return LossResult(loss, count)
 
 
+def selected_mlm_loss_from_states(
+    mlm_head: MLMHead,
+    hidden_states: Tensor,
+    input_ids: Tensor,
+    prediction_mask: Tensor,
+) -> LossResult:
+    """Cross entropy over selected positions after pre-gathering encoder states.
+
+    MLMHead is pointwise over the last dimension (Linear/GELU/LayerNorm/Linear), so applying it
+    to ``hidden_states[prediction_mask]`` is numerically equivalent to applying it to the full
+    sequence and then selecting the same positions, while avoiding a full-vocabulary projection
+    at every unselected position. ``selected_mlm_loss`` remains the reference path.
+    """
+    _check_selected(hidden_states, input_ids, prediction_mask)
+    count = int(prediction_mask.sum().item())
+    if count == 0:
+        return LossResult(None, 0)
+    logits = mlm_head(hidden_states[prediction_mask])
+    if logits.ndim != 2 or logits.shape[0] != count:
+        raise ValueError("mlm head must return [selected, vocabulary] logits")
+    loss = functional.cross_entropy(logits, input_ids[prediction_mask])
+    return LossResult(loss, count)
+
+
 def _check_selected(values: Tensor, input_ids: Tensor, prediction_mask: Tensor) -> None:
     if values.shape[:2] != input_ids.shape or prediction_mask.shape != input_ids.shape:
         raise ValueError("objective tensors must share [batch, length]")

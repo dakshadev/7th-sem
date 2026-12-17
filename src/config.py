@@ -236,13 +236,18 @@ class ObjectiveConfig:
     relative to A while masking stays in MaskConfig. `label` is the reported run name.
     """
 
-    kind: Literal["mlm", "latent"] = "mlm"
+    kind: Literal["mlm", "latent", "hybrid"] = "mlm"
     target: Literal["final", "top2_normalized"] = "final"
     predictor: Literal["attention", "linear"] = "attention"
     loss: Literal["mse", "smooth_l1"] = "mse"
     label: str = "C"
     smooth_l1_beta: float = 1.0
     predictor_dropout: float = 0.1
+    # Joint masked-word + latent objective (kind='hybrid'): total = latent_weight * latent_mse +
+    # mlm_weight * selected_cross_entropy. Both weights must be positive and finite; they are
+    # ignored by the legacy objectives.
+    latent_weight: float = 1.0
+    mlm_weight: float = 1.0
     # Optional bottleneck for the MLM decoder (width -> bottleneck -> vocab). The full head
     # is ~7.9M parameters against a 1.7M attention predictor and a 66k linear one, so a
     # reduced head is the control that separates objective effects from head capacity.
@@ -261,8 +266,8 @@ class ObjectiveConfig:
             for key, value in LEGACY_VARIANTS[self.variant].items():
                 object.__setattr__(self, key, value)
             object.__setattr__(self, "variant", "")
-        if self.kind not in {"mlm", "latent"}:
-            raise ValueError("objective kind must be 'mlm' or 'latent'")
+        if self.kind not in {"mlm", "latent", "hybrid"}:
+            raise ValueError("objective kind must be 'mlm', 'latent' or 'hybrid'")
         if self.target not in {"final", "top2_normalized"}:
             raise ValueError("objective target must be 'final' or 'top2_normalized'")
         if self.predictor not in {"attention", "linear"}:
@@ -276,10 +281,22 @@ class ObjectiveConfig:
             or not 0 <= _finite_number(self.predictor_dropout, "predictor_dropout") < 1
         ):
             raise ValueError("invalid objective settings")
+        for name in ("latent_weight", "mlm_weight"):
+            if _finite_number(getattr(self, name), name) <= 0:
+                raise ValueError(f"{name} must be positive and finite")
         if self.mlm_head_width is not None:
             _positive_int(self.mlm_head_width, "mlm_head_width")
-            if self.kind != "mlm":
-                raise ValueError("mlm_head_width only applies to kind='mlm'")
+            if self.kind not in {"mlm", "hybrid"}:
+                raise ValueError("mlm_head_width only applies to kind='mlm' or 'hybrid'")
+        if self.kind == "hybrid" and (
+            self.target != "final"
+            or self.predictor != "attention"
+            or self.loss != "mse"
+        ):
+            raise ValueError(
+                "hybrid objective requires the sensible A2 latent defaults: "
+                "target='final', predictor='attention', loss='mse'"
+            )
 
 
 
@@ -325,6 +342,10 @@ class RunConfig:
     amp: bool = False
     output_dir: str = "results/person1"
     checkpoint_every_updates: int = 100
+    # 'legacy' keeps the exact module-construction RNG stream recorded runs used. 'isolated'
+    # seeds the student, predictor and MLM head on independent deterministic streams derived
+    # from run.seed so paired arms share the student and their corresponding heads.
+    init_streams: Literal["legacy", "isolated"] = "legacy"
 
     def __post_init__(self) -> None:
         _positive_int(self.seed, "seed", 0)
@@ -338,6 +359,8 @@ class RunConfig:
             raise ValueError("amp must be boolean")
         if self.amp:
             raise ValueError("AMP is intentionally unsupported; this runner is explicit fp32")
+        if self.init_streams not in {"legacy", "isolated"}:
+            raise ValueError("init_streams must be 'legacy' or 'isolated'")
 
 
 @dataclass(frozen=True)
@@ -377,6 +400,14 @@ class ExperimentConfig:
                 "teacher.target_norm='layernorm' only applies to the top2_normalized target; "
                 "set target_norm='none' for the final-layer target"
             )
+        if self.objective.kind == "hybrid":
+            if self.teacher.mode != "ema":
+                raise ValueError(
+                    "hybrid objective requires teacher.mode='ema'; the latent branch uses the "
+                    "same EMA teacher as the latent-only recipe"
+                )
+            if self.teacher.target_norm != "none":
+                raise ValueError("hybrid objective requires teacher.target_norm='none'")
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

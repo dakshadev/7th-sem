@@ -1,0 +1,36 @@
+{
+  "objective": {
+    "kind": "latent",
+    "target": "final",
+    "predictor": "attention",
+    "loss": "mse",
+    "label": "EMA-SPAN",
+    "predictor_dropout": 0.1
+  },
+  "teacher": {
+    "mode": "ema",
+    "ema_decay": 0.996,
+    "ema_decay_end": 0.9999,
+    "target_norm": "none"
+  },
+  "mask": {
+    "policy": "span",
+    "ratio": 0.15,
+    "span_length": 3,
+    "max_span_length": 5,
+    "corruption": "mask",
+    "resample_in_loop": true
+  },
+  "model": {
+    "width": 256,
+    "layers": 4,
+    "heads": 4
+  },
+  "run": {
+    "seed": 17,
+    "token_budget": 5000000,
+    "device": "cpu",
+    "init_streams": "isolated"
+  },
+  "_note": "EMA-SPAN comparator: the existing latent A2 recipe (final-layer EMA teacher, attention predictor, MSE, span mask ratio 0.15, resampled masks, decay 0.996 -> 0.9999, 4x256x4 encoder, seed 17) with the new isolated init streams so its predictor shares initialization with HYBRID-SPAN at the same seed."
+}

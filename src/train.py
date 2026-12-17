@@ -31,6 +31,7 @@ from .objectives import (
     latent_loss,
     normalized_top2_target,
     selected_mlm_loss,
+    selected_mlm_loss_from_states,
 )
 
 CHECKPOINT_SCHEMA = 1
@@ -56,6 +57,10 @@ class StepResult:
     # Present only when an anti-collapse term is active, so the metrics log shows how much of
     # the gradient came from the statistics term rather than the objective.
     regulariser: float | None = None
+    # Raw (unweighted) hybrid branch losses, logged separately because CE and MSE are not on a
+    # common scale. None for the single-objective recipes.
+    latent_loss: float | None = None
+    mlm_loss: float | None = None
 
 
 def set_seed(seed: int) -> None:
@@ -63,6 +68,12 @@ def set_seed(seed: int) -> None:
     torch.manual_seed(seed)
     if torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
+
+
+def _stream_seed(base_seed: int, stream: str) -> int:
+    """Deterministic per-module seed for the isolated-init mode (independent of hash salt)."""
+    digest = hashlib.sha256(f"{base_seed}:{stream}".encode()).digest()
+    return int.from_bytes(digest[:4], "big") & 0x7FFFFFFF
 
 
 def _rng_state() -> dict[str, Any]:
@@ -125,26 +136,61 @@ class Trainer:
         self.mlm_head: MLMHead | None = None
         self.predictor: nn.Module | None = None
         self.teacher: SmallEncoder | None = None
+        isolated = config.run.init_streams == "isolated"
+
+        def build(stream: str, factory: Callable[[], nn.Module]) -> nn.Module:
+            """Construct one module either on the legacy global stream or an isolated stream.
+
+            'legacy' deliberately preserves the recorded construction order/RNG consumption.
+            'isolated' seeds each module from a hash of (run.seed, stream) and restores the
+            global RNG afterwards, so paired arms share the initial student and their
+            corresponding predictor/MLM head weights regardless of which other heads exist.
+            """
+            if not isolated:
+                return factory()
+            state = torch.get_rng_state()
+            torch.manual_seed(_stream_seed(config.run.seed, stream))
+            try:
+                return factory()
+            finally:
+                torch.set_rng_state(state)
+
         if config.objective.kind == "mlm":
-            self.mlm_head = MLMHead(
-                config.model.width,
-                config.model.vocab_size,
-                config.objective.mlm_head_width,
+            self.mlm_head = build(
+                "mlm_head",
+                lambda: MLMHead(
+                    config.model.width,
+                    config.model.vocab_size,
+                    config.objective.mlm_head_width,
+                ),
             ).to(self.device)
             modules: list[nn.Module] = [self.student, self.mlm_head]
         else:
             if config.teacher.mode == "ema":
-                teacher = SmallEncoder(config.model).to(self.device)
+                teacher = build("teacher", lambda: SmallEncoder(config.model)).to(self.device)
                 teacher.load_state_dict(self.student.state_dict())
                 teacher.requires_grad_(False)
                 teacher.eval()
                 self.teacher = teacher
-            self.predictor = (
-                AttentionPredictor(config.model, config.objective.predictor_dropout)
-                if config.objective.predictor == "attention"
-                else LinearPredictor(config.model.width)
+            self.predictor = build(
+                "predictor",
+                lambda: (
+                    AttentionPredictor(config.model, config.objective.predictor_dropout)
+                    if config.objective.predictor == "attention"
+                    else LinearPredictor(config.model.width)
+                ),
             ).to(self.device)
             modules = [self.student, self.predictor]
+            if config.objective.kind == "hybrid":
+                self.mlm_head = build(
+                    "mlm_head",
+                    lambda: MLMHead(
+                        config.model.width,
+                        config.model.vocab_size,
+                        config.objective.mlm_head_width,
+                    ),
+                ).to(self.device)
+                modules.append(self.mlm_head)
         parameters = [parameter for module in modules for parameter in module.parameters()]
         self.optimizer = torch.optim.AdamW(
             parameters,
@@ -155,6 +201,8 @@ class Trainer:
         self.scheduler = torch.optim.lr_scheduler.LambdaLR(self.optimizer, self._schedule_scale)
         self.counters = Counters()
         self._last_regulariser: float | None = None
+        self._last_latent_loss: float | None = None
+        self._last_mlm_loss: float | None = None
 
     def _schedule_scale(self, update: int) -> float:
         warmup, maximum = self.config.optimizer.warmup_updates, self.config.optimizer.max_updates
@@ -231,8 +279,42 @@ class Trainer:
         return normalized_top2_target(source.hidden_states, batch["prediction_mask"])
 
     def _loss(self, batch: dict[str, Tensor]):
+        self._last_latent_loss = None
+        self._last_mlm_loss = None
         student_output = self.student(batch["masked_input_ids"], batch["attention_mask"])
-        if self.mlm_head is not None:
+        if self.config.objective.kind == "hybrid":
+            assert self.mlm_head is not None and self.predictor is not None
+            settings = self.config.objective
+            mlm_outcome = selected_mlm_loss_from_states(
+                self.mlm_head,
+                student_output.last_hidden_state,
+                batch["input_ids"],
+                batch["prediction_mask"],
+            )
+            targets = self._latent_targets(batch, student_output)
+            predictions = self.predictor(
+                student_output.last_hidden_state, batch["attention_mask"]
+            )
+            latent_outcome = latent_loss(
+                predictions,
+                targets,
+                batch["prediction_mask"],
+                settings.loss,
+                settings.smooth_l1_beta,
+            )
+            if mlm_outcome.loss is None or latent_outcome.loss is None:
+                outcome = LossResult(None, 0)
+            else:
+                self._last_mlm_loss = float(mlm_outcome.loss.detach().item())
+                self._last_latent_loss = float(latent_outcome.loss.detach().item())
+                outcome = LossResult(
+                    loss=(
+                        settings.latent_weight * latent_outcome.loss
+                        + settings.mlm_weight * mlm_outcome.loss
+                    ),
+                    targets=latent_outcome.targets,
+                )
+        elif self.mlm_head is not None:
             outcome = selected_mlm_loss(
                 self.mlm_head(student_output.last_hidden_state),
                 batch["input_ids"],
@@ -296,7 +378,13 @@ class Trainer:
             raise FloatingPointError("non-finite objective loss")
         if not training:
             return StepResult(
-                float(outcome.loss.item()), outcome.targets, False, tokens, self._last_regulariser
+                float(outcome.loss.item()),
+                outcome.targets,
+                False,
+                tokens,
+                regulariser=self._last_regulariser,
+                latent_loss=self._last_latent_loss,
+                mlm_loss=self._last_mlm_loss,
             )
         self.optimizer.zero_grad(set_to_none=True)
         outcome.loss.backward()
@@ -315,7 +403,13 @@ class Trainer:
         self.counters.nonpadding_tokens += tokens
         self.counters.masked_targets += outcome.targets
         return StepResult(
-            float(outcome.loss.item()), outcome.targets, True, tokens, self._last_regulariser
+            float(outcome.loss.item()),
+            outcome.targets,
+            True,
+            tokens,
+            regulariser=self._last_regulariser,
+            latent_loss=self._last_latent_loss,
+            mlm_loss=self._last_mlm_loss,
         )
 
     def validate(self, batch: Batch) -> StepResult:
@@ -440,7 +534,15 @@ def _resume_semantics(config: Any) -> Any:
         },
         "objective": {
             key: objective.get(key)
-            for key in ("kind", "target", "predictor", "loss", "mlm_head_width")
+            for key in (
+                "kind",
+                "target",
+                "predictor",
+                "loss",
+                "mlm_head_width",
+                "latent_weight",
+                "mlm_weight",
+            )
         },
         "teacher_mode": teacher.get("mode"),
     }

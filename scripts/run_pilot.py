@@ -44,6 +44,10 @@ CONFIG_BY_VARIANT = {
     "latent_a2_v2": "configs/latent_a2_v2.json",
     "latent_b2_v2": "configs/latent_b2_v2.json",
     "mlm_c2_v2": "configs/mlm_c2_v2.json",
+    # Track B span-masked comparators sharing the A2 mask/teacher recipe and isolated init streams.
+    "mlm_span": "configs/mlm_span.json",
+    "ema_span": "configs/ema_span.json",
+    "hybrid_span": "configs/hybrid_span.json",
 }
 # CLI name -> the run label recorded in the config. Labels are what appear in results.
 VARIANT_LABEL = {
@@ -63,6 +67,9 @@ VARIANT_LABEL = {
     "latent_a2_v2": "A2",
     "latent_b2_v2": "B2",
     "mlm_c2_v2": "C2",
+    "mlm_span": "MLM-SPAN",
+    "ema_span": "EMA-SPAN",
+    "hybrid_span": "HYBRID-SPAN",
 }
 DEFAULT_OUTPUT_ROOT = Path("artifacts/person1")
 
