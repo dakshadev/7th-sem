@@ -1,0 +1,1249 @@
+{
+  "schema_version": 1,
+  "status": "verified",
+  "manifest": {
+    "path": "results\\person1\\transfer_eval_manifest.json",
+    "sha256": "165b2aa5bd497f7db6e2a862245147889b8b748153d0f5d6f2031fc68e7cfcb4"
+  },
+  "baselines_path": "results\\person1\\transfer_baselines.json",
+  "baselines_sha256": "6dfb326d9707493fb265667b4ec22419661aa9a496a1ba983b3f6e10910a89f3",
+  "lexical_baselines": {
+    "ag_news": {
+      "n": 2000,
+      "num_classes": 4,
+      "accuracy": 0.875,
+      "macro_f1": 0.8744609296437402,
+      "majority_baseline": 0.25,
+      "per_class": [
+        {
+          "label": 0,
+          "precision": 0.8873239436619719,
+          "recall": 0.882,
+          "f1": 0.8846539618856569,
+          "support": 500
+        },
+        {
+          "label": 1,
+          "precision": 0.9068441064638784,
+          "recall": 0.954,
+          "f1": 0.9298245614035088,
+          "support": 500
+        },
+        {
+          "label": 2,
+          "precision": 0.8586065573770492,
+          "recall": 0.838,
+          "f1": 0.8481781376518218,
+          "support": 500
+        },
+        {
+          "label": 3,
+          "precision": 0.8445807770961146,
+          "recall": 0.826,
+          "f1": 0.8351870576339737,
+          "support": 500
+        }
+      ],
+      "confusion_matrix": [
+        [
+          441,
+          23,
+          20,
+          16
+        ],
+        [
+          7,
+          477,
+          5,
+          11
+        ],
+        [
+          18,
+          14,
+          419,
+          49
+        ],
+        [
+          31,
+          12,
+          44,
+          413
+        ]
+      ]
+    },
+    "sst2": {
+      "n": 872,
+      "num_classes": 2,
+      "accuracy": 0.7190366972477065,
+      "macro_f1": 0.7182180894912125,
+      "majority_baseline": 0.5091743119266054,
+      "per_class": [
+        {
+          "label": 0,
+          "precision": 0.6863543788187373,
+          "recall": 0.7873831775700935,
+          "f1": 0.7334058759521219,
+          "support": 428
+        },
+        {
+          "label": 1,
+          "precision": 0.7611548556430446,
+          "recall": 0.6531531531531531,
+          "f1": 0.703030303030303,
+          "support": 444
+        }
+      ],
+      "confusion_matrix": [
+        [
+          337,
+          91
+        ],
+        [
+          154,
+          290
+        ]
+      ]
+    },
+    "stsb": {
+      "n": 1500,
+      "spearman": {
+        "value": 0.6071257823526156,
+        "defined": true,
+        "reason": null
+      },
+      "pearson": {
+        "value": 0.5999428996726809,
+        "defined": true,
+        "reason": null
+      }
+    }
+  },
+  "student_parameters": 11005952,
+  "seeds": [
+    17,
+    43,
+    59
+  ],
+  "variants": {
+    "init": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.6085,
+          "sst2_accuracy": 0.5688073394495413,
+          "stsb_spearman": 0.537007489811682
+        },
+        "43": {
+          "ag_news_accuracy": 0.618,
+          "sst2_accuracy": 0.5791284403669725,
+          "stsb_spearman": 0.5358484231754989
+        },
+        "59": {
+          "ag_news_accuracy": 0.6125,
+          "sst2_accuracy": 0.5974770642201835,
+          "stsb_spearman": 0.5432375385950909
+        }
+      },
+      "mean": {
+        "ag_news_accuracy": 0.613,
+        "sst2_accuracy": 0.5818042813455658,
+        "stsb_spearman": 0.5386978171940906
+      },
+      "sd": {
+        "ag_news_accuracy": 0.0038944404818492873,
+        "sst2_accuracy": 0.011856316834304917,
+        "stsb_spearman": 0.003244755940057085
+      }
+    },
+    "ema_span": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.5745,
+          "sst2_accuracy": 0.5504587155963303,
+          "stsb_spearman": 0.13977008756003204
+        },
+        "43": {
+          "ag_news_accuracy": 0.576,
+          "sst2_accuracy": 0.5573394495412844,
+          "stsb_spearman": 0.1903145388114041
+        },
+        "59": {
+          "ag_news_accuracy": 0.593,
+          "sst2_accuracy": 0.5756880733944955,
+          "stsb_spearman": 0.1477307282850719
+        }
+      },
+      "mean": {
+        "ag_news_accuracy": 0.5811666666666666,
+        "sst2_accuracy": 0.5611620795107034,
+        "stsb_spearman": 0.15927178488550267
+      },
+      "sd": {
+        "ag_news_accuracy": 0.008389808632435472,
+        "sst2_accuracy": 0.010648614890813552,
+        "stsb_spearman": 0.022189823172892295
+      }
+    },
+    "mlm_span": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.5395,
+          "sst2_accuracy": 0.5435779816513762,
+          "stsb_spearman": 0.1936686651359026
+        },
+        "43": {
+          "ag_news_accuracy": 0.5445,
+          "sst2_accuracy": 0.5619266055045872,
+          "stsb_spearman": 0.11168168383428782
+        },
+        "59": {
+          "ag_news_accuracy": 0.537,
+          "sst2_accuracy": 0.5711009174311926,
+          "stsb_spearman": 0.18878579326228828
+        }
+      },
+      "mean": {
+        "ag_news_accuracy": 0.5403333333333333,
+        "sst2_accuracy": 0.558868501529052,
+        "stsb_spearman": 0.16471204741082623
+      },
+      "sd": {
+        "ag_news_accuracy": 0.003118047822311601,
+        "sst2_accuracy": 0.011442377329583898,
+        "stsb_spearman": 0.03755107814899969
+      }
+    },
+    "hybrid_span": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.5865,
+          "sst2_accuracy": 0.5481651376146789,
+          "stsb_spearman": 0.20374667085686246
+        },
+        "43": {
+          "ag_news_accuracy": 0.5975,
+          "sst2_accuracy": 0.5676605504587156,
+          "stsb_spearman": 0.22112180028534714
+        },
+        "59": {
+          "ag_news_accuracy": 0.588,
+          "sst2_accuracy": 0.5676605504587156,
+          "stsb_spearman": 0.24182541599662088
+        }
+      },
+      "mean": {
+        "ag_news_accuracy": 0.5906666666666667,
+        "sst2_accuracy": 0.5611620795107033,
+        "stsb_spearman": 0.2222312957129435
+      },
+      "sd": {
+        "ag_news_accuracy": 0.004870546398734167,
+        "sst2_accuracy": 0.009190225749366428,
+        "stsb_spearman": 0.015565366318262733
+      }
+    },
+    "distill_random": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.581,
+          "sst2_accuracy": 0.569954128440367,
+          "stsb_spearman": 0.33133481050822283
+        },
+        "43": {
+          "ag_news_accuracy": 0.59,
+          "sst2_accuracy": 0.5802752293577982,
+          "stsb_spearman": 0.3852630256606028
+        },
+        "59": {
+          "ag_news_accuracy": 0.5705,
+          "sst2_accuracy": 0.5538990825688074,
+          "stsb_spearman": 0.33363316915247326
+        }
+      },
+      "mean": {
+        "ag_news_accuracy": 0.5805,
+        "sst2_accuracy": 0.5680428134556575,
+        "stsb_spearman": 0.35007700177376627
+      },
+      "sd": {
+        "ag_news_accuracy": 0.007968688725254598,
+        "sst2_accuracy": 0.010852499668637904,
+        "stsb_spearman": 0.024897962712347517
+      }
+    },
+    "distill_pretrained": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.5965,
+          "sst2_accuracy": 0.5527522935779816,
+          "stsb_spearman": 0.42128870036297633
+        },
+        "43": {
+          "ag_news_accuracy": 0.6135,
+          "sst2_accuracy": 0.5642201834862385,
+          "stsb_spearman": 0.40552995245841317
+        },
+        "59": {
+          "ag_news_accuracy": 0.617,
+          "sst2_accuracy": 0.5802752293577982,
+          "stsb_spearman": 0.3938157433066967
+        }
+      },
+      "mean": {
+        "ag_news_accuracy": 0.609,
+        "sst2_accuracy": 0.5657492354740061,
+        "stsb_spearman": 0.4068781320426954
+      },
+      "sd": {
+        "ag_news_accuracy": 0.008953584012375521,
+        "sst2_accuracy": 0.011288091024643298,
+        "stsb_spearman": 0.01125622889774524
+      }
+    },
+    "sc_drop": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.614,
+          "sst2_accuracy": 0.5584862385321101,
+          "stsb_spearman": 0.5135722458807629
+        },
+        "43": {
+          "ag_news_accuracy": 0.615,
+          "sst2_accuracy": 0.5756880733944955,
+          "stsb_spearman": 0.5263379771104592
+        },
+        "59": {
+          "ag_news_accuracy": 0.6035,
+          "sst2_accuracy": 0.588302752293578,
+          "stsb_spearman": 0.5169015221996844
+        }
+      },
+      "mean": {
+        "ag_news_accuracy": 0.6108333333333333,
+        "sst2_accuracy": 0.5741590214067278,
+        "stsb_spearman": 0.5189372483969689
+      },
+      "sd": {
+        "ag_news_accuracy": 0.005201495511442391,
+        "sst2_accuracy": 0.012220464344912673,
+        "stsb_spearman": 0.005406730948237458
+      }
+    },
+    "sc_mask": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.601,
+          "sst2_accuracy": 0.5722477064220184,
+          "stsb_spearman": 0.4011044654185722
+        },
+        "43": {
+          "ag_news_accuracy": 0.606,
+          "sst2_accuracy": 0.5676605504587156,
+          "stsb_spearman": 0.3641617904578457
+        },
+        "59": {
+          "ag_news_accuracy": 0.609,
+          "sst2_accuracy": 0.5871559633027523,
+          "stsb_spearman": 0.44249072351703717
+        }
+      },
+      "mean": {
+        "ag_news_accuracy": 0.6053333333333333,
+        "sst2_accuracy": 0.5756880733944955,
+        "stsb_spearman": 0.40258565979781835
+      },
+      "sd": {
+        "ag_news_accuracy": 0.003299831645537225,
+        "sst2_accuracy": 0.008322454532521905,
+        "stsb_spearman": 0.03199480052695706
+      }
+    }
+  },
+  "tracks": {
+    "A": {
+      "primary_metric": "sst2_accuracy",
+      "threshold_pp": 5.0,
+      "status": "not_met",
+      "criteria": [
+        {
+          "comparison": "distill_pretrained minus distill_random on sst2_accuracy",
+          "metric": "sst2_accuracy",
+          "mean_delta": -0.002293577981651418,
+          "by_seed": {
+            "17": -0.017201834862385357,
+            "43": -0.016055045871559703,
+            "59": 0.026376146788990806
+          },
+          "positive_seeds": 1
+        },
+        {
+          "comparison": "distill_pretrained minus init on sst2_accuracy",
+          "metric": "sst2_accuracy",
+          "mean_delta": -0.016055045871559703,
+          "by_seed": {
+            "17": -0.016055045871559703,
+            "43": -0.01490825688073405,
+            "59": -0.017201834862385357
+          },
+          "positive_seeds": 0
+        }
+      ]
+    },
+    "B": {
+      "primary_metric": "ag_news_accuracy",
+      "threshold_pp": 3.0,
+      "status": "not_met",
+      "criteria": [
+        {
+          "comparison": "hybrid_span minus ema_span on ag_news_accuracy",
+          "metric": "ag_news_accuracy",
+          "mean_delta": 0.009500000000000028,
+          "by_seed": {
+            "17": 0.01200000000000001,
+            "43": 0.021500000000000075,
+            "59": -0.0050000000000000044
+          },
+          "positive_seeds": 2
+        },
+        {
+          "comparison": "hybrid_span minus mlm_span on ag_news_accuracy",
+          "metric": "ag_news_accuracy",
+          "mean_delta": 0.05033333333333334,
+          "by_seed": {
+            "17": 0.04700000000000004,
+            "43": 0.05300000000000005,
+            "59": 0.050999999999999934
+          },
+          "positive_seeds": 3
+        },
+        {
+          "comparison": "hybrid_span minus init on ag_news_accuracy",
+          "metric": "ag_news_accuracy",
+          "mean_delta": -0.022333333333333354,
+          "by_seed": {
+            "17": -0.02200000000000002,
+            "43": -0.020499999999999963,
+            "59": -0.024500000000000077
+          },
+          "positive_seeds": 0
+        }
+      ]
+    },
+    "C": {
+      "primary_metric": "stsb_spearman",
+      "threshold_abs": 0.05,
+      "semantic_checks": [
+        {
+          "arm": "sc_drop",
+          "delta_vs_init": {
+            "comparison": "sc_drop minus init on stsb_spearman",
+            "metric": "stsb_spearman",
+            "mean_delta": -0.019760568797121774,
+            "by_seed": {
+              "17": -0.023435243930919114,
+              "43": -0.009510446065039702,
+              "59": -0.026336016395406503
+            },
+            "positive_seeds": 0
+          },
+          "delta_vs_ema": {
+            "comparison": "sc_drop minus ema_span on stsb_spearman",
+            "metric": "stsb_spearman",
+            "mean_delta": 0.35966546351146617,
+            "by_seed": {
+              "17": 0.3738021583207308,
+              "43": 0.33602343829905507,
+              "59": 0.36917079391461255
+            },
+            "positive_seeds": 3
+          },
+          "mean_vs_lexical": -0.08818853395564674
+        },
+        {
+          "arm": "sc_mask",
+          "delta_vs_init": {
+            "comparison": "sc_mask minus init on stsb_spearman",
+            "metric": "stsb_spearman",
+            "mean_delta": -0.13611215739627225,
+            "by_seed": {
+              "17": -0.1359030243931098,
+              "43": -0.17168663271765316,
+              "59": -0.10074681507805378
+            },
+            "positive_seeds": 0
+          },
+          "delta_vs_ema": {
+            "comparison": "sc_mask minus ema_span on stsb_spearman",
+            "metric": "stsb_spearman",
+            "mean_delta": 0.24331387491231568,
+            "by_seed": {
+              "17": 0.2613343778585402,
+              "43": 0.1738472516464416,
+              "59": 0.2947599952319653
+            },
+            "positive_seeds": 3
+          },
+          "mean_vs_lexical": -0.20454012255479725
+        }
+      ],
+      "masking_minus_dropout": {
+        "comparison": "sc_mask minus sc_drop on stsb_spearman",
+        "metric": "stsb_spearman",
+        "mean_delta": -0.11635158859915047,
+        "by_seed": {
+          "17": -0.11246778046219069,
+          "43": -0.16217618665261346,
+          "59": -0.07441079868264727
+        },
+        "positive_seeds": 0
+      },
+      "threshold_status_each_arm": {
+        "sc_drop": "not_met",
+        "sc_mask": "not_met"
+      },
+      "status": "not_met"
+    }
+  },
+  "adaptation": {
+    "verification_status": "passed",
+    "checks_run": 294,
+    "checks_passed": 294,
+    "settings": {
+      "ag_news_400": {
+        "task": "ag_news",
+        "label_budget": 400,
+        "labels_per_class": 100,
+        "seeds": [
+          17,
+          43,
+          59
+        ],
+        "starts": {
+          "DT-PT": {
+            "by_seed": {
+              "17": 0.533,
+              "43": 0.498,
+              "59": 0.5395
+            },
+            "mean_accuracy": 0.5235,
+            "delta_vs_init": 0.0615,
+            "positive_seeds_vs_init": 3
+          },
+          "EMA-SPAN": {
+            "by_seed": {
+              "17": 0.459,
+              "43": 0.4715,
+              "59": 0.457
+            },
+            "mean_accuracy": 0.4625,
+            "delta_vs_init": 0.0005000000000000004,
+            "positive_seeds_vs_init": 1
+          },
+          "HYBRID-SPAN": {
+            "by_seed": {
+              "17": 0.46,
+              "43": 0.484,
+              "59": 0.491
+            },
+            "mean_accuracy": 0.47833333333333333,
+            "delta_vs_init": 0.016333333333333328,
+            "positive_seeds_vs_init": 3
+          },
+          "INIT": {
+            "by_seed": {
+              "17": 0.446,
+              "43": 0.4735,
+              "59": 0.4665
+            },
+            "mean_accuracy": 0.462,
+            "delta_vs_init": 0.0,
+            "positive_seeds_vs_init": 0
+          },
+          "MLM-SPAN": {
+            "by_seed": {
+              "17": 0.3475,
+              "43": 0.298,
+              "59": 0.323
+            },
+            "mean_accuracy": 0.3228333333333333,
+            "delta_vs_init": -0.1391666666666667,
+            "positive_seeds_vs_init": 0
+          },
+          "SC-MASK": {
+            "by_seed": {
+              "17": 0.476,
+              "43": 0.504,
+              "59": 0.495
+            },
+            "mean_accuracy": 0.49166666666666664,
+            "delta_vs_init": 0.029666666666666657,
+            "positive_seeds_vs_init": 3
+          }
+        },
+        "report_sha256": "ed23fd0cb4a427f4af87704d4a9eda1037d8560aa1122613caa9b383b1c4f69b",
+        "status": "completed"
+      },
+      "sst2_400": {
+        "task": "sst2",
+        "label_budget": 400,
+        "labels_per_class": 200,
+        "seeds": [
+          17,
+          43,
+          59
+        ],
+        "starts": {
+          "DT-PT": {
+            "by_seed": {
+              "17": 0.555045871559633,
+              "43": 0.5825688073394495,
+              "59": 0.5481651376146789
+            },
+            "mean_accuracy": 0.5619266055045872,
+            "delta_vs_init": 0.018730886850152857,
+            "positive_seeds_vs_init": 2
+          },
+          "EMA-SPAN": {
+            "by_seed": {
+              "17": 0.5172018348623854,
+              "43": 0.5424311926605505,
+              "59": 0.5630733944954128
+            },
+            "mean_accuracy": 0.5409021406727829,
+            "delta_vs_init": -0.002293577981651381,
+            "positive_seeds_vs_init": 1
+          },
+          "HYBRID-SPAN": {
+            "by_seed": {
+              "17": 0.536697247706422,
+              "43": 0.5194954128440367,
+              "59": 0.5389908256880734
+            },
+            "mean_accuracy": 0.5317278287461774,
+            "delta_vs_init": -0.011467889908256904,
+            "positive_seeds_vs_init": 1
+          },
+          "INIT": {
+            "by_seed": {
+              "17": 0.518348623853211,
+              "43": 0.5504587155963303,
+              "59": 0.5607798165137615
+            },
+            "mean_accuracy": 0.5431957186544343,
+            "delta_vs_init": 0.0,
+            "positive_seeds_vs_init": 0
+          },
+          "MLM-SPAN": {
+            "by_seed": {
+              "17": 0.5091743119266054,
+              "43": 0.49770642201834864,
+              "59": 0.5103211009174312
+            },
+            "mean_accuracy": 0.5057339449541285,
+            "delta_vs_init": -0.037461773700305845,
+            "positive_seeds_vs_init": 0
+          },
+          "SC-MASK": {
+            "by_seed": {
+              "17": 0.5172018348623854,
+              "43": 0.5711009174311926,
+              "59": 0.5435779816513762
+            },
+            "mean_accuracy": 0.543960244648318,
+            "delta_vs_init": 0.000764525993883769,
+            "positive_seeds_vs_init": 1
+          }
+        },
+        "report_sha256": "b328cfd263ccce53579eec2dd302a1d294b3c1645b6ee376a1c25e2ebe3d01ff",
+        "status": "completed"
+      },
+      "sst2_100": {
+        "task": "sst2",
+        "label_budget": 100,
+        "labels_per_class": 50,
+        "seeds": [
+          17,
+          43,
+          59
+        ],
+        "starts": {
+          "DT-PT": {
+            "by_seed": {
+              "17": 0.5309633027522935,
+              "43": 0.5114678899082569,
+              "59": 0.5045871559633027
+            },
+            "mean_accuracy": 0.5156727828746177,
+            "delta_vs_init": 0.0011467889908256534,
+            "positive_seeds_vs_init": 2
+          },
+          "EMA-SPAN": {
+            "by_seed": {
+              "17": 0.4873853211009174,
+              "43": 0.49770642201834864,
+              "59": 0.46674311926605505
+            },
+            "mean_accuracy": 0.48394495412844035,
+            "delta_vs_init": -0.030581039755351685,
+            "positive_seeds_vs_init": 0
+          },
+          "HYBRID-SPAN": {
+            "by_seed": {
+              "17": 0.5022935779816514,
+              "43": 0.5584862385321101,
+              "59": 0.49426605504587157
+            },
+            "mean_accuracy": 0.518348623853211,
+            "delta_vs_init": 0.0038226299694189745,
+            "positive_seeds_vs_init": 2
+          },
+          "INIT": {
+            "by_seed": {
+              "17": 0.5114678899082569,
+              "43": 0.5401376146788991,
+              "59": 0.4919724770642202
+            },
+            "mean_accuracy": 0.514525993883792,
+            "delta_vs_init": 0.0,
+            "positive_seeds_vs_init": 0
+          },
+          "MLM-SPAN": {
+            "by_seed": {
+              "17": 0.4908256880733945,
+              "43": 0.48623853211009177,
+              "59": 0.481651376146789
+            },
+            "mean_accuracy": 0.48623853211009177,
+            "delta_vs_init": -0.0282874617737003,
+            "positive_seeds_vs_init": 0
+          },
+          "SC-MASK": {
+            "by_seed": {
+              "17": 0.4919724770642202,
+              "43": 0.5091743119266054,
+              "59": 0.49770642201834864
+            },
+            "mean_accuracy": 0.4996177370030581,
+            "delta_vs_init": -0.014908256880733958,
+            "positive_seeds_vs_init": 1
+          }
+        },
+        "report_sha256": "07018bd575377996a93e5e7abd297f27fb0d89cd009c7ff438b3371cad3f8d10",
+        "status": "completed"
+      }
+    }
+  },
+  "training_runs": {
+    "ema_span-s17": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\ema_span-s17",
+      "student_sha256": "ffb3022760f6900a40bfa34ce0b5a6b98d7a3381bfa51d7688ea1c150bd2e577",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 387.9038174000425,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "ema",
+        "ema_decay": 0.996,
+        "ema_decay_end": 0.9999,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": 9999.0000000011
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "ffb3022760f6900a40bfa34ce0b5a6b98d7a3381bfa51d7688ea1c150bd2e577"
+    },
+    "ema_span-s43": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\ema_span-s43",
+      "student_sha256": "3fd8d4e87e166c43fb230764c3c6e5510a8a7645e10b95fb9f79ecea8e16ffb0",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 387.78480120004315,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "ema",
+        "ema_decay": 0.996,
+        "ema_decay_end": 0.9999,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": 9999.0000000011
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "3fd8d4e87e166c43fb230764c3c6e5510a8a7645e10b95fb9f79ecea8e16ffb0"
+    },
+    "ema_span-s59": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\ema_span-s59",
+      "student_sha256": "696211d06cbc3c5e1c633cec6c4b115f94183139da192b7a1771a77a0c5b4d54",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 451.8021093999905,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "ema",
+        "ema_decay": 0.996,
+        "ema_decay_end": 0.9999,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": 9999.0000000011
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "696211d06cbc3c5e1c633cec6c4b115f94183139da192b7a1771a77a0c5b4d54"
+    },
+    "mlm_span-s17": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\mlm_span-s17",
+      "student_sha256": "7a47b45441aecdc9e7250385dda878c4430d8ff64a01a985471cdc53f260909a",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 328.67191560000265,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "ema",
+        "ema_decay": 0.996,
+        "ema_decay_end": null,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": null
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "7a47b45441aecdc9e7250385dda878c4430d8ff64a01a985471cdc53f260909a"
+    },
+    "mlm_span-s43": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\mlm_span-s43",
+      "student_sha256": "82c21b5a818c9c02dc9b33b4afb8ce41e27e19bef5e2a0a4813af772b0f3d2c3",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 370.2327512999409,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "ema",
+        "ema_decay": 0.996,
+        "ema_decay_end": null,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": null
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "82c21b5a818c9c02dc9b33b4afb8ce41e27e19bef5e2a0a4813af772b0f3d2c3"
+    },
+    "mlm_span-s59": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\mlm_span-s59",
+      "student_sha256": "8817b1c936fd2f5e6de06f50adff294b9ad9e91c9fc1bb3c871d4ee3cba6468e",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 354.43159000004835,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "ema",
+        "ema_decay": 0.996,
+        "ema_decay_end": null,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": null
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "8817b1c936fd2f5e6de06f50adff294b9ad9e91c9fc1bb3c871d4ee3cba6468e"
+    },
+    "hybrid_span-s17": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\hybrid_span-s17",
+      "student_sha256": "f3775f241744378019884bc6d4677b0db29879deca519ae10f167ef965472aa5",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 421.48345560001144,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "ema",
+        "ema_decay": 0.996,
+        "ema_decay_end": 0.9999,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": 9999.0000000011
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "f3775f241744378019884bc6d4677b0db29879deca519ae10f167ef965472aa5"
+    },
+    "hybrid_span-s43": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\hybrid_span-s43",
+      "student_sha256": "d7acc5fdfd463218016fcf2dadd54d83e010d7fd884877082050d2ba834e07ed",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 418.42430919993694,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "ema",
+        "ema_decay": 0.996,
+        "ema_decay_end": 0.9999,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": 9999.0000000011
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "d7acc5fdfd463218016fcf2dadd54d83e010d7fd884877082050d2ba834e07ed"
+    },
+    "hybrid_span-s59": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\hybrid_span-s59",
+      "student_sha256": "c59798e18006ed47a98538e9dccadeb71cd2ba822d233cc05a45df4665048cb1",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 511.10939750003126,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "ema",
+        "ema_decay": 0.996,
+        "ema_decay_end": 0.9999,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": 9999.0000000011
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "c59798e18006ed47a98538e9dccadeb71cd2ba822d233cc05a45df4665048cb1"
+    },
+    "distill_random-s17": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\distill_random-s17",
+      "student_sha256": "7b3313a73111c88eb7725b6d289fa1dc22cdfeddb3a1020a8221d9135bf05d34",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 555.4956321999434,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "bert_random",
+        "ema_decay": 0.996,
+        "ema_decay_end": null,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": null,
+        "frozen": {
+          "mode": "bert_random",
+          "model": "google-bert/bert-base-uncased",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "path": null,
+          "local_files_only": false,
+          "seed": 17,
+          "hidden_size": 768,
+          "num_hidden_layers": 12,
+          "num_attention_heads": 12,
+          "vocab_size": 30522,
+          "add_pooling_layer": false,
+          "parameters": 108891648,
+          "state_digest": "e9fe3946a6e3bc6adbd1628c18f4d0577ec0635ed9cdb4ad79c5fac52a93d50d",
+          "state_digest_algorithm": "sha256(sorted state_dict name/dtype/shape/bytes)"
+        },
+        "state_digest": "e9fe3946a6e3bc6adbd1628c18f4d0577ec0635ed9cdb4ad79c5fac52a93d50d"
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "7b3313a73111c88eb7725b6d289fa1dc22cdfeddb3a1020a8221d9135bf05d34"
+    },
+    "distill_random-s43": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\distill_random-s43",
+      "student_sha256": "f0c1918d8b8a186ac6132d57cda86a22e228d4e7827769493cf46e434a6bb7e1",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 671.7153430999861,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "bert_random",
+        "ema_decay": 0.996,
+        "ema_decay_end": null,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": null,
+        "frozen": {
+          "mode": "bert_random",
+          "model": "google-bert/bert-base-uncased",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "path": null,
+          "local_files_only": false,
+          "seed": 43,
+          "hidden_size": 768,
+          "num_hidden_layers": 12,
+          "num_attention_heads": 12,
+          "vocab_size": 30522,
+          "add_pooling_layer": false,
+          "parameters": 108891648,
+          "state_digest": "9bace8f4f8191bc76509f30153beab0e56ea6c7685172afa014ceeeefcc8f14f",
+          "state_digest_algorithm": "sha256(sorted state_dict name/dtype/shape/bytes)"
+        },
+        "state_digest": "9bace8f4f8191bc76509f30153beab0e56ea6c7685172afa014ceeeefcc8f14f"
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "f0c1918d8b8a186ac6132d57cda86a22e228d4e7827769493cf46e434a6bb7e1"
+    },
+    "distill_random-s59": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\distill_random-s59",
+      "student_sha256": "c7354c7bad3911858c58ea82aa007f42cec3a725ea52a0350b45af72fa69d267",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 671.0493739999738,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "bert_random",
+        "ema_decay": 0.996,
+        "ema_decay_end": null,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": null,
+        "frozen": {
+          "mode": "bert_random",
+          "model": "google-bert/bert-base-uncased",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "path": null,
+          "local_files_only": false,
+          "seed": 59,
+          "hidden_size": 768,
+          "num_hidden_layers": 12,
+          "num_attention_heads": 12,
+          "vocab_size": 30522,
+          "add_pooling_layer": false,
+          "parameters": 108891648,
+          "state_digest": "88710e1f5c878d0fbe6ffbc18730d6864a6373550aea3ad158784eaedf7fb00e",
+          "state_digest_algorithm": "sha256(sorted state_dict name/dtype/shape/bytes)"
+        },
+        "state_digest": "88710e1f5c878d0fbe6ffbc18730d6864a6373550aea3ad158784eaedf7fb00e"
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "c7354c7bad3911858c58ea82aa007f42cec3a725ea52a0350b45af72fa69d267"
+    },
+    "distill_pretrained-s17": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\distill_pretrained-s17",
+      "student_sha256": "d0c693172ccab6876fd8e26ad40f699a1aa63fe58d090075501e22c58996e54e",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 672.8217553000668,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "bert_pretrained",
+        "ema_decay": 0.996,
+        "ema_decay_end": null,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": null,
+        "frozen": {
+          "mode": "bert_pretrained",
+          "model": "google-bert/bert-base-uncased",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "path": null,
+          "local_files_only": false,
+          "seed": null,
+          "hidden_size": 768,
+          "num_hidden_layers": 12,
+          "num_attention_heads": 12,
+          "vocab_size": 30522,
+          "add_pooling_layer": false,
+          "parameters": 108891648,
+          "state_digest": "35135eb0562a45a62c396edc3b3b37cfef7344412f1c094134f4644c705df8b5",
+          "state_digest_algorithm": "sha256(sorted state_dict name/dtype/shape/bytes)"
+        },
+        "state_digest": "35135eb0562a45a62c396edc3b3b37cfef7344412f1c094134f4644c705df8b5"
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "d0c693172ccab6876fd8e26ad40f699a1aa63fe58d090075501e22c58996e54e"
+    },
+    "distill_pretrained-s43": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\distill_pretrained-s43",
+      "student_sha256": "9eddfecf006280ff50ea01c689b2b7615930d96df0ecec7ba8f9ea0cfceb8782",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 674.4086363999759,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "bert_pretrained",
+        "ema_decay": 0.996,
+        "ema_decay_end": null,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": null,
+        "frozen": {
+          "mode": "bert_pretrained",
+          "model": "google-bert/bert-base-uncased",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "path": null,
+          "local_files_only": false,
+          "seed": null,
+          "hidden_size": 768,
+          "num_hidden_layers": 12,
+          "num_attention_heads": 12,
+          "vocab_size": 30522,
+          "add_pooling_layer": false,
+          "parameters": 108891648,
+          "state_digest": "35135eb0562a45a62c396edc3b3b37cfef7344412f1c094134f4644c705df8b5",
+          "state_digest_algorithm": "sha256(sorted state_dict name/dtype/shape/bytes)"
+        },
+        "state_digest": "35135eb0562a45a62c396edc3b3b37cfef7344412f1c094134f4644c705df8b5"
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "9eddfecf006280ff50ea01c689b2b7615930d96df0ecec7ba8f9ea0cfceb8782"
+    },
+    "distill_pretrained-s59": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\distill_pretrained-s59",
+      "student_sha256": "84f9a351291b79b49a62e071909085ffdcf974d74fdd84a8a77dc583ca2df4cf",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 11629.958572899975,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": {
+        "mode": "bert_pretrained",
+        "ema_decay": 0.996,
+        "ema_decay_end": null,
+        "start_horizon_updates": 248.99999999999977,
+        "end_horizon_updates": null,
+        "frozen": {
+          "mode": "bert_pretrained",
+          "model": "google-bert/bert-base-uncased",
+          "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+          "path": null,
+          "local_files_only": false,
+          "seed": null,
+          "hidden_size": 768,
+          "num_hidden_layers": 12,
+          "num_attention_heads": 12,
+          "vocab_size": 30522,
+          "add_pooling_layer": false,
+          "parameters": 108891648,
+          "state_digest": "35135eb0562a45a62c396edc3b3b37cfef7344412f1c094134f4644c705df8b5",
+          "state_digest_algorithm": "sha256(sorted state_dict name/dtype/shape/bytes)"
+        },
+        "state_digest": "35135eb0562a45a62c396edc3b3b37cfef7344412f1c094134f4644c705df8b5"
+      },
+      "smoke_or_pilot_only": false,
+      "source_sha256": "84f9a351291b79b49a62e071909085ffdcf974d74fdd84a8a77dc583ca2df4cf"
+    },
+    "sc_drop-s17": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\sc_drop-s17",
+      "student_sha256": "a699fec787745036a1762148a7a458f96df209b8ecac3050f56b003eca93697a",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 1806,
+      "nonpadding_tokens": 5003144,
+      "training_seconds": 192.4706871999897,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": null,
+      "smoke_or_pilot_only": false,
+      "source_sha256": "a699fec787745036a1762148a7a458f96df209b8ecac3050f56b003eca93697a"
+    },
+    "sc_drop-s43": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\sc_drop-s43",
+      "student_sha256": "3df789f889ecdddcb55c3248f78418bd9298ede265d3040b39b96d97e71bd338",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 1806,
+      "nonpadding_tokens": 5003144,
+      "training_seconds": 10631.616445199961,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": null,
+      "smoke_or_pilot_only": false,
+      "source_sha256": "3df789f889ecdddcb55c3248f78418bd9298ede265d3040b39b96d97e71bd338"
+    },
+    "sc_drop-s59": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\sc_drop-s59",
+      "student_sha256": "413f8ce0157b2cfcf98206afbb65c1291175abb25925f71aaf4ad2ea4ce9be01",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 1806,
+      "nonpadding_tokens": 5003144,
+      "training_seconds": 786.3423810999739,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": null,
+      "smoke_or_pilot_only": false,
+      "source_sha256": "413f8ce0157b2cfcf98206afbb65c1291175abb25925f71aaf4ad2ea4ce9be01"
+    },
+    "sc_mask-s17": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\sc_mask-s17",
+      "student_sha256": "adca9d008e7390297e177cefb7c82547fcc33bf13a9ce4757025e21a3e167e3d",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 1806,
+      "nonpadding_tokens": 5003144,
+      "training_seconds": 2447.839801600003,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": null,
+      "smoke_or_pilot_only": false,
+      "source_sha256": "adca9d008e7390297e177cefb7c82547fcc33bf13a9ce4757025e21a3e167e3d"
+    },
+    "sc_mask-s43": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\sc_mask-s43",
+      "student_sha256": "237c859b7c1b8cfab20382bb45861bda93e77764a4585c2c008d8afdd6144e36",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 1806,
+      "nonpadding_tokens": 5003144,
+      "training_seconds": 2428.7532679000396,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": null,
+      "smoke_or_pilot_only": false,
+      "source_sha256": "237c859b7c1b8cfab20382bb45861bda93e77764a4585c2c008d8afdd6144e36"
+    },
+    "sc_mask-s59": {
+      "run_dir": "C:\\Users\\daksh\\AppData\\Local\\hermes\\cache\\scratch\\7th-sem-transfer-work\\main\\sc_mask-s59",
+      "student_sha256": "c856a0423fd0b84150a3374a1f93dcd1351a90e123472dcf2f75a5074277a12a",
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 1806,
+      "nonpadding_tokens": 5003144,
+      "training_seconds": 377.7868017000983,
+      "device": "cuda",
+      "hardware": "NVIDIA GeForce RTX 4070 Laptop GPU",
+      "teacher": null,
+      "smoke_or_pilot_only": false,
+      "source_sha256": "c856a0423fd0b84150a3374a1f93dcd1351a90e123472dcf2f75a5074277a12a"
+    }
+  },
+  "eval_files_sha256": {
+    "init-s17.json": "6ca49654559f795a4795fbcf53198cf39dd88f37f83c49582c441889735f8281",
+    "init-s43.json": "5b448f5f2d1f4bf7c9eaac7ed2badcae5b7a5fc10bc9503346eb0fd51b534494",
+    "init-s59.json": "7f5d065e548c773dc169e6383008bd91f65105d8580e931003c2067ce8d0faa5",
+    "ema_span-s17.json": "2b24c857b17bf6b904f95069d17b56e1c0b3cfa056c975ebfd87b685d6c501e8",
+    "ema_span-s43.json": "a53cc21f5b20edff382b40643e232d3e2e89d1b16cee835eb702703912e59ce1",
+    "ema_span-s59.json": "ddba18cdcec0980e3dadfd21e6f704ac44874e0944ff0ed5db36c3d9e89eafc8",
+    "mlm_span-s17.json": "71c35122f7b125651d92f62133164bcc90b38116bccac9526b4dd99dcc398166",
+    "mlm_span-s43.json": "ef20613af01f39744cff7dacb917ce0aeb6e82e0a444ce78c8e0bc5978507ceb",
+    "mlm_span-s59.json": "62728e1be54b4093818d97fcb38216c192fe91f0450289b91ce6b047b50bea7d",
+    "hybrid_span-s17.json": "fa69d0c2bf0fa3e56168a3a4460e946128afdcbba51deb4843cc15f2d5509f36",
+    "hybrid_span-s43.json": "ed239905d9705ebd5dc1b2bd76b9468174901de59b93739e50ce568d18be9a58",
+    "hybrid_span-s59.json": "19cf527d2c446f0b12be442cd58a98e91d7abd583f8de49690b46730ef1b5bdb",
+    "distill_random-s17.json": "74cdf66e8c07cb582422060a12b95d5588780df1b9dc219127aff9d1fe6e0667",
+    "distill_random-s43.json": "6c5a8c11206615978751c1df0632c4e93442a7243416f5eaec5b4328341e2879",
+    "distill_random-s59.json": "0fcb3707b5690e68d92595bc3fee10b31a5d2b68a3a80bd1c99309c410873e19",
+    "distill_pretrained-s17.json": "656132545d8af2b6a17b1d18b4b301f68833fd57e13c81cf15354cb2678522d2",
+    "distill_pretrained-s43.json": "ebff698ce699f8fb32071a5cd015dd515489e0935dd98f495bc5ab82b28ee39c",
+    "distill_pretrained-s59.json": "ded1c7b917d74558a1c5e75b749d2756607642211622320a511a664f24416b50",
+    "sc_drop-s17.json": "28435eebd6350efaaf4217ae8733c49dea8f814ccbdbbe0bb89c9223563c01f1",
+    "sc_drop-s43.json": "51994fcf1ee65f3a8be13a70616654276dceaf3cc6da930a0d8a172996ade587",
+    "sc_drop-s59.json": "dceeaa8a5026ddaeb975485d3f9a748981ad95d7be7ee012aed79ddb5b5025da",
+    "sc_mask-s17.json": "cc3c5494b9906940660714226c2bf5fb18306d7afeeec9dc7d6a8e4060c64593",
+    "sc_mask-s43.json": "ec32e80502e59ee93a7ba18abc1cceb2da71414c17e8f9d0b6c761079f9e6801",
+    "sc_mask-s59.json": "41147b28622ca0e6291d6a8316cb3a03dec304eeccd7d5e24de7df6c9bd72e88"
+  }
+}

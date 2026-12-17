@@ -15,6 +15,12 @@ the updated plan, what each person owns, and a CPU check you can run without mod
 [failure review](docs/WHY_LATENT_FAILS.md) and [swap-site follow-up](docs/WORD_SWAP_FOLLOWUP.md)
 explain the latest results. The early pilots below are historical comparisons.
 
+The latest [three-track transfer study](docs/TRANSFER_RESULTS.md) reports the frozen-teacher
+distillation, hybrid word/latent and sentence-contrastive experiments with their matched
+controls, locked evaluation and verified low-label adaptation evidence. The evaluation details
+and reproduction commands are in [TRANSFER_EVAL.md](docs/TRANSFER_EVAL.md); the phased execution
+record is [THREE_TRACK_EXECUTION_PLAN.md](docs/THREE_TRACK_EXECUTION_PLAN.md).
+
 ## Research question
 
 Masked-token prediction spends its capacity on lexical identity. A masked-latent objective instead

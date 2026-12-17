@@ -125,9 +125,9 @@ def build(
         lexical[name] = entry["variants"][entry["primary_variant"]]["metrics"]
     results: dict[str, dict[int, dict[str, float]]] = {}
     seeds_meta: dict[str, dict[int, dict[str, Any]]] = {}
+    student_parameters: int | None = None
     for _, key in [("INIT", "init")] + list(VARIANTS):
         results[key] = {}
-        seeds_meta[key] = {}
         for seed in SEEDS:
             label = f"{key}-s{seed}"
             if key == "init":
@@ -149,6 +149,11 @@ def build(
                 if source_sha != training["student_sha256"]:
                     raise ValueError(f"student hash mismatch for {label}")
                 seeds_meta[label] = {**training, "source_sha256": source_sha}
+            student_params = int(doc["student"]["parameters"])
+            if student_parameters is None:
+                student_parameters = student_params
+            elif student_parameters != student_params:
+                raise ValueError(f"student parameter count differs for {label}")
             results[key][seed] = metrics
 
     summaries: dict[str, Any] = {}
@@ -271,6 +276,7 @@ def build(
         "manifest": {"path": str(manifest_path), "sha256": sha256(manifest_path)},
         "baselines_path": str(baselines_path), "baselines_sha256": sha256(baselines_path),
         "lexical_baselines": lexical,
+        "student_parameters": student_parameters,
         "seeds": list(SEEDS),
         "variants": summaries,
         "tracks": {"A": track_a, "B": track_b, "C": track_c},
@@ -315,6 +321,25 @@ def render_doc(payload: dict[str, Any]) -> str:
     lines += [
         f"| TF-IDF lexical (full text) | {pct(float(lex['ag_news']['accuracy']))} | "
         f"{pct(float(lex['sst2']['accuracy']))} | {float(lex['stsb']['spearman']['value']):.4f} |",
+        "",
+        "## Training exposure and compute",
+        "",
+        f"All 21 main runs completed at the nominal budget; the student has {payload['student_parameters']:,}",
+        "parameters and inference does not change across arms. Hardware was a local RTX 4070 Laptop",
+        "GPU (8 GB) in fp32, two jobs per GPU. Wall-clock includes shared-GPU contention or host",
+        "stalls in a few runs, so exposure counts are the cleaner matched quantity, not timings.",
+        "",
+        "| Model | Updates/run | Nonpadding tokens/run | Training seconds (mean; range) |",
+        "| --- | ---: | ---: | ---: |",
+    ]
+    for label, key in list(VARIANTS):
+        records = [payload["training_runs"][f"{key}-s{seed}"] for seed in payload["seeds"]]
+        seconds = [r["training_seconds"] for r in records]
+        lines.append(
+            f"| {label} | {records[0]['updates']:.0f} | {records[0]['nonpadding_tokens']:,} | "
+            f"{mean(seconds):.0f}; {min(seconds):.0f}–{max(seconds):.0f} |"
+        )
+    lines += [
         "",
         "## Per-seed scores",
         "",

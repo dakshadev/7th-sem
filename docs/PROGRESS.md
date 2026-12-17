@@ -368,3 +368,48 @@ functions; parametrisation adds one).
   miss accessible cues; it does not establish the full cause of the original score gap.
 - Results, coverage and ordered predictions checked with `scripts.build_decoded_news_counts`.
   The local suite passed 136 tests, with two expected skips; changed Python files passed Ruff.
+
+## Three-track transfer study — 17 December 2026
+
+- Branch `research/transfer-integration`, starting from `adc41e5` and the local evidence
+  checkpoint `a43b512`. Four parallel subagents implemented frozen-teacher distillation (A),
+  hybrid word/latent prediction (B), sentence contrastive learning (C), and the locked
+  evaluation package; a fifth implemented the secondary low-label adaptation runner. The
+  teacher scope for Track A was explicitly treated as a separate distillation extension:
+  BERT weights are frozen teacher targets only; the exported student stays randomly initialized.
+- Pinned WikiText-103 raw train/validation and GLUE/AG News parquet files, BERT config/weights/
+  tokenizer, and the 68,384-record / 6,500,005-token **common order** stream built by
+  `scripts/build_transfer_stream.py`; manifest: [transfer_corpus.json](../results/person1/transfer_corpus.json).
+  Blank, heading and exact-duplicate lines were removed; each seed has its own resampled mask
+  stream. All 21 main runs (7 configs x seeds 17/43/59) completed at the budget: 5,000,508
+  nonpadding tokens for the paired-position arms (6,564 updates) and 5,003,144 base-span tokens
+  for the contrastive arms (1,806 updates). No Kaggle job was needed for this run; all training
+  and evaluation used the local RTX 4070 Laptop GPU (8 GB) / CPU. Metadata marks `dirty=True`
+  because an unrelated untracked `video/` directory existed; the recorded source file hashes
+  identify the actual code and no result reads that directory.
+- Locked evaluation [TRANSFER_RESULTS.md](TRANSFER_RESULTS.md) was generated from verified
+  evaluator JSONs: all 24 student/reference files passed the independent verifier. Baselines
+  reproduced AG News 87.50%, SST-2 71.90% and STS-B Spearman 0.6071. Results are:
+  untrained INIT 61.30% / 58.18% / 0.5387; EMA-SPAN 58.12 / 56.12 / 0.1593; MLM-SPAN 54.03 /
+  55.89 / 0.1647; HYBRID-SPAN 59.07 / 56.12 / 0.2222; DT-RAND 58.05 / 56.80 / 0.3501;
+  DT-PT 60.90 / 56.57 / 0.4069; SC-DROP 61.08 / 57.42 / 0.5189; SC-MASK 60.53 / 57.57 / 0.4026
+  (AG News accuracy / SST-2 accuracy / STS-B Spearman, mean of three paired seeds).
+- **All three primary thresholds were not met.** A: DT-PT minus DT-RAND on SST-2 was -0.23 pp
+  (1/3 positive seeds), minus INIT -1.61 pp (0/3). B: HYBRID-SPAN beat EMA-SPAN by +0.95 pp
+  (2/3) and MLM-SPAN by +5.03 pp (3/3) on AG News, but lost to INIT by -2.23 pp (0/3), so neither
+  the 3-point over-both nor the INIT requirement held. C: SC-DROP was -0.0198 Spearman below
+  INIT and SC-MASK -0.1361; both were below the lexical baseline, and SC-MASK was -0.1164 below
+  SC-DROP. These are three-seed descriptive outcomes, not significance tests.
+- Secondary [low-label adaptation](../results/person1/transfer_adaptation_verification.json)
+  passed 294/294 independent checks over 54 controlled fine-tuning runs. DT-PT was the best
+  start at AG News 400 labels (52.35%, +6.15 pp over INIT, positive on 3/3 seeds) and SST-2 400
+  (56.19%, +1.87 pp, 2/3); SST-2 100 was essentially tied (51.57% vs 51.45%). This is a
+  secondary, fixed-budget/fixed-subset finding, not a threshold result or a general claim.
+- Verification: `.venv` CPU suite with pinned offline tokenizer cache **216 passed, 3 skipped**
+  (the CUDA-only adaptation test skips on the CPU interpreter); new Python files pass Ruff.
+  Raw student exports, predictions and per-run metadata remain in the private scratch tree
+  `.../scratch/7th-sem-transfer-work` (do not commit them). `results/person1/transfer_results.json`
+  contains hash maps, per-seed records and the generated decision evidence.
+- Open items: no external STS-B sentence-encoder baseline was run (explicit `not_run`), no
+  hyperparameter or corpus sweep beyond the pre-registered three seeds, and no reason to merge
+  the three tracks before a new registered question. The result file records this scope.

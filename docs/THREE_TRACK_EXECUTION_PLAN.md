@@ -120,5 +120,10 @@ Keep `main` and `person2` untouched. All new training runs are separate from the
 
 | Phase | Status | Evidence |
 | --- | --- | --- |
-| 0 | in progress | this file; local GPU checked; baseline suite not yet rerun |
-| 1–6 | planned | to be filled only from recorded tool output |
+| 0 | complete | baseline suite green before and after (`136 passed, 2 skipped` -> `216 passed, 3 skipped`); CUDA checked on RTX 4070 8 GB; pinned corpus manifest `results/person1/transfer_corpus.json` (68,384 records / 6.50M tokens, seeds 17/43/59) |
+| 1 | complete | Tracks A/B/C and evaluation implementations merged with tests; test counts at integration `196 passed, 2 skipped` before the adaptation runner (`216 passed, 3 skipped` afterwards, one CUDA-only skip) |
+| 2 | complete | seven configs passed real-batch GPU smoke; 700k pilots run; exports reloaded; throughput measured; see `docs/TRANSFER_RESULTS.md` training exposure table |
+| 3 | complete | seed-17 700k pilots for all seven configs; training-only hybrid gradient calibration logged `chosen_lambda=2.0674045900453155` in `results/person1/hybrid_lambda.json` |
+| 4 | complete | 21 main runs (7 configs x 3 seeds) completed at nominal 5M-token budget; 5,000,508 nonpadding tokens (EMA/MLM/HYBRID/DT arms) and 5,003,144 base tokens (SC arms); hashes in `results/person1/transfer_results.json` |
+| 5 | complete | 24 student/reference evaluations independently verified; all primary thresholds not met; 54 secondary adaptation runs independently verified 294/294 checks (`results/person1/transfer_adaptation_verification.json`) |
+| 6 | complete | report `docs/TRANSFER_RESULTS.md` and compact evidence `results/person1/transfer_results.json` generated; `docs/PROGRESS.md` appended; optional external STS-B encoder baseline remains explicitly not_run |
