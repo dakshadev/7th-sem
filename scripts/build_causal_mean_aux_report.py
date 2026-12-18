@@ -63,22 +63,14 @@ def training_record(run_root: Path, arm: str, seed: int) -> dict[str, Any]:
     return {
         "status": pilot.get("status"),
         "stop_reason": pilot.get("stop_reason"),
-        "updates": int(pilot["measured"]["updates"]),
-        "nonpadding_tokens": int(pilot["measured"]["nonpadding_tokens"]),
-        "training_seconds": float(pilot["measured"]["step_seconds"]),
+        # A resumed run's pilot.json reports only the new segment; metrics rows and
+        # cumulative counters hold the full run totals.
+        "updates": int(last["step"]),
+        "nonpadding_tokens": int(pilot["measured"]["cumulative_nonpadding_tokens"]),
+        "training_seconds": sum(float(row["elapsed_seconds"]) for row in train),
         "last_total_loss": float(last["loss"]),
         "last_mean_aux_loss": None if aux is None else float(aux),
         "last_latent_component": derived_latent,
-        "last_new_aux_loss": None
-        if not train
-        else next(
-            (
-                float(row["mean_aux_loss"])
-                for row in train
-                if row.get("mean_aux_loss") is not None
-            ),
-            None,
-        ),
         "student_sha256": sha256(directory / "student.pt"),
     }
 

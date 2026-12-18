@@ -155,7 +155,7 @@ class Trainer:
         self.target_projection: nn.Linear | None = None
         self.mean_aux_head: nn.Linear | None = None
         self._mean_aux_projection: Tensor | None = None
-        self._mean_aux_special: Tensor | None = None
+        self._mean_aux_special_mask: Tensor | None = None
         self._frozen_teacher_descriptor: dict[str, Any] | None = None
         isolated = config.run.init_streams == "isolated"
 
@@ -236,9 +236,11 @@ class Trainer:
                     config.model.width,
                     config.mean_aux.projection_seed,
                 ).to(self.device)
-                self._mean_aux_special = torch.tensor(
-                    config.model.special_token_ids, dtype=torch.long, device=self.device
+                special_mask = torch.zeros(
+                    config.model.vocab_size, dtype=torch.bool, device=self.device
                 )
+                special_mask[list(config.model.special_token_ids)] = True
+                self._mean_aux_special_mask = special_mask
                 modules.append(self.mean_aux_head)
         parameters = [parameter for module in modules for parameter in module.parameters()]
         self.optimizer = torch.optim.AdamW(
@@ -252,7 +254,7 @@ class Trainer:
         self._last_regulariser: float | None = None
         self._last_latent_loss: float | None = None
         self._last_mlm_loss: float | None = None
-        self._last_mean_aux_loss: float | None = None
+        self._last_mean_aux_loss: Tensor | None = None
 
     def _schedule_scale(self, update: int) -> float:
         warmup, maximum = self.config.optimizer.warmup_updates, self.config.optimizer.max_updates
@@ -412,11 +414,14 @@ class Trainer:
         """
         if self.mean_aux_head is None or outcome.loss is None:
             return outcome
-        assert self._mean_aux_projection is not None and self._mean_aux_special is not None
+        assert (
+            self._mean_aux_projection is not None
+            and self._mean_aux_special_mask is not None
+        )
         hidden = student_output.last_hidden_state.float()
         ids = batch["input_ids"]
         attention = batch["attention_mask"].bool()
-        valid = attention & ~torch.isin(ids, self._mean_aux_special)
+        valid = attention & ~self._mean_aux_special_mask[ids]
         weights = valid.unsqueeze(-1).float()
         denominator = weights.sum(dim=1).clamp_min(1.0)
         pooled = (hidden * weights).sum(dim=1) / denominator
@@ -431,7 +436,7 @@ class Trainer:
             target = target[order]
         prediction = F.normalize(self.mean_aux_head(pooled), dim=-1)
         auxiliary = (1.0 - (prediction * target).sum(dim=-1)).mean()
-        self._last_mean_aux_loss = float(auxiliary.detach().item())
+        self._last_mean_aux_loss = auxiliary.detach()
         return LossResult(
             loss=outcome.loss + self.config.mean_aux.weight * auxiliary,
             targets=outcome.targets,
@@ -493,7 +498,11 @@ class Trainer:
                 regulariser=self._last_regulariser,
                 latent_loss=self._last_latent_loss,
                 mlm_loss=self._last_mlm_loss,
-                mean_aux_loss=self._last_mean_aux_loss,
+                mean_aux_loss=(
+                    None
+                    if self._last_mean_aux_loss is None
+                    else float(self._last_mean_aux_loss.item())
+                ),
             )
         self.optimizer.zero_grad(set_to_none=True)
         outcome.loss.backward()
@@ -519,7 +528,11 @@ class Trainer:
             regulariser=self._last_regulariser,
             latent_loss=self._last_latent_loss,
             mlm_loss=self._last_mlm_loss,
-            mean_aux_loss=self._last_mean_aux_loss,
+            mean_aux_loss=(
+                None
+                if self._last_mean_aux_loss is None
+                else float(self._last_mean_aux_loss.item())
+            ),
         )
 
     def validate(self, batch: Batch) -> StepResult:
