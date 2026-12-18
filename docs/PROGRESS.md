@@ -413,3 +413,28 @@ functions; parametrisation adds one).
 - Open items: no external STS-B sentence-encoder baseline was run (explicit `not_run`), no
   hyperparameter or corpus sweep beyond the pre-registered three seeds, and no reason to merge
   the three tracks before a new registered question. The result file records this scope.
+
+## Causal mean-vector auxiliary test — 18 December 2026
+
+- Ran the preregistered one-factor test in [CAUSAL_MEAN_AUX_TEST.md](CAUSAL_MEAN_AUX_TEST.md):
+  EMA-SPAN plus one 65k-parameter linear head and a label-free cosine auxiliary target on
+  the content-token mean vector (`AUX-BOW`), against a matched shuffled-target control
+  (`AUX-SHUF`), with existing seed-matched EMA-SPAN and INIT references. All six new runs
+  completed at the 5M-token budget; all eight new/changed evaluations (six students plus
+  INIT seeds 71/89) passed the independent verifier, and the initialisation distribution was
+  extended to five seeds (60.85–61.80% AG News, mean 61.32%).
+- **The preregistered criteria failed** (`results/person1/causal_mean_aux_results.json`,
+  [CAUSAL_MEAN_AUX_RESULTS.md](CAUSAL_MEAN_AUX_RESULTS.md)). AG News means: AUX-BOW 58.37%,
+  AUX-SHUF 59.05%, EMA-SPAN 58.12%, matched INIT 61.30%. AUX-BOW minus AUX-SHUF is -0.68 pp
+  (1/3 seeds positive); minus EMA-SPAN +0.25 pp; the INIT deficit closed only 7.9% (criterion
+  50%). SST-2 and STS-B passed the weak safety guard only.
+- Important qualification: the fixed auxiliary weight dominated the shared representation.
+  The derived latent MSE was 3.07 (AUX-BOW) and 0.87 (AUX-SHUF) versus 0.46 (EMA-SPAN).
+  Criterion 4 as preregistered had no numeric latent-loss threshold, so this tradeoff does
+  not appear as a criteria failure. The test therefore does **not** support
+  objective–readout mismatch for this intervention, but also does not cleanly falsify the
+  broader architecture explanation because the intervention damaged the base objective.
+  No post-hoc weight tuning was performed.
+- Verification: full `.venv` suite with the pinned offline tokenizer cache and Ruff on the
+  touched files are rerun after this result; raw checkpoints/predictions remain in scratch.
+  The compact evidence JSON and generated report are committed below.

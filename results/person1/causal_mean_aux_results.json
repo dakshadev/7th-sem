@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "status": "not_supported_or_falsified",
+  "question": "does a label-free mean-vector auxiliary objective remove the frozen-readout deficit?",
+  "manifest_sha256": "165b2aa5bd497f7db6e2a862245147889b8b748153d0f5d6f2031fc68e7cfcb4",
+  "seeds": [
+    17,
+    43,
+    59
+  ],
+  "init_distribution": {
+    "seeds": [
+      17,
+      43,
+      59,
+      71,
+      89
+    ],
+    "ag_news": [
+      0.6085,
+      0.618,
+      0.6125,
+      0.618,
+      0.609
+    ],
+    "mean_ag_news": 0.6132,
+    "min_ag_news": 0.6085,
+    "max_ag_news": 0.618
+  },
+  "init": {
+    "by_seed": {
+      "17": {
+        "ag_news_accuracy": 0.6085,
+        "sst2_accuracy": 0.5688073394495413,
+        "stsb_spearman": 0.537007489811682
+      },
+      "43": {
+        "ag_news_accuracy": 0.618,
+        "sst2_accuracy": 0.5791284403669725,
+        "stsb_spearman": 0.5358484231754989
+      },
+      "59": {
+        "ag_news_accuracy": 0.6125,
+        "sst2_accuracy": 0.5974770642201835,
+        "stsb_spearman": 0.5432375385950909
+      },
+      "71": {
+        "ag_news_accuracy": 0.618,
+        "sst2_accuracy": 0.5676605504587156,
+        "stsb_spearman": 0.5297316734026631
+      },
+      "89": {
+        "ag_news_accuracy": 0.609,
+        "sst2_accuracy": 0.573394495412844,
+        "stsb_spearman": 0.5337490142533647
+      }
+    },
+    "matched_seeds_ag_news_mean": 0.613,
+    "matched_ag_news": {
+      "17": 0.6085,
+      "43": 0.618,
+      "59": 0.6125
+    },
+    "matched_sst2_mean": 0.5818042813455658,
+    "matched_stsb_mean": 0.5386978171940906
+  },
+  "arms": {
+    "ema_span": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.5745,
+          "sst2_accuracy": 0.5504587155963303,
+          "stsb_spearman": 0.13977008756003204
+        },
+        "43": {
+          "ag_news_accuracy": 0.576,
+          "sst2_accuracy": 0.5573394495412844,
+          "stsb_spearman": 0.1903145388114041
+        },
+        "59": {
+          "ag_news_accuracy": 0.593,
+          "sst2_accuracy": 0.5756880733944955,
+          "stsb_spearman": 0.1477307282850719
+        }
+      },
+      "ag_news_mean": 0.5811666666666666,
+      "sst2_mean": 0.5611620795107034,
+      "stsb_mean": 0.15927178488550267,
+      "ag_news_sd_sample": 0.010275375094532226
+    },
+    "aux_bow": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.564,
+          "sst2_accuracy": 0.5412844036697247,
+          "stsb_spearman": 0.22311766999012025
+        },
+        "43": {
+          "ag_news_accuracy": 0.605,
+          "sst2_accuracy": 0.573394495412844,
+          "stsb_spearman": 0.22064734285867624
+        },
+        "59": {
+          "ag_news_accuracy": 0.582,
+          "sst2_accuracy": 0.5768348623853211,
+          "stsb_spearman": 0.2368065548818057
+        }
+      },
+      "ag_news_mean": 0.5836666666666667,
+      "sst2_mean": 0.5638379204892966,
+      "stsb_mean": 0.22685718924353407,
+      "ag_news_sd_sample": 0.02055075018906449
+    },
+    "aux_shuffled": {
+      "by_seed": {
+        "17": {
+          "ag_news_accuracy": 0.592,
+          "sst2_accuracy": 0.5252293577981652,
+          "stsb_spearman": 0.18035867073078884
+        },
+        "43": {
+          "ag_news_accuracy": 0.585,
+          "sst2_accuracy": 0.5642201834862385,
+          "stsb_spearman": 0.17714217384912828
+        },
+        "59": {
+          "ag_news_accuracy": 0.5945,
+          "sst2_accuracy": 0.5745412844036697,
+          "stsb_spearman": 0.19702921782249988
+        }
+      },
+      "ag_news_mean": 0.5905,
+      "sst2_mean": 0.5546636085626911,
+      "stsb_mean": 0.184843354134139,
+      "ag_news_sd_sample": 0.004924428900898079
+    }
+  },
+  "criteria": {
+    "1_bow_beats_shuffled_3pp_and_2of3_seeds": false,
+    "2_bow_beats_ema_3pp": false,
+    "3_bow_reduces_init_deficit_by_half": false,
+    "4_masked_objective_safety_guards": true
+  },
+  "comparisons": {
+    "aux_bow_minus_aux_shuffled": {
+      "mean_delta": -0.006833333333333358,
+      "per_seed_deltas": {
+        "17": -0.028000000000000025,
+        "43": 0.020000000000000018,
+        "59": -0.012500000000000067
+      }
+    },
+    "aux_bow_minus_ema_span": {
+      "mean_delta": 0.0025000000000000577,
+      "per_seed_deltas": {
+        "17": -0.010500000000000065,
+        "43": 0.029000000000000026,
+        "59": -0.01100000000000001
+      }
+    },
+    "init_deficits": {
+      "ema_span": -0.03183333333333338,
+      "aux_bow": -0.029333333333333322,
+      "deficit_reduction_fraction": 0.07853403141361426
+    },
+    "safety": {
+      "sst2_bow_minus_ema": 0.0026758409785931914,
+      "stsb_bow_minus_ema": 0.0675854043580314,
+      "aux_bow_all_finite": true
+    }
+  },
+  "training_runs": {
+    "aux_bow-s17": {
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 919.9785325997655,
+      "last_total_loss": 3.1820414066314697,
+      "last_mean_aux_loss": 0.18769115209579468,
+      "last_latent_component": 2.994350254535675,
+      "student_sha256": "9e1e1d23c6ae33b734dbfd93a735224dd7eca0fffb6ed036775e3a2b2f090d77"
+    },
+    "aux_bow-s43": {
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 920.6897173997859,
+      "last_total_loss": 3.1244313716888428,
+      "last_mean_aux_loss": 0.1907421052455902,
+      "last_latent_component": 2.9336892664432526,
+      "student_sha256": "a857b4b7da73419dc2db2b43276f3a9faf5dd189a126c4f480915328cc5e465d"
+    },
+    "aux_bow-s59": {
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 900.726800700475,
+      "last_total_loss": 3.4600861072540283,
+      "last_mean_aux_loss": 0.1906786859035492,
+      "last_latent_component": 3.269407421350479,
+      "student_sha256": "03f9bbe428a5f1a1c2c1562eb8b6f00353d23d54e7195d293bd4144f6552285a"
+    },
+    "aux_shuffled-s17": {
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 900.964184299999,
+      "last_total_loss": 1.0574129819869995,
+      "last_mean_aux_loss": 0.2726394832134247,
+      "last_latent_component": 0.7847734987735748,
+      "student_sha256": "1d497890d63f10c988aed58616f5b6235aab1cb30a8c4a567a9c02e1b8a6949f"
+    },
+    "aux_shuffled-s43": {
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 891.5530583000509,
+      "last_total_loss": 1.163330316543579,
+      "last_mean_aux_loss": 0.2720983028411865,
+      "last_latent_component": 0.8912320137023926,
+      "student_sha256": "26e9771868657fe766e6681a2530b63622a5a50c0d15a5a08773c803b41d4d56"
+    },
+    "aux_shuffled-s59": {
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 891.0000522002811,
+      "last_total_loss": 1.2108100652694702,
+      "last_mean_aux_loss": 0.2734978497028351,
+      "last_latent_component": 0.9373122155666351,
+      "student_sha256": "91073309c7a6eafe9e7a3dd7a9ffe589592589bae3ccb04f387b615aaf4412aa"
+    }
+  },
+  "baseline_training_runs": {
+    "ema_span-s17": {
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 387.9038174000425,
+      "last_total_loss": 0.4373006224632263,
+      "last_mean_aux_loss": null,
+      "last_latent_component": null,
+      "student_sha256": "ffb3022760f6900a40bfa34ce0b5a6b98d7a3381bfa51d7688ea1c150bd2e577"
+    },
+    "ema_span-s43": {
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 387.78480120004315,
+      "last_total_loss": 0.44304829835891724,
+      "last_mean_aux_loss": null,
+      "last_latent_component": null,
+      "student_sha256": "3fd8d4e87e166c43fb230764c3c6e5510a8a7645e10b95fb9f79ecea8e16ffb0"
+    },
+    "ema_span-s59": {
+      "status": "completed",
+      "stop_reason": "budget",
+      "updates": 6564,
+      "nonpadding_tokens": 5000508,
+      "training_seconds": 451.8021093999905,
+      "last_total_loss": 0.4852910339832306,
+      "last_mean_aux_loss": null,
+      "last_latent_component": null,
+      "student_sha256": "696211d06cbc3c5e1c633cec6c4b115f94183139da192b7a1771a77a0c5b4d54"
+    }
+  },
+  "limitations": [
+    "three training seeds, one pretraining corpus, one 4-layer/width-256 architecture",
+    "the auxiliary target is one fixed random token projection, not a tuned semantic objective",
+    "criteria were fixed before outcomes; no post-hoc threshold or recipe tuning",
+    "frozen probe is a specific readout; low-label adaptation was not rerun for these arms"
+  ]
+}

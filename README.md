@@ -20,6 +20,9 @@ distillation, hybrid word/latent and sentence-contrastive experiments with their
 controls, locked evaluation and verified low-label adaptation evidence. The evaluation details
 and reproduction commands are in [TRANSFER_EVAL.md](docs/TRANSFER_EVAL.md); the phased execution
 record is [THREE_TRACK_EXECUTION_PLAN.md](docs/THREE_TRACK_EXECUTION_PLAN.md).
+The preregistered [causal mean-vector auxiliary test](docs/CAUSAL_MEAN_AUX_TEST.md) and its
+[verified negative/inconclusive result](docs/CAUSAL_MEAN_AUX_RESULTS.md) test whether directly
+optimising the article mean vector fixes the frozen-readout gap.
 
 ## Research question
 

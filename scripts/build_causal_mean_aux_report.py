@@ -54,6 +54,8 @@ def training_record(run_root: Path, arm: str, seed: int) -> dict[str, Any]:
         if line.strip()
     ]
     train = [row for row in rows if row.get("split") == "train" and row.get("updated")]
+    by_step = {int(row["step"]): row for row in train}
+    train = [by_step[step] for step in sorted(by_step)]
     last = train[-1]
     weight = 1.0 if arm != "ema_span" else 0.0
     aux = last.get("mean_aux_loss")
@@ -252,11 +254,33 @@ def build(
         f"- AUX-BOW minus EMA-SPAN on AG News: {bow_minus_ema['mean_delta'] * 100:+.2f} pp; "
         f"EMA-to-INIT deficit {ema_deficit * 100:+.2f} pp, AUX-BOW-to-INIT "
         f"{bow_deficit * 100:+.2f} pp; reduction {deficit_reduction * 100:.1f}%.",
+    ]
+    baseline_latent = mean(
+        [baseline_training[f"ema_span-s{s}"]["last_total_loss"] for s in SEEDS]
+    )
+    bow_latent = mean(
+        [training[f"aux_bow-s{s}"]["last_latent_component"] for s in SEEDS]
+    )
+    shuf_latent = mean(
+        [training[f"aux_shuffled-s{s}"]["last_latent_component"] for s in SEEDS]
+    )
+    lines += [
+        "",
+        "**Important qualification.** Criterion 4 only required finite training loss and bounded",
+        "SST-2/STS-B degradation; it had no numeric threshold on the original latent loss. The",
+        f"derived last latent MSE averaged {bow_latent:.2f} for AUX-BOW and {shuf_latent:.2f} "
+        f"for AUX-SHUF, versus {baseline_latent:.2f} for EMA-SPAN. The auxiliary target therefore",
+        "dominated the shared representation and damaged the masked objective. The primary",
+        "criteria fail, so objective–readout mismatch is **not supported** by this test; because",
+        "the intervention was not a clean readout-only change, it is also not a definitive",
+        "falsification of the architecture hypothesis.",
+    ]
+    lines += [
         "",
         "## Per-seed AG News / auxiliary loss",
         "",
-        "| Arm / seed | AG News | SST-2 | STS-B | last mean-aux loss | tokens |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Arm / seed | AG News | SST-2 | STS-B | last mean-aux loss | last latent MSE | tokens |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for arm in ARMS:
         for seed in SEEDS:
@@ -264,14 +288,17 @@ def build(
             if arm == "ema_span":
                 aux = "—"
                 tokens = baseline_training[f"ema_span-s{seed}"]["nonpadding_tokens"]
+                latent = baseline_training[f"ema_span-s{seed}"]["last_total_loss"]
             else:
                 rec = training[f"{arm}-s{seed}"]
                 raw_aux = rec["last_mean_aux_loss"]
                 aux = "—" if raw_aux is None else f"{raw_aux:.4f}"
+                latent = rec["last_latent_component"]
                 tokens = rec["nonpadding_tokens"]
             lines.append(
                 f"| {LABELS[arm]} s{seed} | {pct(s['ag_news_accuracy'])} | "
-                f"{pct(s['sst2_accuracy'])} | {s['stsb_spearman']:.4f} | {aux} | {tokens:,} |"
+                f"{pct(s['sst2_accuracy'])} | {s['stsb_spearman']:.4f} | {aux} | "
+                f"{latent:.4f} | {tokens:,} |"
             )
     lines += [
         "",
