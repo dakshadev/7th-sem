@@ -1,0 +1,42 @@
+{
+  "objective": {
+    "kind": "latent",
+    "target": "final",
+    "predictor": "attention",
+    "loss": "mse",
+    "label": "AUX-BOW",
+    "predictor_dropout": 0.1
+  },
+  "teacher": {
+    "mode": "ema",
+    "ema_decay": 0.996,
+    "ema_decay_end": 0.9999,
+    "target_norm": "none"
+  },
+  "mask": {
+    "policy": "span",
+    "ratio": 0.15,
+    "span_length": 3,
+    "max_span_length": 5,
+    "corruption": "mask",
+    "resample_in_loop": true
+  },
+  "model": {
+    "width": 256,
+    "layers": 4,
+    "heads": 4
+  },
+  "mean_aux": {
+    "enabled": true,
+    "target": "token_projection",
+    "weight": 1.0,
+    "projection_seed": 314159
+  },
+  "run": {
+    "seed": 17,
+    "token_budget": 5000000,
+    "device": "cpu",
+    "init_streams": "isolated"
+  },
+  "_note": "EMA-SPAN plus a fixed unsupervised cosine target on the content-token mean vector. Tests whether optimising the readout representation preserves the frozen probe. Fixed weight/projection seed chosen before seeing outcomes."
+}

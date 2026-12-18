@@ -51,6 +51,9 @@ CONFIG_BY_VARIANT = {
     # Track A frozen-teacher distillation extension.
     "distill_random": "configs/distill_random.json",
     "distill_pretrained": "configs/distill_pretrained.json",
+    # Causal mean-vector auxiliary test: AUX-BOW vs matched shuffled-target control.
+    "aux_bow": "configs/ema_aux_bow.json",
+    "aux_shuffled": "configs/ema_aux_shuffled.json",
 }
 # CLI name -> the run label recorded in the config. Labels are what appear in results.
 VARIANT_LABEL = {
@@ -75,6 +78,8 @@ VARIANT_LABEL = {
     "hybrid_span": "HYBRID-SPAN",
     "distill_random": "DT-RAND",
     "distill_pretrained": "DT-PT",
+    "aux_bow": "AUX-BOW",
+    "aux_shuffled": "AUX-SHUF",
 }
 DEFAULT_OUTPUT_ROOT = Path("artifacts/person1")
 

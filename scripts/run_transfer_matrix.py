@@ -22,6 +22,8 @@ AB_VARIANTS = (
     "hybrid_span",
     "distill_random",
     "distill_pretrained",
+    "aux_bow",
+    "aux_shuffled",
 )
 C_VARIANTS = ("sc_drop", "sc_mask")
 ALL_VARIANTS = AB_VARIANTS + C_VARIANTS

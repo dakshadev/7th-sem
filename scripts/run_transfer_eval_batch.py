@@ -25,6 +25,8 @@ VARIANTS = (
     "distill_pretrained",
     "sc_drop",
     "sc_mask",
+    "aux_bow",
+    "aux_shuffled",
 )
 
 

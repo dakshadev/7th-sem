@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import platform
 import random
 import subprocess
@@ -17,6 +18,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 import torch
+import torch.nn.functional as F
 from torch import Tensor, nn
 
 from .bert_teacher import bert_teacher_descriptor, load_frozen_bert_teacher
@@ -65,6 +67,8 @@ class StepResult:
     # common scale. None for the single-objective recipes.
     latent_loss: float | None = None
     mlm_loss: float | None = None
+    # Unweighted cosine mean-vector auxiliary loss (None unless mean_aux is enabled).
+    mean_aux_loss: float | None = None
 
 
 def set_seed(seed: int) -> None:
@@ -131,6 +135,13 @@ class StatefulBatchSequence(Iterable[Batch]):
         self._pending = False
 
 
+def _mean_aux_projection_matrix(vocab_size: int, width: int, seed: int) -> Tensor:
+    """Fixed random projection of content-token averages used by the auxiliary loss."""
+    generator = torch.Generator(device="cpu").manual_seed(seed)
+    weight = torch.randn(vocab_size, width, generator=generator, dtype=torch.float32)
+    return weight / math.sqrt(width)
+
+
 class Trainer:
     def __init__(self, config: ExperimentConfig, device: str | torch.device | None = None) -> None:
         self.config = config
@@ -142,6 +153,9 @@ class Trainer:
         self.teacher: SmallEncoder | None = None
         self.frozen_teacher: BertModel | None = None
         self.target_projection: nn.Linear | None = None
+        self.mean_aux_head: nn.Linear | None = None
+        self._mean_aux_projection: Tensor | None = None
+        self._mean_aux_special: Tensor | None = None
         self._frozen_teacher_descriptor: dict[str, Any] | None = None
         isolated = config.run.init_streams == "isolated"
 
@@ -212,6 +226,20 @@ class Trainer:
                     lambda: nn.Linear(config.model.width, teacher_width),
                 ).to(self.device)
                 modules.append(self.target_projection)
+            if config.mean_aux.enabled:
+                self.mean_aux_head = build(
+                    "mean_aux_head",
+                    lambda: nn.Linear(config.model.width, config.model.width),
+                ).to(self.device)
+                self._mean_aux_projection = _mean_aux_projection_matrix(
+                    config.model.vocab_size,
+                    config.model.width,
+                    config.mean_aux.projection_seed,
+                ).to(self.device)
+                self._mean_aux_special = torch.tensor(
+                    config.model.special_token_ids, dtype=torch.long, device=self.device
+                )
+                modules.append(self.mean_aux_head)
         parameters = [parameter for module in modules for parameter in module.parameters()]
         self.optimizer = torch.optim.AdamW(
             parameters,
@@ -224,6 +252,7 @@ class Trainer:
         self._last_regulariser: float | None = None
         self._last_latent_loss: float | None = None
         self._last_mlm_loss: float | None = None
+        self._last_mean_aux_loss: float | None = None
 
     def _schedule_scale(self, update: int) -> float:
         warmup, maximum = self.config.optimizer.warmup_updates, self.config.optimizer.max_updates
@@ -314,6 +343,7 @@ class Trainer:
     def _loss(self, batch: dict[str, Tensor]):
         self._last_latent_loss = None
         self._last_mlm_loss = None
+        self._last_mean_aux_loss = None
         student_output = self.student(batch["masked_input_ids"], batch["attention_mask"])
         if self.config.objective.kind == "hybrid":
             assert self.mlm_head is not None and self.predictor is not None
@@ -370,7 +400,42 @@ class Trainer:
                 self.config.objective.loss,
                 self.config.objective.smooth_l1_beta,
             )
+        outcome = self._add_mean_aux(outcome, student_output, batch)
         return self._add_regulariser(outcome, student_output, batch)
+
+    def _add_mean_aux(self, outcome: LossResult, student_output, batch: dict[str, Tensor]):
+        """Cosine auxiliary loss on the content-token mean representation.
+
+        The fixed random projection is built from the *clean* input token IDs (not the
+        masked ones) and is detached; the trainable head is the only new parameter block.
+        It tests whether optimising the pooled vector directly preserves a frozen readout.
+        """
+        if self.mean_aux_head is None or outcome.loss is None:
+            return outcome
+        assert self._mean_aux_projection is not None and self._mean_aux_special is not None
+        hidden = student_output.last_hidden_state.float()
+        ids = batch["input_ids"]
+        attention = batch["attention_mask"].bool()
+        valid = attention & ~torch.isin(ids, self._mean_aux_special)
+        weights = valid.unsqueeze(-1).float()
+        denominator = weights.sum(dim=1).clamp_min(1.0)
+        pooled = (hidden * weights).sum(dim=1) / denominator
+        projected_tokens = F.embedding(ids, self._mean_aux_projection)
+        target = (projected_tokens * weights).sum(dim=1) / denominator
+        target = F.normalize(target, dim=-1)
+        if self.config.mean_aux.target == "shuffled" and target.shape[0] > 1:
+            generator = torch.Generator(device="cpu").manual_seed(
+                self.config.mean_aux.projection_seed + self.counters.updates
+            )
+            order = torch.randperm(target.shape[0], generator=generator).to(target.device)
+            target = target[order]
+        prediction = F.normalize(self.mean_aux_head(pooled), dim=-1)
+        auxiliary = (1.0 - (prediction * target).sum(dim=-1)).mean()
+        self._last_mean_aux_loss = float(auxiliary.detach().item())
+        return LossResult(
+            loss=outcome.loss + self.config.mean_aux.weight * auxiliary,
+            targets=outcome.targets,
+        )
 
     def _add_regulariser(self, outcome: LossResult, student_output, batch: dict[str, Tensor]):
         """Add the configured anti-collapse term over all non-padding positions.
@@ -405,7 +470,13 @@ class Trainer:
                 self.counters.nonpadding_tokens += tokens
                 self.counters.skipped_batches += 1
             return StepResult(None, 0, False, tokens)
-        for module in (self.student, self.mlm_head, self.predictor, self.target_projection):
+        for module in (
+            self.student,
+            self.mlm_head,
+            self.predictor,
+            self.target_projection,
+            self.mean_aux_head,
+        ):
             if module is not None:
                 module.train(training)
         with torch.enable_grad() if training else torch.no_grad():
@@ -422,6 +493,7 @@ class Trainer:
                 regulariser=self._last_regulariser,
                 latent_loss=self._last_latent_loss,
                 mlm_loss=self._last_mlm_loss,
+                mean_aux_loss=self._last_mean_aux_loss,
             )
         self.optimizer.zero_grad(set_to_none=True)
         outcome.loss.backward()
@@ -447,6 +519,7 @@ class Trainer:
             regulariser=self._last_regulariser,
             latent_loss=self._last_latent_loss,
             mlm_loss=self._last_mlm_loss,
+            mean_aux_loss=self._last_mean_aux_loss,
         )
 
     def validate(self, batch: Batch) -> StepResult:
@@ -531,6 +604,9 @@ class Trainer:
             "target_projection": (
                 None if self.target_projection is None else self.target_projection.state_dict()
             ),
+            "mean_aux_head": (
+                None if self.mean_aux_head is None else self.mean_aux_head.state_dict()
+            ),
             "teacher": None if self.teacher is None else self.teacher.state_dict(),
             "frozen_teacher": self.frozen_teacher_descriptor(),
             "optimizer": self.optimizer.state_dict(),
@@ -571,6 +647,11 @@ class Trainer:
         if self.target_projection is not None:
             assert isinstance(stored_projection, Mapping)
             self.target_projection.load_state_dict(dict(stored_projection))
+        if self.mean_aux_head is not None:
+            stored_aux = state.get("mean_aux_head")
+            if not isinstance(stored_aux, Mapping):
+                raise ValueError("mean_aux_head is missing from checkpoint state")
+            self.mean_aux_head.load_state_dict(dict(stored_aux))
         if self.teacher is not None:
             self.teacher.load_state_dict(state["teacher"])
             self.teacher.requires_grad_(False)
@@ -648,6 +729,10 @@ def _resume_semantics(config: Any) -> Any:
                 "latent_weight",
                 "mlm_weight",
             )
+        },
+        "mean_aux": {
+            key: (value.get("mean_aux") or {}).get(key)
+            for key in ("enabled", "target", "weight", "projection_seed")
         },
         "teacher_mode": teacher_mode,
         "frozen_teacher": frozen,

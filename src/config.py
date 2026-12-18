@@ -436,6 +436,30 @@ class RunConfig:
 
 
 @dataclass(frozen=True)
+class MeanAuxConfig:
+    """Unsupervised auxiliary loss on the article-level mean representation.
+
+    ``token_projection`` predicts a fixed random linear projection of the content-token
+    average; ``shuffled`` uses the same projection and head but rolls targets across the
+    batch so text and target are unrelated (capacity/optimisation control).
+    """
+
+    enabled: bool = False
+    target: Literal["token_projection", "shuffled"] = "token_projection"
+    weight: float = 1.0
+    projection_seed: int = 314159
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.enabled, bool):
+            raise ValueError("mean_aux.enabled must be boolean")
+        if self.target not in {"token_projection", "shuffled"}:
+            raise ValueError("mean_aux.target must be 'token_projection' or 'shuffled'")
+        if _finite_number(self.weight, "mean_aux.weight") <= 0:
+            raise ValueError("mean_aux.weight must be positive and finite")
+        _positive_int(self.projection_seed, "mean_aux.projection_seed", 0)
+
+
+@dataclass(frozen=True)
 class ExperimentConfig:
     model: ModelConfig = field(default_factory=ModelConfig)
     optimizer: OptimizerConfig = field(default_factory=OptimizerConfig)
@@ -444,6 +468,7 @@ class ExperimentConfig:
     objective: ObjectiveConfig = field(default_factory=ObjectiveConfig)
     regulariser: RegulariserConfig = field(default_factory=RegulariserConfig)
     contrastive: ContrastiveConfig = field(default_factory=ContrastiveConfig)
+    mean_aux: MeanAuxConfig = field(default_factory=MeanAuxConfig)
     run: RunConfig = field(default_factory=RunConfig)
     schema_version: int = 1
 
@@ -499,6 +524,8 @@ class ExperimentConfig:
                 )
             if self.teacher.target_norm != "none":
                 raise ValueError("hybrid objective requires teacher.target_norm='none'")
+        if self.mean_aux.enabled and self.objective.kind != "latent":
+            raise ValueError("mean_aux auxiliaries apply only to kind='latent' objectives")
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -513,6 +540,7 @@ class ExperimentConfig:
             "objective",
             "regulariser",
             "contrastive",
+            "mean_aux",
             "run",
             "schema_version",
             "_note",  # free-form documentation carried in the config file; ignored
@@ -530,6 +558,7 @@ class ExperimentConfig:
         contrastive = _allowed_mapping(
             value.get("contrastive", {}), ContrastiveConfig, "contrastive"
         )
+        mean_aux = _allowed_mapping(value.get("mean_aux", {}), MeanAuxConfig, "mean_aux")
         objective = dict(value.get("objective", {}))
         if not isinstance(objective, dict):
             raise ValueError("objective must be an object")
@@ -554,6 +583,7 @@ class ExperimentConfig:
             objective=ObjectiveConfig(**objective),
             regulariser=RegulariserConfig(**regulariser),
             contrastive=ContrastiveConfig(**contrastive),
+            mean_aux=MeanAuxConfig(**mean_aux),
             run=RunConfig(**run),
             schema_version=value.get("schema_version", 1),
         )
